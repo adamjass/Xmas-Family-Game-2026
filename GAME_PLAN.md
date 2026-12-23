@@ -7,13 +7,13 @@
 
 ## How it works
 
-Each player completes three rounds. A round is one snack, then one random activity. Only the activity is timed. The lowest total time across three rounds wins.
+Each player completes three rounds. A round is one snack, then one random activity. Only the activity is timed. The judge awards up to 3 points per round. The highest total points wins. Ties go to the lowest total time.
 
 1. **Snack table:** Eat or drink the round's snack while standing or sitting still. There is no rush, because it is off the clock.
 2. Show the snack judge that your mouth is empty.
 3. Walk to the **activity table**. The judge draws your challenge on the MacBook for everyone to see.
 4. The judge reads it out, checks you are ready, and starts the timer.
-5. Finish the challenge. The judge stops the timer and the score is saved.
+5. Finish the challenge. The judge stops the timer, awards points and saves the round.
 6. Repeat until you have done three rounds.
 
 ## Snacks
@@ -40,9 +40,19 @@ The host decides on the day, using whatever is around. Pick a snack for each rou
 - Players run in small groups. Those waiting can eat, judge or cheer. With 11 players, use four pairs and one trio.
 - Rotate the snack judge and activity judge so that everyone gets to play.
 
+## Scoring
+
+Each round is worth up to 3 points, so 9 across the game. The judge awards a point for each of these:
+
+1. **Completed in the right spirit (+1):** finished the challenge as written, within the 30 seconds.
+2. **Entertaining (+1):** the judge's call. Made the room laugh, groan or cheer.
+3. **Fast (+1):** finished in 15 seconds or less, checked on the timer. The site suggests this point, and the judge can change it.
+
+Artistic quality still doesn't count.
+
 ## Awards
 
-- **Christmas Champion:** lowest total time
+- **Christmas Champion:** most points, with ties broken by lowest total time
 - **Most Chaotic:** host's choice, using the run notes
 - **Most Unlucky:** host's choice, using the run notes
 - **Tie-break:** one extra mystery challenge
@@ -104,10 +114,11 @@ A short rules panel stays on the side and can be hidden. The main area has two t
 - The draw follows the balanced mix above and never repeats a challenge for the same player. **Redraw** is available.
 - **Start** and **Done** buttons run the timer, which stops at 30 seconds. The score then saves to that player and round.
 - Show the current round's snack, typed in by the host or drawn at random from an editable list.
+- After the timer stops, the judge ticks the three points (Completed, Entertaining, Fast) and presses **Save round**. **Run again** resets the timer for that challenge.
 
 **Scores tab**
-- One row per player: round 1, 2 and 3 times, total, and notes.
-- Players who have finished all three rounds are ranked by lowest total. Others are marked as in progress.
+- One row per player: round 1, 2 and 3 times and points, total points and time, and notes.
+- Players who have finished all three rounds are ranked by most points, then lowest total time. Others are marked as in progress.
 - Any score can be corrected by hand.
 - Each player has a free-text note and quick tags for **Chaotic** and **Unlucky**.
 - An awards area shows the champion, and lets the host pick the other two winners.
