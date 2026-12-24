@@ -27,9 +27,9 @@ The host decides on the day and types the snack for each round. Everyone gets th
 ## Rules
 
 - Each activity's category is picked at random: **move**, **draw**, **name** or **say**. Move and draw use the dice (1–4 is one, 5–8 is two, 9–12 is three). Name and say are always one.
-- The judge rolls one d12 for move and draw activities. The result sets the count (1, 2 or 3). The activity list below shows the starter set; the full deck is in `index.html`.
+- Drawing is chunked. The d12 sets the count: 1–4 is one, 5–8 is two, 9–12 is three. Move uses the full d12 as its amount, so a 9 means 9 of them. The activity list below shows the starter set; the full deck is in `index.html`.
 - An activity is never repeated for the same player.
-- Each activity has a 30-second limit. At the limit, record 30 seconds and move on.
+- Move, name and say have a 30-second limit. Drawing has a 2-minute limit. At the limit, record the limit and move on.
 - The judge decides when an activity is completed. Artistic quality does not matter.
 - Players can ask for an easier or seated version, or re-roll an activity that does not suit them, with no penalty. A seated or easier version still earns the difficulty bonus.
 - Walk, don't run. Keep the route clear.
@@ -40,7 +40,7 @@ The host decides on the day and types the snack for each round. Everyone gets th
 
 Each round scores points from time, with bonuses. Nothing counts unless the activity is completed.
 
-- **Time points:** (30 minus your seconds) ÷ 10. Instant is 3, 20 seconds is 1, 30 seconds is 0.
+- **Time points:** fall in a straight line from the top score at instant to 0 at the limit. Move, name and say are worth up to 3 (30-second limit). Drawing is worth up to 5 (2-minute limit). Example: a move at 15 seconds is 1.5, a drawing at 60 seconds is 2.5.
 - **Entertaining (+1):** the judge's call. Made the room laugh, groan or cheer.
 - **Difficulty bonus:** the activity's level multiplied by the amount multiplier.
   - Activity level (base): Standard 1, Hard 2, Really hard 3.
@@ -53,8 +53,6 @@ The judge does not award points in any other way. The site shows the breakdown f
 ## Awards
 
 - **Christmas Champion:** most points. Ties share the place, and there is no tie-break.
-- **Most Chaotic:** host's choice, using the run notes
-- **Most Unlucky:** host's choice, using the run notes
 
 ## Activity deck
 
@@ -115,23 +113,23 @@ A short rules panel stays on the side and can be hidden. The main area has two t
 - Pick the player who has just arrived. The site shows which round they are on.
 - A big **Draw challenge** button shows a category at the top, then rolls a d12 below it that sets the count. The activity appears full size with its category, difficulty and count multiplier.
 - An activity is never repeated for the same player. **Reroll** is available.
-- **Start** and **Done** buttons run the timer, which stops at 30 seconds.
+- **Start** and **Done** buttons run the timer. It stops at the limit: 30 seconds, or 2 minutes for drawing.
 - The judge ticks **Completed** and **Entertaining**, sees the points breakdown, and presses **Save round**. **Run again** resets the timer for that activity.
 
 **Scores tab**
 - One row per player: round 1, 2 and 3 times, completed and fun ticks, total points and time, and notes.
 - Players who have finished all three rounds are ranked by most points. Ties share the place. Others are marked as in progress.
 - Any score can be corrected by hand.
-- Each player has a free-text note and quick tags for **Chaotic** and **Unlucky**.
-- An awards area shows the champion, and lets the host pick the other two winners.
+- When every player has finished all three rounds, a pop-up offers to go to the scores. The scores page then plays confetti and a big winner pop-up that can be closed. A button replays it.
+- The Champion card shows the winner. Chaotic and Unlucky are judged each round, so there are no tags or notes here.
 
 **New game**
-- Clears scores, notes and awards after a confirmation. Used to wipe test data before the real game.
+- Clears scores after a confirmation. Used to wipe test data before the real game.
 - Offers to keep the player names, and to save the finished game to the tournament first.
 
 **Tournament tab**
 - Holds every game saved with "New game". Nothing is lost when a new game starts.
-- Ranks each player by their best game, with average, games played and Chaotic/Unlucky counts.
+- Ranks each player by their best game, with average and games played.
 - A game log shows each saved game. **Wipe tournament** clears only this history, never the current game.
 
 ## Not in version 1
