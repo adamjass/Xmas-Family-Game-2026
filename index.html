@@ -6,162 +6,179 @@
 <title>Merry Mayhem</title>
 <style>
   :root{
-    --pine:#0d2c22; --gold:#e0b96a; --gold2:#f8e6b0; --cream:#fbf3e1;
-    --ink:#2b1c16; --red:#b2202f; --green:#1f7a4d; --muted:#7a6a5a; --line:rgba(43,28,22,.14);
+    --night:#1d1447; --ink:#2a1640; --cream:#fff8ea; --paper:#fffdf6;
+    --tomato:#ff5a5f; --mint:#34d399; --sun:#ffc83d; --bubble:#ff7eb6; --sky:#5ccfff; --grape:#8b5cf6;
+    --line:rgba(42,22,64,.16); --muted:#7a6a8c;
   }
   *{box-sizing:border-box}
   html,body{margin:0}
   body{
-    min-height:100vh; color:var(--cream); overflow-x:hidden; font-size:17px;
-    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    min-height:100vh; color:var(--ink); overflow-x:hidden; font-size:17px;
+    font-family:"Trebuchet MS","Avenir Next Rounded","Arial Rounded MT Bold",Verdana,sans-serif;
     background:
-      radial-gradient(1000px 600px at 12% -8%,#1f5b46 0%,transparent 60%),
-      radial-gradient(900px 560px at 108% 108%,#701c2a 0%,transparent 58%),
-      linear-gradient(165deg,#0d2c22,#071913);
+      radial-gradient(520px 380px at 8% 12%,rgba(255,126,182,.35),transparent 70%),
+      radial-gradient(600px 420px at 96% 18%,rgba(92,207,255,.3),transparent 70%),
+      radial-gradient(700px 500px at 50% 120%,rgba(52,211,153,.35),transparent 70%),
+      linear-gradient(160deg,#2b1b6b 0%,#1d1447 55%,#12405e 100%);
+    color:#fff;
   }
-  #bg{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:0}
+  #bg{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:4}
   .lights{
-    position:relative; z-index:2; height:14px;
+    position:relative; z-index:2; height:16px;
     background:
-      radial-gradient(circle at 9px 8px,#ff6b6b 0 4px,transparent 5px) 0 0/54px 14px repeat-x,
-      radial-gradient(circle at 27px 8px,#ffd76a 0 4px,transparent 5px) 0 0/54px 14px repeat-x,
-      radial-gradient(circle at 45px 8px,#7ee2a8 0 4px,transparent 5px) 0 0/54px 14px repeat-x,
-      linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)) 0 4px/100% 2px no-repeat;
-    animation:twinkle 2.6s ease-in-out infinite alternate;
+      radial-gradient(circle at 9px 8px,#ff5a5f 0 5px,transparent 6px) 0 0/54px 16px repeat-x,
+      radial-gradient(circle at 27px 8px,#ffc83d 0 5px,transparent 6px) 0 0/54px 16px repeat-x,
+      radial-gradient(circle at 45px 8px,#34d399 0 5px,transparent 6px) 0 0/54px 16px repeat-x,
+      linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35)) 0 5px/100% 2px no-repeat;
+    animation:twinkle 1.6s ease-in-out infinite alternate;
   }
-  @keyframes twinkle{from{opacity:.7}to{opacity:1}}
-  .app{position:relative;z-index:1;max-width:1260px;margin:0 auto;padding:14px 20px 70px}
+  @keyframes twinkle{from{opacity:.6}to{opacity:1}}
+  .app{position:relative;z-index:1;max-width:1260px;margin:0 auto;padding:12px 20px 70px}
 
   header{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:18px}
-  h1{margin:0;font-size:46px;font-weight:600;font-style:italic;color:var(--gold2);letter-spacing:.5px;
-     text-shadow:0 2px 0 #4a1d12,0 0 26px rgba(224,185,106,.35)}
-  .sub{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);opacity:.9;margin-top:6px}
+  h1{margin:0;font-size:52px;font-weight:900;letter-spacing:-.5px;transform:rotate(-2deg);display:inline-block}
+  h1 span{display:inline-block;animation:bob 2.4s ease-in-out infinite}
+  h1 span:nth-child(odd){color:var(--sun)}
+  h1 span:nth-child(even){color:#fff}
+  h1 span:nth-child(3n){color:var(--mint)}
+  h1 span:nth-child(4n){color:var(--bubble)}
+  h1 span:nth-child(2){animation-delay:.15s}h1 span:nth-child(3){animation-delay:.3s}h1 span:nth-child(4){animation-delay:.45s}
+  h1 span:nth-child(5){animation-delay:.6s}h1 span:nth-child(6){animation-delay:.75s}h1 span:nth-child(7){animation-delay:.9s}
+  h1 span:nth-child(8){animation-delay:1.05s}h1 span:nth-child(9){animation-delay:1.2s}h1 span:nth-child(10){animation-delay:1.35s}
+  h1 span:nth-child(11){animation-delay:1.5s}h1 span:nth-child(12){animation-delay:1.65s}
+  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px) rotate(4deg)}}
+  .sub{font-size:14px;font-weight:700;letter-spacing:1px;color:var(--sun);margin-top:8px;transform:rotate(1.5deg)}
   .hdr-right{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-  .tabs{display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(0,0,0,.28);border:1px solid rgba(224,185,106,.4)}
-  .tabs button{background:transparent;color:var(--cream);padding:9px 18px;border-radius:999px;font-size:16px;border:0}
-  .tabs button.active{background:linear-gradient(#fff3cf,#ecd08a);color:var(--ink)}
+  .tabs{display:flex;gap:6px;padding:6px;border-radius:999px;background:rgba(255,255,255,.12)}
+  .tabs button{background:transparent;color:#fff;padding:10px 18px;border-radius:999px;font-size:16px;font-weight:800;box-shadow:none}
+  .tabs button.active{background:var(--sun);color:var(--ink);box-shadow:0 4px 0 #b27d00}
 
-  .layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start}
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:26px;align-items:start}
   .layout.rules-hidden{grid-template-columns:minmax(0,1fr)}
   .layout.rules-hidden aside{display:none}
   @media (max-width:960px){.layout{grid-template-columns:1fr}}
 
-  .card{position:relative;background:linear-gradient(180deg,#fffbf2,#f5e9cc);color:var(--ink);
-    border-radius:20px;padding:20px 22px;margin-bottom:20px;
-    box-shadow:0 18px 44px rgba(0,0,0,.4),inset 0 0 0 1px rgba(224,185,106,.6)}
-  .card::before{content:"";position:absolute;inset:7px;border:1px dashed rgba(178,32,47,.18);border-radius:14px;pointer-events:none}
-  .card.tape::after{content:"";position:absolute;top:-11px;left:50%;width:120px;height:24px;margin-left:-60px;
-    background:rgba(178,32,47,.22);transform:rotate(-2.5deg);border-radius:3px}
-  .card h2{margin:0 0 10px;font-size:22px;font-style:italic;color:var(--red);font-weight:600}
-  .kicker{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .card{position:relative;background:var(--paper);color:var(--ink);padding:22px 24px;margin-bottom:24px;
+    border:4px solid var(--ink);border-radius:34px 22px 40px 26px / 26px 40px 22px 34px;
+    box-shadow:9px 9px 0 var(--ink)}
+  .card.blob{border-radius:58% 42% 50% 50% / 44% 56% 44% 56%;padding:30px 30px 26px;transform:rotate(-.4deg)}
+  .card.tilt{transform:rotate(.6deg)}
+  .card h2{margin:0 0 10px;font-size:26px;font-weight:900;color:var(--tomato);transform:rotate(-1deg);display:inline-block}
+  .pin{position:absolute;top:-14px;left:50%;margin-left:-52px;width:104px;height:26px;background:var(--sky);
+    border:3px solid var(--ink);border-radius:6px;transform:rotate(-4deg);opacity:.95}
+  .kicker{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--grape);font-weight:900}
   .muted{color:var(--muted)}
   .small{font-size:14px}
-  .tiny{font-size:12px;color:var(--muted)}
+  .tiny{font-size:12px;color:var(--muted);font-weight:700}
   .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-  .hint{font-size:15px;color:var(--muted);margin:12px 0 0;text-align:center}
-  .warn{color:var(--red);font-weight:700}
+  .hint{font-size:15px;color:var(--muted);margin:12px 0 0;text-align:center;font-weight:700}
+  .warn{color:var(--tomato);font-weight:900}
 
-  button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:11px 18px;color:#fff;
-    background:linear-gradient(#34a06a,#1d6a43);box-shadow:0 5px 0 #0f3a25,0 10px 18px rgba(0,0,0,.25);
-    transition:transform .12s,box-shadow .2s,opacity .2s}
-  button:hover:not(:disabled){transform:translateY(-1px)}
-  button:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 #0f3a25}
-  button:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
-  button.primary{background:linear-gradient(#cf3442,#9b1a27);box-shadow:0 5px 0 #5e0f18,0 10px 18px rgba(0,0,0,.25)}
-  button.primary:active:not(:disabled){box-shadow:0 2px 0 #5e0f18}
-  button.ghost{background:rgba(255,255,255,.12);color:inherit;box-shadow:none;border:1px solid rgba(224,185,106,.6)}
-  .card button.ghost{color:var(--ink);background:#fff;border-color:rgba(43,28,22,.28)}
-  button.danger{background:linear-gradient(#cf3442,#9b1a27);box-shadow:0 5px 0 #5e0f18}
-  button.big{font-size:21px;padding:15px 26px}
-  button.small{padding:7px 12px;font-size:14px}
-  .hdr-right button.ghost{padding:9px 14px}
+  button{font:inherit;font-weight:900;cursor:pointer;border:3px solid var(--ink);border-radius:16px;padding:11px 18px;color:var(--ink);
+    background:var(--mint);box-shadow:0 6px 0 var(--ink);transition:transform .12s,box-shadow .12s,filter .2s}
+  button:hover:not(:disabled){transform:translateY(-2px) rotate(-.5deg);filter:brightness(1.05)}
+  button:active:not(:disabled){transform:translateY(4px);box-shadow:0 2px 0 var(--ink)}
+  button:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:0 3px 0 var(--ink)}
+  button.primary{background:var(--tomato);color:#fff}
+  button.ghost{background:#fff;color:var(--ink)}
+  button.danger{background:var(--bubble);color:var(--ink)}
+  button.big{font-size:22px;padding:15px 28px}
+  button.small{padding:7px 13px;font-size:14px;box-shadow:0 4px 0 var(--ink)}
+  .hdr-right button{background:#fff;color:var(--ink)}
 
-  input,select,textarea{font:inherit;padding:8px 10px;border:1px solid rgba(43,28,22,.25);border-radius:10px;background:#fff;color:var(--ink);max-width:100%}
-  textarea{width:100%;min-height:56px;font-size:15px;resize:vertical}
+  input,select,textarea{font:inherit;font-weight:700;padding:8px 11px;border:3px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);max-width:100%}
+  input[type=checkbox]{width:20px;height:20px;accent-color:var(--tomato);margin-right:6px}
 
-  .prow{display:flex;gap:10px;align-items:center;padding:6px;border-radius:12px;margin-bottom:6px}
-  .prow.active{background:#fff1c2}
-  .prow input{flex:1;min-width:120px;font-size:17px}
+  .prow{display:flex;gap:10px;align-items:center;padding:8px;border-radius:18px;margin-bottom:8px;border:3px dashed transparent}
+  .prow.active{background:#fff3c4;border-color:var(--sun)}
+  .prow input{flex:1;min-width:120px;font-size:18px}
 
-  .stage-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
-  .pips{display:flex;gap:6px;padding-top:6px}
-  .pips span{width:15px;height:15px;border-radius:50%;border:2px solid var(--red);display:inline-block}
-  .pips span.done{background:var(--green);border-color:var(--green)}
-  .pips span.now{box-shadow:0 0 0 4px rgba(178,32,47,.18)}
+  .pips{display:flex;gap:7px;padding-top:6px}
+  .pips span{width:18px;height:18px;border-radius:50%;border:3px solid var(--ink);display:inline-block;background:#fff}
+  .pips span.done{background:var(--mint)}
+  .pips span.now{background:var(--sun);transform:scale(1.2)}
 
-  .reel{text-align:center;font-size:46px;font-weight:700;font-style:italic;color:var(--red);min-height:66px;
-    display:flex;align-items:center;justify-content:center;margin:8px 0 2px;letter-spacing:.5px}
-  .reel.spin{color:#8a6a45;filter:blur(.7px)}
+  .reel{text-align:center;font-size:50px;font-weight:900;color:var(--tomato);min-height:70px;
+    display:flex;align-items:center;justify-content:center;margin:8px 0 2px;transform:rotate(-2deg)}
+  .reel.spin{color:var(--grape);filter:blur(.6px)}
   .reel.pop{animation:pop .5s cubic-bezier(.2,.8,.2,1)}
-  @keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.07);opacity:1}100%{transform:scale(1)}}
-  .dicewrap{display:flex;flex-direction:column;align-items:center;gap:12px;margin:8px 0 4px}
-  .die{width:100px;height:100px;display:grid;place-items:center;font-size:40px;font-weight:700;color:var(--ink);
-    background:radial-gradient(circle at 32% 26%,#fffbe6,#e8c574 52%,#a57a2a);box-shadow:0 8px 16px rgba(0,0,0,.25)}
+  @keyframes pop{0%{transform:scale(.5) rotate(-10deg);opacity:0}70%{transform:scale(1.1) rotate(-1deg);opacity:1}100%{transform:scale(1) rotate(-2deg)}}
+  .dicewrap{display:flex;flex-direction:column;align-items:center;gap:14px;margin:8px 0 4px}
+  .die{width:104px;height:104px;display:grid;place-items:center;font-size:42px;font-weight:900;color:var(--ink);
+    background:radial-gradient(circle at 32% 26%,#fffdf0,#ffd95c 55%,#ffb020);border:4px solid var(--ink);box-shadow:0 8px 0 var(--ink)}
   .die.rolling{animation:tumble .95s cubic-bezier(.2,.7,.2,1)}
   @keyframes tumble{0%{transform:rotate(0) scale(1)}50%{transform:rotate(540deg) scale(1.18)}100%{transform:rotate(1080deg) scale(1)}}
-  .bands{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-  .bands span{min-width:118px;text-align:center;padding:7px 12px;border-radius:10px;font-size:15px;
-    border:1px solid rgba(43,28,22,.22);opacity:.45;transition:all .25s}
-  .bands span.hit{opacity:1;background:var(--gold2);border-color:var(--gold);font-weight:700;transform:scale(1.05)}
-  .solo-note{text-align:center;font-style:italic;color:var(--muted);margin:8px 0}
+  .bands{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+  .bands span{min-width:116px;text-align:center;padding:7px 12px;border-radius:14px;font-size:15px;font-weight:900;
+    border:3px solid var(--ink);background:#fff;opacity:.4;transition:all .25s}
+  .bands span.hit{opacity:1;background:var(--sun);transform:rotate(-3deg) scale(1.08)}
+  .solo-note{text-align:center;font-weight:900;color:var(--grape);margin:8px 0;font-size:18px}
 
-  .tagrow{margin-top:6px}
-  .cat,.diff,.mult{display:inline-block;border-radius:999px;padding:4px 13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;font-size:14px;margin-right:6px}
-  .cat{background:var(--gold);color:var(--ink)}
-  .diff.d0{background:#e4f2e9}
-  .diff.d1{background:#ffd9a8}
-  .diff.d2{background:#ff9a9a}
-  .mult{background:var(--ink);color:#fff}
-  .challenge-text{font-size:36px;font-weight:700;line-height:1.2;margin:10px 0;font-family:inherit}
-  .clock{font-size:80px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--green);line-height:1.1;text-align:center}
-  .limit{text-align:center;font-style:italic;color:var(--muted)}
-  .bar{height:9px;border-radius:99px;background:rgba(43,28,22,.12);overflow:hidden;margin:6px 0 4px}
-  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#34a06a,#e0b96a,#b2202f)}
-  .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+  .tagrow{margin-top:8px}
+  .cat,.diff,.mult{display:inline-block;border-radius:999px;padding:4px 13px;font-weight:900;text-transform:uppercase;letter-spacing:1px;font-size:13px;margin-right:6px;border:2px solid var(--ink)}
+  .cat{background:var(--sun)}
+  .diff.d0{background:#c9f5df}
+  .diff.d1{background:#ffd3a8}
+  .diff.d2{background:#ffb3c7}
+  .mult{background:var(--sky)}
+  .challenge-text{font-size:38px;font-weight:900;line-height:1.15;margin:12px 0;color:var(--ink)}
+  .clock{font-size:86px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--mint);line-height:1.05;text-align:center;
+    text-shadow:4px 4px 0 var(--ink)}
+  .limit{text-align:center;font-weight:800;color:var(--muted)}
+  .bar{height:14px;border-radius:99px;background:#eee;border:3px solid var(--ink);overflow:hidden;margin:8px 0 4px}
+  .bar i{display:block;height:100%;width:0;background:repeating-linear-gradient(45deg,var(--mint) 0 12px,#22b57f 12px 24px)}
+  .actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:16px}
 
-  .judge{border-top:2px dashed var(--line);margin-top:16px;padding-top:12px}
-  .judge label{display:block;font-size:20px;padding:6px 0}
-  .judge input[type=checkbox],.flags input{transform:scale(1.35);margin-right:8px}
-  .breakdown{font-size:18px;background:#fff1c2;border-radius:12px;padding:10px 14px;margin:10px 0}
-  .pill{display:inline-block;background:#f4efe6;border-radius:999px;padding:4px 12px;margin:10px 6px 0 0;font-size:14px}
-  .pill.ok{background:#d9f0e2}
+  .judge{border-top:4px dashed var(--ink);margin-top:18px;padding-top:14px}
+  .judge label{display:block;font-size:19px;padding:6px 0;font-weight:800}
+  .breakdown{font-size:17px;background:#fff3c4;border:3px solid var(--ink);border-radius:18px;padding:10px 14px;margin:10px 0;font-weight:700}
+  .pill{display:inline-block;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:4px 12px;margin:10px 6px 0 0;font-size:14px;font-weight:800}
+  .pill.ok{background:#c9f5df}
 
   table{border-collapse:collapse;width:100%}
-  th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
-  th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+  th,td{border-bottom:2px dashed rgba(42,22,64,.18);padding:9px 8px;text-align:left;vertical-align:top}
+  th{font-size:12px;color:var(--grape);text-transform:uppercase;letter-spacing:1px;font-weight:900}
   td.num{text-align:right;font-variant-numeric:tabular-nums}
-  td.rank{width:44px;color:var(--red);font-weight:700}
+  td.rank{width:50px;color:var(--tomato);font-weight:900;font-size:20px}
+  td.points{font-size:22px;font-weight:900;color:var(--ink)}
   .scroll{overflow-x:auto}
   .flags{display:flex;gap:8px;margin-top:4px;flex-wrap:wrap}
-  .flags label{font-size:14px;display:flex;align-items:center}
-  .rpts{font-size:14px;font-weight:700;color:var(--red);margin-top:4px}
-  .tag{display:flex;align-items:center;gap:4px;margin-bottom:4px;font-size:14px}
-  .points-box{background:#fff1c2;border-radius:12px;padding:10px 12px;margin:8px 0}
-  .awards p{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+  .flags label{font-size:14px;display:flex;align-items:center;font-weight:800}
+  .rpts{font-size:15px;font-weight:900;color:var(--tomato);margin-top:4px}
+  .points-box{background:#fff3c4;border:3px solid var(--ink);border-radius:18px;padding:10px 12px;margin:10px 0;font-weight:700}
 
-  aside .card{padding:16px 18px}
-  aside h3{margin:12px 0 6px;font-size:17px;font-style:italic;color:var(--red)}
-  aside ol,aside ul{padding-left:20px;margin:6px 0;line-height:1.45;font-size:16px}
+  aside .sticker{background:#fff;color:var(--ink);border:4px solid var(--ink);border-radius:26px 14px 28px 16px;padding:18px 18px;
+    box-shadow:8px 8px 0 var(--ink);transform:rotate(-1.5deg)}
+  aside h3{margin:12px 0 6px;font-size:18px;font-weight:900;color:var(--grape)}
+  aside ol,aside ul{padding-left:20px;margin:6px 0;line-height:1.45;font-size:16px;font-weight:600}
   aside li{margin-bottom:6px}
-  .champ{font-size:34px;font-style:italic;color:var(--red);margin:4px 0}
+  aside h2{margin:0 0 8px;font-size:24px;font-weight:900;color:var(--tomato)}
 
-  details.log{border-top:1px solid var(--line);padding:10px 2px}
-  details.log summary{cursor:pointer;font-size:17px;padding:4px 0}
+  details.log{border-top:3px dashed rgba(42,22,64,.2);padding:10px 2px}
+  details.log summary{cursor:pointer;font-size:17px;font-weight:800;padding:4px 0}
   details.log table{margin-top:8px}
   details.log td{padding:7px 6px}
-  .pill-tag{display:inline-block;font-size:12px;padding:3px 9px;border-radius:99px;margin-right:4px;color:#fff}
-  .pill-tag.chaotic{background:#d9482b}
-  .pill-tag.unlucky{background:#3d4d8f}
 
-  dialog{border:2px solid var(--line);border-radius:18px;max-width:480px;font:inherit;color:var(--ink);background:#fffbf2;box-shadow:0 20px 50px rgba(0,0,0,.5)}
-  dialog::backdrop{background:rgba(5,20,15,.6)}
-  dialog label{display:block;margin:14px 0;font-size:17px}
+  dialog{border:4px solid var(--ink);border-radius:30px;max-width:500px;font:inherit;color:var(--ink);background:var(--paper);
+    box-shadow:14px 14px 0 var(--ink)}
+  dialog::backdrop{background:rgba(20,8,50,.7)}
+  dialog h2{margin:0;color:var(--tomato);font-size:28px;font-weight:900}
+  dialog label{display:block;margin:14px 0;font-size:17px;font-weight:800}
   [hidden]{display:none !important}
 
+  .celebrate{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:rgba(20,8,50,.72);backdrop-filter:blur(2px)}
+  .celebrate .pop-card{text-align:center;background:var(--sun);border:6px solid var(--ink);border-radius:50px 30px 54px 34px;
+    padding:30px 40px 26px;box-shadow:16px 16px 0 var(--ink);transform:rotate(-3deg);animation:pop .6s cubic-bezier(.2,.8,.2,1)}
+  .celebrate .eyebrow{font-size:24px;font-weight:900;color:var(--ink)}
+  .celebrate .winner{font-size:clamp(56px,11vw,120px);font-weight:900;color:#fff;line-height:1;
+    text-shadow:6px 6px 0 var(--ink),-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink);margin:10px 0}
+  .celebrate .detail{font-size:24px;font-weight:800;color:var(--ink)}
+  .celebrate button{margin-top:18px}
+
   .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);opacity:0;z-index:5;
-    background:rgba(13,44,34,.96);color:var(--gold2);padding:12px 20px;border-radius:14px;
-    border:1px solid rgba(224,185,106,.6);box-shadow:0 12px 30px rgba(0,0,0,.45);transition:all .35s;pointer-events:none}
-  .toast.show{opacity:1;transform:translate(-50%,0)}
+    background:#fff;color:var(--ink);padding:12px 20px;border-radius:20px;border:4px solid var(--ink);
+    box-shadow:6px 6px 0 var(--ink);transition:all .35s;pointer-events:none;font-weight:900;font-size:17px}
+  .toast.show{opacity:1;transform:translate(-50%,0) rotate(-1deg)}
 </style>
 </head>
 <body>
@@ -171,8 +188,8 @@
 <div class="app">
 <header>
   <div>
-    <h1>Merry Mayhem</h1>
-    <div class="sub">✦ a family challenge, decided by dice ✦</div>
+    <h1 id="title"></h1>
+    <div class="sub">a family challenge, decided by dice ✦</div>
   </div>
   <div class="hdr-right">
     <nav class="tabs">
@@ -180,8 +197,8 @@
       <button id="tabScores" onclick="setView('scores')">Scores</button>
       <button id="tabTourney" onclick="setView('tourney')">Tournament</button>
     </nav>
-    <button class="ghost" id="toggleRules" onclick="toggleRules()">Hide rules</button>
-    <button class="ghost" onclick="openNewGame()">New game</button>
+    <button id="toggleRules" onclick="toggleRules()">Hide rules</button>
+    <button onclick="openNewGame()">New game</button>
   </div>
 </header>
 
@@ -193,22 +210,23 @@
   </main>
 
   <aside>
-    <div class="card">
+    <div class="sticker">
       <h2>House rules</h2>
       <ol>
         <li>Pick who’s up, then press <b>Draw challenge</b>.</li>
-        <li>A category comes up first. Then the d12 decides how many: <b>1–4</b> is one, <b>5–8</b> is two, <b>9–12</b> is three.</li>
-        <li>Name and Say are always one challenge.</li>
-        <li>Press <b>Start</b> when ready. Each challenge has 30 seconds. Press <b>Done</b> when finished.</li>
+        <li>A category comes up first. Then the d12 sets the amount.</li>
+        <li><b>Drawing</b> is chunked: <b>1–4</b> is one, <b>5–8</b> is two, <b>9–12</b> is three.</li>
+        <li><b>Move</b> uses the full d12, so a 9 means 9 of them.</li>
+        <li><b>Name</b> and <b>Say</b> are always one.</li>
+        <li>Press <b>Start</b>. Move, name and say get 30 seconds. Drawing gets 2 minutes.</li>
         <li>The judge ticks Completed and Entertaining, then saves the round.</li>
         <li>Nobody gets the same challenge twice.</li>
-        <li>Three rounds per player.</li>
       </ol>
       <h3>Scoring</h3>
       <ul>
-        <li><b>Time points:</b> 30 minus your seconds, divided by 10. Instant is 3, 20 seconds is 1, 30 seconds is 0.</li>
+        <li><b>Time points:</b> instant is the top score, and it falls to 0 at the limit. Move, name and say are worth up to 3. Drawing is worth up to 5.</li>
         <li><b>Entertaining:</b> judge’s call, +1.</li>
-        <li><b>Difficulty bonus:</b> the challenge’s level (Standard 1, Hard 2, Really hard 3) times the count (1, 2 or 3).</li>
+        <li><b>Difficulty bonus:</b> level (Standard 1, Hard 2, Really hard 3) times the band multiplier (1–4 ×1, 5–8 ×2, 9–12 ×3).</li>
         <li>Not completed: 0 points for that round. The time still counts.</li>
       </ul>
       <div class="points-box"><b>Most points wins.</b> Ties share the place.</div>
@@ -218,30 +236,43 @@
 </div>
 
 <dialog id="newGameDlg">
-  <h2 style="margin:0;color:var(--red);font-style:italic">Start a new game?</h2>
-  <p>This clears this game’s scores, notes and awards.</p>
+  <h2>Start a new game?</h2>
+  <p>This clears this game’s scores.</p>
   <label><input type="checkbox" id="keepNames" checked> Keep player names</label>
   <label><input type="checkbox" id="saveFirst" checked> Save this game to the tournament first</label>
   <div class="row" style="justify-content:flex-end">
     <button class="ghost" onclick="$('newGameDlg').close()">Cancel</button>
-    <button class="danger" onclick="confirmNewGame()">Start new game</button>
+    <button class="primary" onclick="confirmNewGame()">Start new game</button>
   </div>
 </dialog>
+
+<dialog id="doneDlg">
+  <h2>Everyone’s finished! 🎉</h2>
+  <p style="font-weight:800;font-size:18px">All players have done their three rounds. Want to see the scores?</p>
+  <div class="row" style="justify-content:flex-end">
+    <button class="ghost" onclick="$('doneDlg').close()">Not yet</button>
+    <button class="primary" onclick="goToScoresAfterDone()">Show me the scores</button>
+  </div>
+</dialog>
+
+<div class="celebrate" id="celebrate" hidden onclick="closeCelebrate(event)">
+  <div class="pop-card" id="celebrateCard"></div>
+</div>
 
 <div id="toast" class="toast" role="status"></div>
 
 <script>
 /* ============ CONFIG ============ */
-const KEY = 'merryMayhem.v2';
-const TIME_LIMIT = 30;       // seconds; the timer stops here and records 30
-const TIME_DIVISOR = 10;     // time points = (30 - seconds) / 10
+const KEY = 'merryMayhem.v3';
+const LIMITS = {move: 30, draw: 120, name: 30, say: 30};   // seconds per challenge
+const MAX_PTS = {move: 3, draw: 5, name: 3, say: 3};        // points for an instant finish
 const ENTERTAINING_PTS = 1;
 const DIFF = [
   {label:'Standard',    base:1},
   {label:'Hard',        base:2},
   {label:'Really hard', base:3}
 ];
-// Categories. solo ones are always one challenge and skip the dice.
+// Categories. solo ones are always one challenge and skip the count dice.
 const CATS = {
   move: {label:'Move', solo:false, mark:'◆'},
   draw: {label:'Draw', solo:false, mark:'✎'},
@@ -252,12 +283,11 @@ const CAT_KEYS = Object.keys(CATS);
 const pl = (n, one, many) => n === 1 ? one : many;
 
 /* ============ DECK ============ */
-// Non-solo items use N, which is the count from the dice (1 to 3).
+// move uses the full d12 as N. draw uses the band (1 to 3). name and say are fixed.
 const DECK = [];
 const act = (cat, diff, f) => DECK.push({id: DECK.length + 1, cat, diff, f});
 const fixed = (cat, diff, text) => act(cat, diff, () => text);
 
-// Move
 act('move',0,n => `Do ${n} ${pl(n,'jumping jack','jumping jacks')}`);
 act('move',0,n => `Do ${n} ${pl(n,'squat','squats')}`);
 act('move',0,n => `Clap above your head ${n} ${pl(n,'time','times')}`);
@@ -291,7 +321,6 @@ act('move',0,n => `Do ${n} elf march ${pl(n,'step','steps')}`);
 act('move',0,n => `March in place with high knees for ${n} ${pl(n,'second','seconds')}`);
 act('move',2,n => `Freeze like a statue for ${n} ${pl(n,'second','seconds')}`);
 
-// Draw
 act('draw',0,n => `Draw ${n} ${pl(n,'monkey','monkeys')}`);
 act('draw',0,n => `Draw ${n} ${pl(n,'car','cars')}`);
 act('draw',0,n => `Draw ${n} ${pl(n,'snowman','snowmen')}`);
@@ -323,7 +352,6 @@ act('draw',2,n => `Draw ${n} ${pl(n,'wizard eating spaghetti','wizards eating sp
 act('draw',0,n => `Draw ${n} ${pl(n,'of your favorite pet','of your favorite pets')}`);
 act('draw',2,n => `Draw ${n} ${pl(n,'sleigh pulled by a tired reindeer','sleighs pulled by tired reindeer')}`);
 
-// Name (solo, fixed text)
 fixed('name',0,'Name 5 Christmas things.');
 fixed('name',0,'Name 4 reindeer.');
 fixed('name',0,'Name 5 Christmas songs.');
@@ -347,7 +375,6 @@ fixed('name',0,'Name 4 reasons to be merry.');
 fixed('name',0,'Name 5 things you can wrap.');
 fixed('name',0,'Name 5 animals in a nativity scene.');
 
-// Say (solo, fixed text)
 fixed('say',2,'Say “Peter Piper picked a peck of pickled peppers” as fast as you can.');
 fixed('say',0,'Say “Ho ho ho” once, extra jolly.');
 fixed('say',1,'Do a reindeer impression.');
@@ -365,24 +392,26 @@ fixed('say',0,'Say “Ho ho ho” like a surprised penguin.');
 fixed('say',2,'Say “Unique New York” five times fast.');
 fixed('say',2,'Say “How much wood would a woodchuck chuck” as fast as you can.');
 fixed('say',0,'Tell a joke about elves.');
+fixed('say',0,'Say “Sleigh bells ring” in a dramatic movie voice.');
 fixed('say',0,'Say “Good tidings” with a completely serious face.');
 fixed('say',0,'Say “Five golden rings” very slowly.');
 fixed('say',2,'Say “Freezing fingers” three times fast.');
-fixed('say',0,'Say “Sleigh bells ring” in a dramatic movie voice.');
 
-const bandOf = roll => roll <= 4 ? 1 : roll <= 8 ? 2 : 3;   // d12 to count
+const bandOf = roll => roll <= 4 ? 1 : roll <= 8 ? 2 : 3;   // d12 to band
 
 /* ============ STATE ============ */
+const uid = () => Math.random().toString(36).slice(2, 10);
 function freshRounds(){ return [0,1,2].map(() => ({challenge:null, time:null, ok:true, ent:false, scored:false})); }
-function newPlayer(name){
-  return {id:uid(), name, rounds:freshRounds(), used:[], note:'', chaotic:false, unlucky:false};
-}
-function defaults(){ return {players:[], activeId:null, awards:{chaotic:'', unlucky:''}, tournament:[]}; }
+function newPlayer(name){ return {id:uid(), name, rounds:freshRounds(), used:[]}; }
+function defaults(){ return {players:[], activeId:null, tournament:[], gameId:uid(), celebratedFor:null}; }
 function load(){
-  try {
-    const s = JSON.parse(localStorage.getItem(KEY));
-    if (s && Array.isArray(s.players)) return Object.assign(defaults(), s);
-  } catch(e){}
+  // Reads this version's data first, then falls back to the last version's so nothing disappears
+  for (const k of [KEY, 'merryMayhem.v2']){
+    try {
+      const s = JSON.parse(localStorage.getItem(k));
+      if (s && Array.isArray(s.players)) return Object.assign(defaults(), s);
+    } catch(e){}
+  }
   return defaults();
 }
 function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
@@ -390,27 +419,28 @@ function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch
 let state = load();
 let view = 'play';
 let animating = false;
-let timer = null;   // {pid, i, start, raf} while the clock runs
+let timer = null;   // {pid, i, start, limit, raf} while the clock runs
 
 /* ============ HELPERS ============ */
 const $ = id => document.getElementById(id);
-const uid = () => Math.random().toString(36).slice(2, 10);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = t => t == null ? '—' : t.toFixed(1);
 const getP = id => state.players.find(p => p.id === id);
 const active = () => getP(state.activeId) || null;
 const itemOf = r => r.challenge ? DECK.find(x => x.id === r.challenge.item) : null;
 const textOf = r => { const it = itemOf(r); return it ? it.f(r.challenge.n) : ''; };
-const elapsed = () => timer ? Math.min(TIME_LIMIT, (performance.now() - timer.start) / 1000) : 0;
+const limitOf = r => (r.challenge && r.challenge.limit) || LIMITS.move;
+const maxPtsOf = r => { const it = itemOf(r); return it ? MAX_PTS[it.cat] : 3; };
 const diffTag = it => `<span class="diff d${it.diff}">${DIFF[it.diff].label} · base ${DIFF[it.diff].base}</span>`;
 function shuffle(a){ a = a.slice(); for (let i = a.length-1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
 const sleep = ms => new Promise(res => setTimeout(res, ms));
 
 /* ============ SCORING ============ */
-const timePts = t => Math.max(0, Math.round(((TIME_LIMIT - t) / TIME_DIVISOR) * 10) / 10);
-function bonusOf(r){ const it = itemOf(r); return it ? DIFF[it.diff].base * r.challenge.n : 0; }
+// Time points fall in a straight line from the max at instant to 0 at the limit.
+const timePts = (t, r) => Math.max(0, Math.round(maxPtsOf(r) * (1 - t / limitOf(r)) * 10) / 10);
+function bonusOf(r){ const it = itemOf(r); return it ? DIFF[it.diff].base * (r.challenge.mult ?? r.challenge.n) : 0; }
 function breakdown(r){
-  const tp = timePts(r.time);
+  const tp = timePts(r.time, r);
   const ent = r.ent ? ENTERTAINING_PTS : 0;
   const bonus = bonusOf(r);
   return {tp, ent, bonus, total: Math.round((tp + ent + bonus) * 10) / 10};
@@ -421,6 +451,7 @@ const tt = p => p.rounds.reduce((s, r) => s + (r.scored && r.time != null ? r.ti
 const finished = p => p.rounds.every(r => r.scored);
 const roundsDone = p => p.rounds.filter(r => r.scored).length;
 const currentIndex = p => p.rounds.findIndex(r => !r.scored);   // -1 when all three are saved
+const allDone = () => state.players.length > 0 && state.players.every(finished);
 
 function ranked(){
   const fin = state.players.filter(finished).sort((a,b) => pts(b)-pts(a));
@@ -486,7 +517,9 @@ async function draw(){
   const cat = CAT_KEYS[Math.floor(Math.random() * CAT_KEYS.length)];
   const solo = CATS[cat].solo;
   const roll = solo ? null : 1 + Math.floor(Math.random() * 12);
-  const n = solo ? 1 : bandOf(roll);
+  const band = solo ? 1 : bandOf(roll);
+  // Drawing is chunked into 1 to 3. Move uses the full roll as its amount. Name and say are always 1.
+  const n = solo ? 1 : (cat === 'draw' ? band : roll);
   const it = pick(p, cat);
 
   animating = true;
@@ -496,7 +529,7 @@ async function draw(){
   if (!solo) await spinDie(roll);
   else await sleep(350);
 
-  r.challenge = {item: it.id, n, roll};
+  r.challenge = {item: it.id, n, roll, mult: band, limit: LIMITS[cat]};
   p.used.push(it.id);
   animating = false;
   save(); render();
@@ -507,26 +540,27 @@ function startTimer(){
   const p = active(); if (!p || timer) return;
   const i = currentIndex(p); if (i < 0) return;
   const r = p.rounds[i]; if (!r.challenge || r.time != null) return;
-  timer = {pid:p.id, i, start:performance.now(), raf:0};
+  timer = {pid:p.id, i, start:performance.now(), limit:limitOf(r), raf:0};
   render(); tick();
 }
 function tick(){
   if (!timer) return;
   const el = (performance.now() - timer.start) / 1000;
-  if (el >= TIME_LIMIT){ stopTimer(TIME_LIMIT); return; }
+  if (el >= timer.limit){ stopTimer(timer.limit); return; }
   const c = $('clock'); if (c) c.textContent = el.toFixed(1);
-  const b = $('barFill'); if (b) b.style.width = (el / TIME_LIMIT * 100) + '%';
+  const b = $('barFill'); if (b) b.style.width = (el / timer.limit * 100) + '%';
   timer.raf = requestAnimationFrame(tick);
 }
 function stopTimer(forced){
   if (!timer) return;
   cancelAnimationFrame(timer.raf);
-  const t = forced ?? Math.min(TIME_LIMIT, (performance.now() - timer.start) / 1000);
+  const limit = timer.limit;
+  const t = forced ?? Math.min(limit, (performance.now() - timer.start) / 1000);
   const p = getP(timer.pid); const r = p && p.rounds[timer.i];
   timer = null;
   if (r){
-    r.time = Math.min(TIME_LIMIT, Math.round(t * 10) / 10);
-    r.ok = r.time < TIME_LIMIT;   // hitting the limit means it was not finished in time
+    r.time = Math.min(limit, Math.round(t * 10) / 10);
+    r.ok = r.time < limit;   // hitting the limit means it was not finished in time
     r.ent = false;
     r.scored = false;
     save();
@@ -560,7 +594,12 @@ function saveRound(){
   const r = p.rounds[i]; if (r.time == null) return;
   r.scored = true; save();
   burstAt($('playView'));
-  toast(`${p.name} · round ${i+1}: ${pts(p).toFixed(1)} pts so far`);
+  if (allDone()){
+    $('doneDlg').showModal();
+    burst(innerWidth / 2, innerHeight / 3, 60);
+  } else {
+    toast(`${p.name} · round ${i+1}: ${pts(p).toFixed(1)} pts so far`);
+  }
   render();
 }
 function rerun(){
@@ -577,14 +616,11 @@ function setTime(pid, i, val){
   if (val === ''){ Object.assign(r, {time:null, ok:true, ent:false, scored:false}); }
   else {
     const n = parseFloat(val); if (isNaN(n)) return;
-    const t = Math.min(TIME_LIMIT, Math.max(0, Math.round(n * 10) / 10));
+    const t = Math.min(limitOf(r), Math.max(0, Math.round(n * 10) / 10));
     Object.assign(r, {time:t, scored:true});
   }
   save(); render();
 }
-function setNote(pid, v){ const p = getP(pid); if (p){ p.note = v; save(); } }
-function setTag(pid, k, v){ const p = getP(pid); if (p){ p[k] = v; save(); render(); } }
-function setAward(k, pid){ state.awards[k] = pid; save(); render(); }
 
 /* ============ NEW GAME & TOURNAMENT ============ */
 function hasScores(){ return state.players.some(p => p.rounds.some(r => r.scored)); }
@@ -592,17 +628,14 @@ function hasScores(){ return state.players.some(p => p.rounds.some(r => r.scored
 function snapshot(){
   return {
     id: uid(),
+    gameId: state.gameId,
     at: new Date().toISOString(),
-    awards: {...state.awards},
     players: state.players.map(p => ({
       pid: p.id,
       name: p.name,
       points: pts(p),
       time: Math.round(tt(p) * 10) / 10,
       finished: finished(p),
-      chaotic: !!p.chaotic,
-      unlucky: !!p.unlucky,
-      note: p.note || '',
       rounds: p.rounds.map(r => r.scored ? {time: r.time, pts: ptsOf(r), cat: itemOf(r) ? itemOf(r).cat : '', n: r.challenge ? r.challenge.n : 1} : null)
     })).filter(pl => pl.rounds.some(Boolean))
   };
@@ -619,7 +652,7 @@ function confirmNewGame(){
   if ($('saveFirst').checked && hasScores()) state.tournament.push(snapshot());
   state.players = keep ? state.players.map(p => newPlayer(p.name)) : [];
   state.activeId = state.players[0] ? state.players[0].id : null;
-  state.awards = {chaotic:'', unlucky:''};
+  state.gameId = uid();
   $('newGameDlg').close();
   save(); render();
   toast(keep ? 'New game. Same players.' : 'New game started');
@@ -629,11 +662,9 @@ function tourneyStats(){
   const map = {};
   for (const g of state.tournament){
     for (const pl2 of g.players){
-      const m = map[pl2.pid] || (map[pl2.pid] = {name: pl2.name, scores: [], chaotic: 0, unlucky: 0});
+      const m = map[pl2.pid] || (map[pl2.pid] = {name: pl2.name, scores: []});
       m.name = pl2.name;
       if (pl2.finished) m.scores.push(pl2.points);
-      if (pl2.chaotic) m.chaotic++;
-      if (pl2.unlucky) m.unlucky++;
     }
   }
   return Object.values(map).map(m => ({
@@ -652,7 +683,18 @@ function wipeTournament(){
 }
 
 /* ============ VIEW ============ */
-function setView(v){ view = v; render(); }
+function setView(v){
+  view = v;
+  if (v === 'scores' && allDone() && state.celebratedFor !== state.gameId){
+    state.celebratedFor = state.gameId; save();
+    setTimeout(showCelebrate, 150);
+  }
+  render();
+}
+function goToScoresAfterDone(){
+  $('doneDlg').close();
+  setView('scores');
+}
 function toggleRules(){
   const hidden = $('layout').classList.toggle('rules-hidden');
   $('toggleRules').textContent = hidden ? 'Show rules' : 'Hide rules';
@@ -661,6 +703,29 @@ let toastT;
 function toast(msg){
   const t = $('toast'); t.textContent = msg; t.classList.add('show');
   clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+function showCelebrate(){
+  const ranked2 = state.players.filter(finished).sort((a,b) => pts(b) - pts(a));
+  if (!ranked2.length) return;
+  const top = pts(ranked2[0]);
+  const winners = ranked2.filter(p => pts(p) === top);
+  const names = winners.map(p => p.name);
+  const headline = winners.length > 1 ? 'It’s a tie!' : 'Congratulations';
+  const winnerText = winners.length > 1 ? names.join(' & ') : names[0];
+  const detail = winners.length > 1
+    ? `${names.map(esc).join(' and ')} each won with ${top.toFixed(1)} points!`
+    : `${esc(names[0])} wins with ${top.toFixed(1)} points!`;
+  $('celebrateCard').innerHTML = `
+    <div class="eyebrow">${headline}</div>
+    <div class="winner">${esc(winnerText)}</div>
+    <div class="detail">${detail}</div>
+    <button class="primary big" onclick="closeCelebrate(true)">Hooray!</button>`;
+  $('celebrate').hidden = false;
+  for (let k = 0; k < 4; k++) setTimeout(() => confettiBurst(), k * 500);
+}
+function closeCelebrate(e){
+  if (e === true || (e && e.target && e.target.id === 'celebrate')) $('celebrate').hidden = true;
 }
 
 function render(){
@@ -678,9 +743,9 @@ function breakdownHtml(r){
   const b = breakdown(r);
   const it = itemOf(r);
   if (!r.ok) return `Time ${fmt(r.time)}s. Not completed, so this round is <b>0</b> points.`;
-  return `Time ${fmt(r.time)}s = <b>${b.tp.toFixed(1)}</b>` +
+  return `Time ${fmt(r.time)}s of ${limitOf(r)} = <b>${b.tp.toFixed(1)}</b>` +
     ` · Entertaining = <b>${b.ent}</b>` +
-    ` · ${DIFF[it.diff].label} ${DIFF[it.diff].base} × ${r.challenge.n} = <b>${b.bonus}</b>` +
+    ` · ${DIFF[it.diff].label} ${DIFF[it.diff].base} × ${r.challenge.mult ?? r.challenge.n} = <b>${b.bonus}</b>` +
     ` · Total <b>${b.total.toFixed(1)}</b>`;
 }
 
@@ -690,7 +755,7 @@ function renderPlay(){
   const locked = !!timer || animating;
   let h = '';
 
-  h += `<div class="card"><h2>Players</h2>`;
+  h += `<div class="card tilt"><span class="pin"></span><h2>Players</h2>`;
   if (!state.players.length) h += `<p class="muted">No players yet. Add the first one below.</p>`;
   for (const pl2 of state.players){
     const on = pl2.id === state.activeId;
@@ -706,54 +771,52 @@ function renderPlay(){
     <button class="small" onclick="addPlayer()">Add player</button>
   </div></div>`;
 
-  h += `<div class="card tape activity">`;
+  h += `<div class="card blob activity">`;
   if (!p){
-    h += `<h2>Activity table</h2><p class="big">Add a player and pick them to begin.</p>`;
+    h += `<h2>Activity table</h2><p style="font-size:22px;font-weight:800">Add a player and pick them to begin.</p>`;
   } else if (i < 0){
     h += `<h2>Activity table · ${esc(p.name)}</h2>
-      <p style="font-size:30px;font-weight:700">All three rounds done! ${pts(p).toFixed(1)} points in ${fmt(tt(p))}s.</p>`;
+      <p style="font-size:30px;font-weight:900">All three rounds done! ${pts(p).toFixed(1)} points in ${fmt(tt(p))}s.</p>`;
   } else {
     const r = p.rounds[i];
     const running = timer && timer.pid === p.id;
     h += `<h2>Activity table · ${esc(p.name)} · Round ${i+1} of 3</h2>`;
 
-    // Category reel and dice are always shown once the draw starts
     if (animating || r.challenge){
-      h += `<div class="reel" id="reel">${r.challenge && !animating ? `${CATS[itemOf(r).cat].mark} ${CATS[itemOf(r).cat].label}` : '…'}</div>`;
+      const cat = r.challenge && !animating ? itemOf(r).cat : null;
+      h += `<div class="reel" id="reel">${cat ? `${CATS[cat].mark} ${CATS[cat].label}` : '…'}</div>`;
       if (animating || (r.challenge && r.challenge.roll != null)){
         h += `<div class="dicewrap">
-          <div class="die" id="die">${animating ? '?' : (r.challenge.roll ?? '')}</div>
+          <div class="die" id="die">${animating ? '?' : r.challenge.roll}</div>
           <div class="bands">
-            <span data-b="1">1–4 · one</span><span data-b="2">5–8 · two</span><span data-b="3">9–12 · three</span>
+            <span data-b="1">1–4 · ×1</span><span data-b="2">5–8 · ×2</span><span data-b="3">9–12 · ×3</span>
           </div></div>`;
-        if (!animating) setTimeout(() => highlightBand(bandOf(r.challenge.roll)), 0);
-      } else {
+      } else if (!animating){
         h += `<div class="solo-note">Solo challenge. Always one, no dice.</div>`;
       }
     }
 
     if (!animating && r.challenge){
       const it = itemOf(r);
-      h += `<div class="tagrow"><span class="cat">${CATS[it.cat].label}</span>${diffTag(it)}<span class="mult">×${r.challenge.n} count</span></div>
+      const modeNote = it.cat === 'draw' ? `${r.challenge.n} to draw` : (it.cat === 'move' ? `amount ${r.challenge.n}` : '');
+      h += `<div class="tagrow"><span class="cat">${CATS[it.cat].label}</span>${diffTag(it)}<span class="mult">×${r.challenge.mult ?? r.challenge.n} bonus</span>${modeNote ? `<span class="pill">${modeNote}</span>` : ''}</div>
         <div class="challenge-text">${esc(textOf(r))}</div>`;
       h += `<div class="clock" id="clock">${running ? elapsed().toFixed(1) : (r.time != null ? fmt(r.time) : '0.0')}</div>`;
-      if (!running && r.time == null) h += `<div class="limit">Limit ${TIME_LIMIT} seconds</div>`;
-      if (running) h += `<div class="bar"><i id="barFill" style="width:${elapsed()/TIME_LIMIT*100}%"></i></div>`;
+      if (!running && r.time == null) h += `<div class="limit">Limit ${limitOf(r)} seconds</div>`;
+      if (running) h += `<div class="bar"><i id="barFill" style="width:${elapsed()/timer.limit*100}%"></i></div>`;
     }
 
     if (!animating && !r.challenge){
       h += `<p class="hint" style="font-size:20px">Ready when ${esc(p.name)} is. Draw a challenge for everyone to see.</p>`;
+      h += `<div class="actions"><button class="big primary" onclick="draw()">Draw challenge</button></div>`;
     }
 
     if (!animating && r.challenge && r.time == null){
       h += `<div class="actions">`;
       if (running) h += `<button class="big danger" onclick="stopTimer()">Done</button>`;
-      else h += `<button class="big" onclick="startTimer()">Start 30s timer</button>
+      else h += `<button class="big" onclick="startTimer()">Start timer</button>
                  <button class="ghost" onclick="draw()">Reroll</button>`;
       h += `</div>`;
-    }
-    if (!animating && !r.challenge){
-      h += `<div class="actions"><button class="big primary" onclick="draw()">Draw challenge</button></div>`;
     }
 
     if (!animating && r.time != null && !r.scored){
@@ -770,29 +833,31 @@ function renderPlay(){
   }
   h += `</div>`;
   $('playView').innerHTML = h;
-  if (!animating && p && i >= 0 && p.rounds[i].challenge) setTimeout(() => {
-    const rr = p.rounds[i]; if (rr.challenge && rr.challenge.roll != null) highlightBand(bandOf(rr.challenge.roll));
-  }, 0);
+  if (!animating && p && i >= 0 && p.rounds[i].challenge && p.rounds[i].challenge.roll != null){
+    highlightBand(bandOf(p.rounds[i].challenge.roll));
+  }
+  const dieEl = $('die');
+  if (dieEl) dieEl.style.clipPath = DIE_CLIP;
 }
+function elapsed(){ return timer ? Math.min(timer.limit, (performance.now() - timer.start) / 1000) : 0; }
 
 /* ============ SCORES VIEW ============ */
 function roundCell(p, k){
   const r = p.rounds[k];
   const it = itemOf(r);
   return `<td>
-    <input type="number" min="0" max="30" step="0.1" placeholder="sec" value="${r.time == null ? '' : r.time}" aria-label="Round ${k+1} time" style="width:86px" onchange="setTime('${p.id}',${k},this.value)">
+    <input type="number" min="0" max="120" step="0.1" placeholder="sec" value="${r.time == null ? '' : r.time}" aria-label="Round ${k+1} time" style="width:88px" onchange="setTime('${p.id}',${k},this.value)">
     ${r.time != null ? `<div class="flags">
       <label><input type="checkbox" ${r.ok ? 'checked' : ''} onchange="judgeFlag('${p.id}',${k},'ok',this.checked)">Done</label>
       <label><input type="checkbox" ${r.ent ? 'checked' : ''} onchange="judgeFlag('${p.id}',${k},'ent',this.checked)">Fun</label>
     </div>` : ''}
     <div class="rpts">${r.scored ? ptsOf(r).toFixed(1) + ' pts' : (r.time != null ? 'not saved' : '')}</div>
-    <div class="tiny">${it ? `${CATS[it.cat].label} ×${r.challenge.n}` : ''}</div>
+    <div class="tiny">${it ? `${CATS[it.cat].label}${it.cat === 'draw' || it.cat === 'move' ? ' ×' + (r.challenge.mult ?? r.challenge.n) : ''}` : ''}</div>
   </td>`;
 }
 
 function renderScores(){
   const list = ranked();
-  const fin = list.filter(finished);
   let rows = '', rank = 0, prev = null;
   list.forEach((p, idx) => {
     let rankTxt = '—';
@@ -805,36 +870,20 @@ function renderScores(){
       <td class="rank">${rankTxt}</td>
       <td><b>${esc(p.name)}</b></td>
       ${p.rounds.map((r, k) => roundCell(p, k)).join('')}
-      <td class="num"><b>${pts(p).toFixed(1)}</b></td>
+      <td class="points">${pts(p).toFixed(1)}</td>
       <td class="num">${fmt(tt(p))}s</td>
-      <td>${finished(p) ? 'Finished' : `${roundsDone(p)}/3 done`}</td>
-      <td><textarea onchange="setNote('${p.id}', this.value)" placeholder="Notes">${esc(p.note)}</textarea></td>
-      <td>
-        <label class="tag"><input type="checkbox" ${p.chaotic ? 'checked' : ''} onchange="setTag('${p.id}','chaotic',this.checked)">Chaotic</label>
-        <label class="tag"><input type="checkbox" ${p.unlucky ? 'checked' : ''} onchange="setTag('${p.id}','unlucky',this.checked)">Unlucky</label>
-      </td>
+      <td>${finished(p) ? '🎄 Finished' : `${roundsDone(p)}/3 done`}</td>
     </tr>`;
   });
 
-  const top = fin.length ? pts(fin[0]) : null;
-  const topPlayers = fin.filter(p => pts(p) === top);
-  const opts = sel => `<option value="">Host’s pick</option>` + state.players.map(p => `<option value="${p.id}" ${p.id === sel ? 'selected' : ''}>${esc(p.name)}</option>`).join('');
-
   $('scoresView').innerHTML = `
-    <div class="card tape"><h2>Scores</h2>
-      <p class="small muted">Ranked by most points. Ties share the place. Any number can be corrected here.</p>
+    <div class="card tilt"><span class="pin"></span><h2>Scores</h2>
+      <p class="small muted" style="font-weight:700">Ranked by most points. Ties share the place. Any number can be corrected here.</p>
       <div class="scroll"><table>
-        <thead><tr><th>Rank</th><th>Player</th><th>Round 1</th><th>Round 2</th><th>Round 3</th><th>Points</th><th>Time</th><th>Status</th><th>Notes</th><th>Tags</th></tr></thead>
-        <tbody>${rows || '<tr><td colspan="10" class="muted">No players yet.</td></tr>'}</tbody>
+        <thead><tr><th>Rank</th><th>Player</th><th>Round 1</th><th>Round 2</th><th>Round 3</th><th>Points</th><th>Time</th><th>Status</th></tr></thead>
+        <tbody>${rows || '<tr><td colspan="8" class="muted">No players yet.</td></tr>'}</tbody>
       </table></div>
-    </div>
-    <div class="card awards"><h2>Awards</h2>
-      <p><b>Christmas Champion:</b> ${topPlayers.length
-        ? `${topPlayers.map(p => esc(p.name)).join(' and ')} (${top.toFixed(1)} pts)${topPlayers.length > 1 ? ' <span class="warn">tied</span>' : ''}`
-        : '<span class="muted">waiting for someone to finish all three rounds</span>'}</p>
-      <p><b>Most Chaotic:</b> <select onchange="setAward('chaotic', this.value)">${opts(state.awards.chaotic)}</select></p>
-      <p><b>Most Unlucky:</b> <select onchange="setAward('unlucky', this.value)">${opts(state.awards.unlucky)}</select></p>
-      <p class="small muted">The host picks the chaos and unlucky awards, using the notes and tags.</p>
+      <div class="row" style="margin-top:14px"><button class="small" onclick="showCelebrate()" ${allDone() ? '' : 'disabled'}>Replay the winner moment</button></div>
     </div>`;
 }
 
@@ -845,112 +894,152 @@ function renderTourney(){
   const rows = stats.map((s, i) => `<tr>
       <td class="rank">${s.best == null ? '–' : i + 1}</td>
       <td><b>${esc(s.name)}</b></td>
-      <td class="num"><b>${s.best == null ? '–' : s.best.toFixed(1)}</b></td>
+      <td class="points">${s.best == null ? '–' : s.best.toFixed(1)}</td>
       <td class="num">${s.avg == null ? '–' : s.avg.toFixed(1)}</td>
       <td class="num">${s.games}</td>
-      <td class="num">${s.chaotic || '·'}</td>
-      <td class="num">${s.unlucky || '·'}</td>
     </tr>`).join('');
 
   const log = games.slice().reverse().map((g, i) => {
     const n = games.length - i;
-    const nameOf = pid => (g.players.find(p => p.pid === pid) || {}).name || '';
     const date = new Date(g.at).toLocaleDateString(undefined, {month:'short', day:'numeric'});
     const winners = g.players.filter(x => x.finished);
     const top = winners.length ? Math.max(...winners.map(x => x.points)) : null;
     const champ = winners.filter(x => x.points === top).map(x => x.name).join(' and ');
-    const awards = [
-      g.awards && g.awards.chaotic ? `Most Chaotic: ${esc(nameOf(g.awards.chaotic))}` : '',
-      g.awards && g.awards.unlucky ? `Most Unlucky: ${esc(nameOf(g.awards.unlucky))}` : ''
-    ].filter(Boolean).join(' · ');
     return `<details class="log">
-      <summary><b>Game ${n}</b> <span class="tiny">${date} · ${g.players.length} player${g.players.length > 1 ? 's' : ''}${champ ? ' · Champion: ' + esc(champ) : ''}${awards ? ' · ' + awards : ''}</span></summary>
+      <summary><b>Game ${n}</b> <span class="tiny">${date} · ${g.players.length} player${g.players.length > 1 ? 's' : ''}${champ ? ' · Champion: ' + esc(champ) : ''}</span></summary>
       <table>${g.players.map(pl2 => `<tr>
         <td><b>${esc(pl2.name)}</b></td>
         <td class="tiny">${pl2.rounds.map(x => x ? `${fmt(x.time)}s · ${x.pts.toFixed(1)}` : '–').join(' | ')}</td>
         <td class="num"><b>${pl2.finished ? pl2.points.toFixed(1) : 'in progress'}</b></td>
-        <td>${pl2.chaotic ? '<span class="pill-tag chaotic">Chaotic</span>' : ''}${pl2.unlucky ? '<span class="pill-tag unlucky">Unlucky</span>' : ''}</td>
-        <td class="tiny">${esc(pl2.note)}</td>
       </tr>`).join('')}</table>
     </details>`;
   }).join('');
 
   $('tourneyView').innerHTML = `
-    <div class="card tape"><div class="row" style="justify-content:space-between">
+    <div class="card tilt"><span class="pin"></span><div class="row" style="justify-content:space-between">
         <div><h2>Tournament</h2><div class="tiny">${games.length ? `${games.length} game${games.length > 1 ? 's' : ''} saved` : 'No games saved yet. Use “New game” and keep the save box ticked.'}</div></div>
         <button class="danger small" onclick="wipeTournament()" ${games.length ? '' : 'disabled'}>Wipe tournament</button>
       </div>
-      <p class="small muted">Ranked by each player’s best game. Every saved game counts, so more plays means more chances. Wiping clears only this history, never the current game.</p>
+      <p class="small muted" style="font-weight:700">Ranked by each player’s best game. Every saved game counts, so more plays means more chances. Wiping clears only this history, never the current game.</p>
       <div class="scroll">${stats.length ? `<table>
-        <thead><tr><th>Rank</th><th>Player</th><th>Best game</th><th>Average</th><th>Games</th><th>Chaotic</th><th>Unlucky</th></tr></thead>
+        <thead><tr><th>Rank</th><th>Player</th><th>Best game</th><th>Average</th><th>Games</th></tr></thead>
         <tbody>${rows}</tbody></table>` : '<p class="muted">Nothing to rank yet.</p>'}</div>
     </div>
     ${games.length ? `<div class="card"><h2>Game log</h2>${log}</div>` : ''}`;
 }
 
-/* ============ CANVAS: FLYING SPRITES, SNOW, SPARKLES ============ */
+/* ============ TITLE ============ */
+(function buildTitle(){
+  const word = 'Merry Mayhem';
+  $('title').innerHTML = [...word].map(ch => ch === ' ' ? ' ' : `<span>${ch}</span>`).join('');
+})();
+
+/* ============ CANVAS: SPRITES, SPEECH, SNOW, SPARKLES, CONFETTI ============ */
 const bg = $('bg'), bx = bg.getContext('2d');
 const reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SPEED = reduceMotion ? 0.35 : 1;
-const COLORS = ['#f8e6b0', '#ffffff', '#ff7a7a', '#8fe3b0', '#e0b96a'];
+const COLORS = ['#ffc83d', '#ffffff', '#ff5a5f', '#34d399', '#ff7eb6', '#5ccfff'];
 const mouse = {x: -9999, y: -9999, active: false, lx: -9999, ly: -9999};
-const sprites = [], flakes = [], sparks = [];
+const sprites = [], flakes = [], sparks = [], confetti = [];
 let W = 0, H = 0, DPR = 1;
 
+// Cute sprites: dark outline, shine, blush. No wings.
+const OUT = '#2a1640';
 const SVG = {
   elf: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-    <path d="M10 30C-2 18 8 4 22 14Z" fill="#f4fbff" opacity=".92"/>
-    <path d="M54 30C66 18 56 4 42 14Z" fill="#f4fbff" opacity=".92"/>
-    <path d="M20 62L22 44Q32 38 42 44L44 62Z" fill="#1f7a4d"/>
-    <circle cx="32" cy="30" r="12" fill="#f8cfb0"/>
-    <path d="M18 26Q32-6 46 26Z" fill="#c8222e"/>
-    <circle cx="45" cy="9" r="4.5" fill="#fff"/>
-    <circle cx="27" cy="31" r="1.8" fill="#2a1a14"/><circle cx="37" cy="31" r="1.8" fill="#2a1a14"/>
-    <path d="M27 36Q32 40 37 36" stroke="#b5382f" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <g stroke="${OUT}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M18 62 L19 47 Q32 41 45 47 L46 62 Z" fill="#2fbf71"/>
+      <ellipse cx="17" cy="30" rx="4" ry="6" fill="#ffd1b0" transform="rotate(-20 17 30)"/>
+      <ellipse cx="47" cy="30" rx="4" ry="6" fill="#ffd1b0" transform="rotate(20 47 30)"/>
+      <circle cx="32" cy="32" r="13" fill="#ffd8bd"/>
+      <path d="M17 27 Q32 -6 47 27 Z" fill="#ff4d5e"/>
+      <circle cx="46" cy="9" r="5.5" fill="#fff"/>
+    </g>
+    <circle cx="27" cy="33" r="2.6" fill="${OUT}"/><circle cx="37" cy="33" r="2.6" fill="${OUT}"/>
+    <circle cx="27.9" cy="32" r=".9" fill="#fff"/><circle cx="37.9" cy="32" r=".9" fill="#fff"/>
+    <ellipse cx="23" cy="38" rx="2.6" ry="1.6" fill="#ff7e95" opacity=".75"/>
+    <ellipse cx="41" cy="38" rx="2.6" ry="1.6" fill="#ff7e95" opacity=".75"/>
+    <path d="M28 39 Q32 42 36 39" stroke="${OUT}" stroke-width="1.8" fill="none" stroke-linecap="round"/>
   </svg>`,
   reindeer: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-    <path d="M4 26C0 14 10 6 16 14Z" fill="#fff" opacity=".9"/>
-    <path d="M60 26C64 14 54 6 48 14Z" fill="#fff" opacity=".9"/>
-    <path d="M22 22L16 6M16 6L12 2M16 6L20 2M42 22L48 6M48 6L44 2M48 6L52 2" stroke="#7a4a2b" stroke-width="2.6" stroke-linecap="round" fill="none"/>
-    <ellipse cx="15" cy="30" rx="6" ry="3.5" fill="#a86a40" transform="rotate(-25 15 30)"/>
-    <ellipse cx="49" cy="30" rx="6" ry="3.5" fill="#a86a40" transform="rotate(25 49 30)"/>
-    <circle cx="32" cy="36" r="15" fill="#c08457"/>
-    <circle cx="32" cy="44" r="4.5" fill="#e53935"/>
-    <circle cx="26" cy="33" r="2" fill="#2a1a14"/><circle cx="38" cy="33" r="2" fill="#2a1a14"/>
+    <path d="M22 22 L15 7 M15 7 L10 3 M15 7 L19 2 M42 22 L49 7 M49 7 L44 2 M49 7 L54 3" stroke="${OUT}" stroke-width="5" stroke-linecap="round" fill="none"/>
+    <path d="M22 22 L15 7 M15 7 L10 3 M15 7 L19 2 M42 22 L49 7 M49 7 L44 2 M49 7 L54 3" stroke="#a8693f" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+    <g stroke="${OUT}" stroke-width="2.4">
+      <ellipse cx="13" cy="30" rx="6" ry="4" fill="#c58a5c" transform="rotate(-25 13 30)"/>
+      <ellipse cx="51" cy="30" rx="6" ry="4" fill="#c58a5c" transform="rotate(25 51 30)"/>
+      <circle cx="32" cy="36" r="15" fill="#d99a66"/>
+      <ellipse cx="32" cy="45" rx="7" ry="5" fill="#f7e2c7"/>
+      <circle cx="32" cy="43" r="4.2" fill="#ff4d5e"/>
+    </g>
+    <circle cx="26" cy="33" r="2.6" fill="${OUT}"/><circle cx="38" cy="33" r="2.6" fill="${OUT}"/>
+    <circle cx="26.9" cy="32" r=".9" fill="#fff"/><circle cx="38.9" cy="32" r=".9" fill="#fff"/>
+    <ellipse cx="22" cy="39" rx="2.4" ry="1.5" fill="#ff7e95" opacity=".75"/>
+    <ellipse cx="42" cy="39" rx="2.4" ry="1.5" fill="#ff7e95" opacity=".75"/>
+    <circle cx="30.6" cy="41.5" r=".9" fill="#fff"/>
   </svg>`,
   present: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-    <path d="M4 28C-4 16 6 8 14 18Z" fill="#fff" opacity=".9"/>
-    <path d="M60 28C68 16 58 8 50 18Z" fill="#fff" opacity=".9"/>
-    <rect x="12" y="26" width="40" height="32" rx="3" fill="#c62828"/>
-    <rect x="10" y="20" width="44" height="9" rx="3" fill="#e53935"/>
-    <rect x="29" y="20" width="6" height="38" fill="#f5c542"/>
-    <circle cx="28" cy="16" r="6" fill="#f5c542"/><circle cx="36" cy="16" r="6" fill="#f5c542"/>
+    <g stroke="${OUT}" stroke-width="2.6" stroke-linejoin="round">
+      <rect x="10" y="27" width="44" height="32" rx="5" fill="#ff5a5f"/>
+      <rect x="8" y="20" width="48" height="10" rx="4" fill="#ff7e7e"/>
+      <rect x="28" y="20" width="8" height="39" fill="#ffc83d"/>
+      <circle cx="26" cy="15" r="6.5" fill="#ffc83d"/><circle cx="38" cy="15" r="6.5" fill="#ffc83d"/>
+    </g>
+    <rect x="14" y="29" width="5" height="3" rx="1.5" fill="#fff" opacity=".6"/>
+    <circle cx="25" cy="42" r="2.6" fill="${OUT}"/><circle cx="39" cy="42" r="2.6" fill="${OUT}"/>
+    <circle cx="25.9" cy="41" r=".9" fill="#fff"/><circle cx="39.9" cy="41" r=".9" fill="#fff"/>
+    <ellipse cx="21" cy="47" rx="2.6" ry="1.5" fill="#fff" opacity=".7"/>
+    <ellipse cx="43" cy="47" rx="2.6" ry="1.5" fill="#fff" opacity=".7"/>
+    <path d="M28 46 Q32 49 36 46" stroke="${OUT}" stroke-width="1.8" fill="none" stroke-linecap="round"/>
   </svg>`,
   candy: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-    <path d="M6 30C-2 18 8 8 20 16Z" fill="#fff" opacity=".9"/>
-    <path d="M58 30C66 18 56 8 44 16Z" fill="#fff" opacity=".9"/>
-    <path d="M26 60V24Q26 12 36 12Q46 12 46 22" fill="none" stroke="#c62828" stroke-width="9" stroke-linecap="round"/>
-    <path d="M26 60V24Q26 12 36 12Q46 12 46 22" fill="none" stroke="#fff" stroke-width="9" stroke-dasharray="5 6"/>
+    <path d="M26 60 V25 Q26 12 37 12 Q47 12 47 22" fill="none" stroke="${OUT}" stroke-width="13" stroke-linecap="round"/>
+    <path d="M26 60 V25 Q26 12 37 12 Q47 12 47 22" fill="none" stroke="#ff5a5f" stroke-width="9" stroke-linecap="round"/>
+    <path d="M26 60 V25 Q26 12 37 12 Q47 12 47 22" fill="none" stroke="#fff" stroke-width="9" stroke-dasharray="5 6"/>
+    <circle cx="36" cy="28" r="2.4" fill="${OUT}"/><circle cx="36" cy="28" r=".8" fill="#fff"/>
+    <ellipse cx="33" cy="33" rx="2" ry="1.2" fill="#ff7e95" opacity=".9"/>
   </svg>`,
   snowman: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-    <path d="M4 30C-4 18 6 10 14 20Z" fill="#dff4ff" opacity=".95"/>
-    <path d="M60 30C68 18 58 10 50 20Z" fill="#dff4ff" opacity=".95"/>
-    <circle cx="32" cy="46" r="14" fill="#fff"/>
-    <circle cx="32" cy="27" r="10" fill="#fff"/>
-    <rect x="22" y="14" width="20" height="4" rx="1" fill="#2a2a33"/>
-    <rect x="25" y="4" width="14" height="11" rx="2" fill="#2a2a33"/>
-    <rect x="25" y="10" width="14" height="2" fill="#c8222e"/>
-    <circle cx="28" cy="27" r="1.6" fill="#2a1a14"/><circle cx="36" cy="27" r="1.6" fill="#2a1a14"/>
-    <path d="M32 29L44 31L32 32Z" fill="#f08a24"/>
+    <g stroke="${OUT}" stroke-width="2.6" stroke-linejoin="round">
+      <circle cx="32" cy="47" r="14" fill="#fff"/>
+      <circle cx="32" cy="28" r="10.5" fill="#fff"/>
+      <rect x="23" y="15" width="18" height="4" rx="2" fill="${OUT}"/>
+      <rect x="26" y="4" width="12" height="12" rx="2.5" fill="${OUT}"/>
+      <path d="M22 33 Q32 37 42 33 L42 37 Q32 41 22 37Z" fill="#ff5a5f"/>
+    </g>
+    <circle cx="28" cy="27" r="2.3" fill="${OUT}"/><circle cx="36" cy="27" r="2.3" fill="${OUT}"/>
+    <circle cx="28.8" cy="26.2" r=".8" fill="#fff"/><circle cx="36.8" cy="26.2" r=".8" fill="#fff"/>
+    <path d="M32 29 L44 31 L32 32 Z" fill="#ff9a3c" stroke="${OUT}" stroke-width="1.4" stroke-linejoin="round"/>
+    <ellipse cx="24" cy="31" rx="2.4" ry="1.5" fill="#ff7e95" opacity=".8"/>
+    <ellipse cx="40" cy="31" rx="2.4" ry="1.5" fill="#ff7e95" opacity=".8"/>
+    <circle cx="32" cy="45" r="1.6" fill="${OUT}"/><circle cx="32" cy="51" r="1.6" fill="${OUT}"/>
   </svg>`,
   bauble: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-    <path d="M6 32C-4 20 6 10 16 22Z" fill="#fff" opacity=".9"/>
-    <path d="M58 32C68 20 58 10 48 22Z" fill="#fff" opacity=".9"/>
-    <circle cx="32" cy="38" r="18" fill="#d4af37"/>
-    <path d="M20 38H44" stroke="#b2202f" stroke-width="3" opacity=".6"/>
-    <circle cx="25" cy="31" r="5" fill="#fff6d0" opacity=".8"/>
-    <rect x="27" y="16" width="10" height="7" rx="2" fill="#8b1e2d"/>
-    <path d="M32 16Q32 8 38 6" stroke="#8b1e2d" stroke-width="2" fill="none"/>
+    <g stroke="${OUT}" stroke-width="2.6">
+      <circle cx="32" cy="38" r="19" fill="#ffc83d"/>
+      <rect x="27" y="15" width="10" height="8" rx="2.5" fill="#ff5a5f"/>
+      <path d="M32 15 Q32 7 39 5" fill="none" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+    <path d="M14 38 Q32 46 50 38" stroke="#ff5a5f" stroke-width="3" fill="none" opacity=".6"/>
+    <circle cx="24" cy="30" r="5" fill="#fff" opacity=".7"/>
+    <circle cx="26" cy="42" r="2.6" fill="${OUT}"/><circle cx="38" cy="42" r="2.6" fill="${OUT}"/>
+    <circle cx="26.9" cy="41" r=".9" fill="#fff"/><circle cx="38.9" cy="41" r=".9" fill="#fff"/>
+    <ellipse cx="22" cy="47" rx="2.6" ry="1.5" fill="#ff7e95" opacity=".8"/>
+    <ellipse cx="42" cy="47" rx="2.6" ry="1.5" fill="#ff7e95" opacity=".8"/>
+    <path d="M29 48 Q32 51 35 48" stroke="${OUT}" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+  </svg>`,
+  gingerbread: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+    <g stroke="${OUT}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M22 36 L12 30 M42 36 L52 30" stroke="#c98a4b" stroke-width="8"/>
+      <path d="M22 56 L20 36 Q32 30 44 36 L42 56 Z" fill="#c98a4b"/>
+      <circle cx="32" cy="22" r="13" fill="#d9a064"/>
+    </g>
+    <circle cx="27" cy="21" r="2.4" fill="${OUT}"/><circle cx="37" cy="21" r="2.4" fill="${OUT}"/>
+    <circle cx="27.8" cy="20.2" r=".8" fill="#fff"/><circle cx="37.8" cy="20.2" r=".8" fill="#fff"/>
+    <ellipse cx="23" cy="27" rx="2.6" ry="1.5" fill="#ff7e95" opacity=".85"/>
+    <ellipse cx="41" cy="27" rx="2.6" ry="1.5" fill="#ff7e95" opacity=".85"/>
+    <path d="M27 28 Q32 32 37 28" stroke="${OUT}" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <circle cx="32" cy="42" r="2" fill="#fff" stroke="${OUT}" stroke-width="1.2"/>
+    <circle cx="32" cy="49" r="2" fill="#fff" stroke="${OUT}" stroke-width="1.2"/>
   </svg>`
 };
 const TYPES = Object.keys(SVG);
@@ -961,17 +1050,32 @@ TYPES.forEach(t => {
   IMG[t] = im;
 });
 
+// Things they say when bumped. Random, and never the same line twice in a row.
+const SAYINGS = [
+  'Ooh!', 'Whoa!', 'Eek!', 'Oof!', 'Hey, rude!', 'Watch out!', 'Mind the tinsel!',
+  'Ho ho, careful!', 'Jingle my bells!', 'Dizzy now…', 'Brrr, cold!', 'Hi there!',
+  'Fa la la!', 'Snow way!', 'Zoom!', 'Deck the halls!', 'Not the candy!', 'I’m flying!',
+  'Woooo!', 'That tickles!', 'Merry chaos!', 'Stop shaking me!', 'Happy holidays!', 'Hohoho!'
+];
+let lastSaying = '';
+function sayingFor(){
+  let line;
+  do { line = SAYINGS[Math.floor(Math.random() * SAYINGS.length)]; } while (line === lastSaying);
+  lastSaying = line;
+  return line;
+}
+
 function newSprite(type, anywhere){
   const dir = Math.random() < 0.5 ? 1 : -1;
   const bvx = dir * (18 + Math.random() * 26);
   return {
-    img: IMG[type], size: 46 + Math.random() * 30,
+    img: IMG[type], size: 56 + Math.random() * 30,
     x: anywhere ? Math.random() * W : (dir > 0 ? -90 : W + 90),
     y: Math.random() * H,
     bvx, bvy: (Math.random() - 0.5) * 10,
     vx: bvx, vy: 0, rot: 0, vr: 0,
     p: Math.random() * 6.28, f: 0.6 + Math.random() * 0.8, amp: 18 + Math.random() * 26,
-    flap: Math.random() * 6.28
+    say: null
   };
 }
 
@@ -997,6 +1101,8 @@ function burst(x, y, n){
       s.vy += dy / d * k * 700;
       s.vr += (Math.random() < 0.5 ? -1 : 1) * k * 7;
     }
+    // Close enough to be bumped: say something
+    if (d < 170 && (!s.say || s.say.t < 0.6)) s.say = {text: sayingFor(), t: 2.4};
   }
   for (let i = 0; i < n; i++){
     const a = Math.random() * Math.PI * 2, sp = 80 + Math.random() * 260;
@@ -1008,6 +1114,18 @@ function burstAt(el){
   burst(r.left + r.width / 2, Math.min(H - 40, r.top + 80), 36);
 }
 
+function confettiBurst(){
+  for (let i = 0; i < 140; i++){
+    confetti.push({
+      x: Math.random() * W, y: -20 - Math.random() * 200,
+      vx: (Math.random() - 0.5) * 160, vy: 60 + Math.random() * 180,
+      rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 10,
+      w: 8 + Math.random() * 8, h: 6 + Math.random() * 10,
+      c: COLORS[Math.floor(Math.random() * COLORS.length)], life: 5 + Math.random() * 2
+    });
+  }
+}
+
 window.addEventListener('pointermove', e => {
   mouse.x = e.clientX; mouse.y = e.clientY; mouse.active = true;
   const moved = Math.hypot(e.clientX - mouse.lx, e.clientY - mouse.ly);
@@ -1016,7 +1134,11 @@ window.addEventListener('pointermove', e => {
     mouse.lx = e.clientX; mouse.ly = e.clientY;
   }
 });
-window.addEventListener('pointerdown', e => burst(e.clientX, e.clientY, 22));
+window.addEventListener('pointerdown', e => {
+  // Don't pop sprites when the page's own controls are being used
+  if (e.target.closest && e.target.closest('button, input, select, textarea, dialog, .celebrate')) return;
+  burst(e.clientX, e.clientY, 22);
+});
 document.addEventListener('mouseleave', () => { mouse.active = false; });
 window.addEventListener('blur', () => { mouse.active = false; });
 window.addEventListener('resize', resize);
@@ -1035,7 +1157,6 @@ function step(dt){
 
   for (const s of sprites){
     s.p += dt * s.f * SPEED;
-    s.flap += dt * 10 * SPEED;
     if (mouse.active){
       const dx = s.x - mouse.x, dy = s.y - mouse.y, d = Math.hypot(dx, dy);
       const R = 170 + s.size * 0.6;
@@ -1053,6 +1174,7 @@ function step(dt){
     s.x += s.vx * dt;
     s.y += s.vy * dt;
     s.rot += s.vr * dt;
+    if (s.say) { s.say.t -= dt; if (s.say.t <= 0) s.say = null; }
     if (s.bvx > 0 && s.x > W + 100){ s.x = -100; s.y = Math.random() * H; }
     if (s.bvx < 0 && s.x < -100){ s.x = W + 100; s.y = Math.random() * H; }
     if (s.y < -120) s.y = H + 100;
@@ -1066,31 +1188,82 @@ function step(dt){
     k.life -= dt * 0.9;
     if (k.life <= 0) sparks.splice(i, 1);
   }
+
+  for (let i = confetti.length - 1; i >= 0; i--){
+    const c = confetti[i];
+    c.vy += 260 * dt;
+    c.vx *= Math.max(0, 1 - dt * 0.8);
+    c.x += c.vx * dt; c.y += c.vy * dt;
+    c.rot += c.vr * dt;
+    c.life -= dt;
+    if (c.life <= 0 || c.y > H + 30) confetti.splice(i, 1);
+  }
+}
+
+function speechBubble(s, x, y){
+  const alpha = Math.min(1, s.say.t / 0.4);
+  bx.save();
+  bx.globalAlpha = alpha;
+  bx.font = '900 15px "Trebuchet MS","Arial Rounded MT Bold",Verdana,sans-serif';
+  const text = s.say.text;
+  const w = bx.measureText(text).width + 22;
+  const h = 30;
+  const bxX = x - w / 2, bxY = y - s.size / 2 - h - 14;
+  bx.fillStyle = '#fff';
+  bx.strokeStyle = OUT;
+  bx.lineWidth = 3;
+  bx.beginPath();
+  if (bx.roundRect) bx.roundRect(bxX, bxY, w, h, 12); else bx.rect(bxX, bxY, w, h);
+  bx.fill(); bx.stroke();
+  // Tail
+  bx.beginPath();
+  bx.moveTo(x - 6, bxY + h - 1);
+  bx.lineTo(x, bxY + h + 10);
+  bx.lineTo(x + 6, bxY + h - 1);
+  bx.closePath();
+  bx.fill(); bx.stroke();
+  bx.fillStyle = OUT;
+  bx.textAlign = 'center';
+  bx.textBaseline = 'middle';
+  bx.fillText(text, x, bxY + h / 2 + 1);
+  bx.restore();
 }
 
 function draw2d(){
   bx.clearRect(0, 0, W, H);
-  bx.fillStyle = 'rgba(255,255,255,.75)';
+  bx.fillStyle = 'rgba(255,255,255,.8)';
   for (const f of flakes){ bx.beginPath(); bx.arc(f.x, f.y, f.r, 0, Math.PI * 2); bx.fill(); }
 
   for (const s of sprites){
     if (!s.img.complete || !s.img.naturalWidth) continue;
     const wobbleY = Math.sin(s.p) * s.amp;
-    const tilt = Math.sin(s.p) * 0.22 + s.rot;
+    const tilt = Math.sin(s.p) * 0.2 + s.rot;
     const flip = s.vx < 0 ? -1 : 1;
-    const pulse = 1 + 0.05 * Math.sin(s.flap);
+    const squash = 1 + 0.04 * Math.sin(s.p * 3);
+    const x = s.x, y = s.y + wobbleY;
     bx.save();
-    bx.translate(s.x, s.y + wobbleY);
+    bx.translate(x, y);
     bx.rotate(tilt);
-    bx.scale(flip * pulse, 1 / pulse);
+    bx.scale(flip * squash, 1 / squash);
     bx.drawImage(s.img, -s.size / 2, -s.size / 2, s.size, s.size);
     bx.restore();
+    if (s.say) speechBubble(s, x, y);
   }
 
   for (const k of sparks){
     bx.globalAlpha = Math.max(0, k.life);
     bx.fillStyle = k.c;
     bx.beginPath(); bx.arc(k.x, k.y, k.r * (0.5 + k.life * 0.5), 0, Math.PI * 2); bx.fill();
+  }
+
+  for (const c of confetti){
+    bx.globalAlpha = Math.min(1, c.life);
+    bx.save();
+    bx.translate(c.x, c.y);
+    bx.rotate(c.rot);
+    bx.fillStyle = c.c;
+    bx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+    bx.restore();
   }
   bx.globalAlpha = 1;
 }
