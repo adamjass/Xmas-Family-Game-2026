@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Merry Mayhem</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --pine:#0d2c22;--gold:#e0b96a;--gold2:#f8e6b0;--cream:#fbf3e1;
+  --ink:#2b1c16;--red:#b2202f;--green:#1f7a4d;--muted:#7a6a5a;
+}
+html,body{margin:0}
+body{
+  min-height:100vh;color:var(--cream);overflow-x:hidden;
+  font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  background:
+    radial-gradient(1000px 600px at 12% -8%,#1f5b46 0%,transparent 60%),
+    radial-gradient(900px 560px at 108% 108%,#701c2a 0%,transparent 58%),
+    linear-gradient(165deg,#0d2c22,#071913);
+}
+#bg{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:0}
+.lights{
+  position:relative;z-index:2;height:14px;
+  background:
+    radial-gradient(circle at 9px 8px,#ff6b6b 0 4px,transparent 5px) 0 0/54px 14px repeat-x,
+    radial-gradient(circle at 27px 8px,#ffd76a 0 4px,transparent 5px) 0 0/54px 14px repeat-x,
+    radial-gradient(circle at 45px 8px,#7ee2a8 0 4px,transparent 5px) 0 0/54px 14px repeat-x,
+    linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)) 0 4px/100% 2px no-repeat;
+  animation:twinkle 2.6s ease-in-out infinite alternate;
+}
+@keyframes twinkle{from{opacity:.75}to{opacity:1}}
+.app{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:16px 22px 70px}
+header{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:20px}
+h1{margin:0;font-size:46px;font-weight:600;font-style:italic;color:var(--gold2);letter-spacing:.5px;
+  text-shadow:0 2px 0 #4a1d12,0 0 26px rgba(224,185,106,.35)}
+.tagline{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);opacity:.9;margin-top:6px}
+.hdr-right{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tabs{display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(0,0,0,.28);border:1px solid rgba(224,185,106,.4)}
+.tabs button{background:transparent;color:var(--cream);padding:9px 18px;border-radius:999px;font-size:16px}
+.tabs button.on{background:linear-gradient(#fff3cf,#ecd08a);color:var(--ink)}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px;align-items:start}
+.layout.nr{grid-template-columns:minmax(0,1fr)}
+.layout.nr .rules{display:none}
+@media (max-width:900px){.layout,.layout.nr{grid-template-columns:1fr}}
+
+.card{position:relative;background:linear-gradient(180deg,#fffbf2,#f5e9cc);color:var(--ink);
+  border-radius:20px;padding:22px 24px;margin-bottom:20px;
+  box-shadow:0 18px 44px rgba(0,0,0,.4),inset 0 0 0 1px rgba(224,185,106,.6)}
+.card::before{content:"";position:absolute;inset:7px;border:1px dashed rgba(178,32,47,.2);border-radius:14px;pointer-events:none}
+.tilt-l{transform:rotate(-.3deg)}
+.tilt-r{transform:rotate(.25deg)}
+.tape::after{content:"";position:absolute;top:-11px;left:50%;width:120px;height:24px;margin-left:-60px;
+  background:rgba(178,32,47,.22);transform:rotate(-2.5deg);border-radius:3px}
+.kicker{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:700}
+h2,h3{margin:0;font-weight:600}
+h2{font-size:26px;font-style:italic}
+h3{font-size:19px;font-style:italic}
+.rules ol{padding-left:20px;margin:10px 0;line-height:1.5;font-size:16px}
+.rules li{margin-bottom:7px}
+.rules-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.fine{font-size:14px;color:var(--muted);line-height:1.5;margin:8px 0 0}
+.hint{font-size:15px;color:var(--muted);margin:14px 0 0;min-height:1.4em;text-align:center}
+.tiny{font-size:12px;color:var(--muted)}
+
+button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:12px 18px;transition:transform .12s,box-shadow .2s,opacity .2s}
+button:hover:not(:disabled){transform:translateY(-1px)}
+button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.primary{background:linear-gradient(#cf3442,#9b1a27);color:#fff;box-shadow:0 6px 0 #5e0f18,0 12px 22px rgba(0,0,0,.3)}
+.primary:active:not(:disabled){transform:translateY(4px);box-shadow:0 2px 0 #5e0f18}
+.good{background:linear-gradient(#34a06a,#1d6a43);color:#fff;box-shadow:0 6px 0 #0f3a25,0 12px 22px rgba(0,0,0,.3)}
+.good:active:not(:disabled){transform:translateY(4px);box-shadow:0 2px 0 #0f3a25}
+.ghost{background:transparent;color:inherit;border:1px solid rgba(224,185,106,.6)}
+.card .ghost{color:var(--ink);border-color:rgba(43,28,22,.3)}
+.danger{color:#8b1e2d !important;border-color:rgba(139,30,45,.5) !important}
+.big{font-size:21px;padding:16px 28px}
+.sm{font-size:14px;padding:8px 13px}
+input,select{font:inherit;color:var(--ink)}
+select,input[type=text],input:not([type]){border-radius:10px;border:1px solid rgba(43,28,22,.25);padding:9px 12px;background:#fff}
+.addrow{display:flex;gap:8px;margin:12px 0 4px;max-width:420px}
+.addrow input{flex:1;min-width:0}
+.who select{font-size:24px;font-weight:600;border:0;border-bottom:2px solid var(--red);background:transparent;padding:2px 4px;border-radius:0;max-width:100%}
+
+.stage-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.roundtxt{font-style:italic;color:var(--red);font-size:17px;margin-top:2px}
+.pips{display:flex;gap:6px;padding-top:6px}
+.pips span{width:16px;height:16px;border-radius:50%;border:2px solid var(--red);display:inline-block}
+.pips span.done{background:var(--green);border-color:var(--green)}
+.pips span.now{box-shadow:0 0 0 4px rgba(178,32,47,.18)}
+
+.reel{text-align:center;font-size:48px;font-weight:700;font-style:italic;color:var(--red);min-height:70px;
+  display:flex;align-items:center;justify-content:center;margin:6px 0 4px;letter-spacing:.5px}
+.reel.spin{color:#8a6a45;filter:blur(.7px)}
+.reel.pop{animation:pop .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.07);opacity:1}100%{transform:scale(1)}}
+.center{text-align:center}
+
+.dicewrap{display:flex;flex-direction:column;align-items:center;gap:14px;margin:6px 0 4px}
+.die{width:104px;height:104px;display:grid;place-items:center;font-size:40px;font-weight:700;color:var(--ink);
+  background:radial-gradient(circle at 32% 26%,#fffbe6,#e8c574 52%,#a57a2a);
+  box-shadow:0 8px 16px rgba(0,0,0,.25);transform-origin:center}
+.die.rolling{animation:tumble .95s cubic-bezier(.2,.7,.2,1)}
+@keyframes tumble{0%{transform:rotate(0) scale(1)}50%{transform:rotate(540deg) scale(1.18)}100%{transform:rotate(1080deg) scale(1)}}
+.bands{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.bands span{min-width:120px;text-align:center;padding:7px 12px;border-radius:10px;font-size:15px;
+  border:1px solid rgba(43,28,22,.22);opacity:.5;transition:all .25s}
+.bands span.hit{opacity:1;background:var(--gold2);border-color:var(--gold);font-weight:700;transform:scale(1.05)}
+.solo{text-align:center;font-style:italic;font-size:17px;color:var(--muted);margin:10px 0}
+
+.items{list-style:none;padding:0;margin:14px 0 6px;display:grid;gap:10px}
+.items li{position:relative;background:#fff;border:1px solid rgba(43,28,22,.12);border-radius:14px;
+  padding:14px 18px 14px 62px;font-size:22px;animation:slide .5s both;box-shadow:0 3px 0 rgba(43,28,22,.06)}
+.items li:nth-child(2){animation-delay:.12s}
+.items li:nth-child(3){animation-delay:.24s}
+.items li .num{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;
+  background:var(--red);color:#fff;display:grid;place-items:center;font-size:16px;font-style:normal}
+@keyframes slide{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.timer{margin:14px 0 4px;text-align:center}
+.clock{font-size:70px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.limit{font-style:italic;color:var(--muted);margin:6px 0 10px}
+.bar{height:10px;border-radius:99px;background:rgba(43,28,22,.12);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#34a06a,#e0b96a,#b2202f)}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+[hidden]{display:none !important}
+
+.view{display:none}
+.view.on{display:block}
+.sec-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);text-align:left;padding:8px 8px;white-space:nowrap}
+td{padding:10px 8px;border-top:1px solid rgba(43,28,22,.1);vertical-align:middle}
+tr.fin td.rank{color:var(--red);font-weight:700}
+td.rank{width:34px;text-align:center;color:var(--muted)}
+td.total{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.empty{text-align:center;color:var(--muted);padding:26px;font-style:italic}
+input.sec{width:92px;font-size:19px;font-variant-numeric:tabular-nums;padding:6px 8px;border-radius:10px;border:1px solid rgba(43,28,22,.2);background:#fff;text-align:right}
+input.name{font-size:18px;font-weight:600;border:0;border-bottom:1px dashed transparent;background:transparent;width:150px;padding:2px 0}
+input.name:hover,input.name:focus{border-bottom-color:var(--red);outline:none}
+input.note{width:100%;min-width:140px;border:1px solid rgba(43,28,22,.15);border-radius:10px;padding:6px 9px;background:#fff;font-size:15px}
+td.tags{white-space:nowrap}
+.tag{padding:6px 11px;font-size:13px;border-radius:99px;background:transparent;border:1px solid rgba(43,28,22,.3);color:var(--ink);margin-right:4px}
+.tag.on.chaotic{background:#d9482b;color:#fff;border-color:transparent}
+.tag.on.unlucky{background:#3d4d8f;color:#fff;border-color:transparent}
+.x{background:transparent;color:var(--muted);padding:4px 8px;font-size:15px;border:0;border-radius:8px}
+.x:hover{color:var(--red)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:700px){.grid2{grid-template-columns:1fr}}
+.champ-name{font-size:34px;font-style:italic;color:var(--red);margin-top:6px}
+.awards label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0;font-size:17px}
+.awards select{min-width:180px}
+details.log{border-top:1px solid rgba(43,28,22,.12);padding:10px 2px}
+details.log summary{cursor:pointer;font-size:17px;padding:4px 0}
+details.log table{margin-top:8px}
+details.log td{padding:7px 6px}
+.pill{display:inline-block;font-size:12px;padding:3px 9px;border-radius:99px;margin-right:4px;color:#fff}
+.pill.chaotic{background:#d9482b}
+.pill.unlucky{background:#3d4d8f}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);opacity:0;z-index:5;
+  background:rgba(13,44,34,.96);color:var(--gold2);padding:12px 20px;border-radius:14px;
+  border:1px solid rgba(224,185,106,.6);box-shadow:0 12px 30px rgba(0,0,0,.45);transition:all .35s;pointer-events:none;font-size:16px}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="lights" aria-hidden="true"></div>
+
+<div class="app">
+  <header>
+    <div>
+      <h1>Merry Mayhem</h1>
+      <div class="tagline">✦ a family challenge, decided by dice ✦</div>
+    </div>
+    <div class="hdr-right">
+      <nav class="tabs" role="tablist">
+        <button data-tab="play" class="on">Play</button>
+        <button data-tab="scores">Scores</button>
+        <button data-tab="tourney">Tournament</button>
+      </nav>
+      <button class="ghost sm" id="rulesBtn">Hide rules</button>
+    </div>
+  </header>
+
+  <div class="layout" id="layout">
+    <aside class="card rules tilt-l" id="rules">
+      <div class="rules-head"><h3>House rules</h3></div>
+      <ol>
+        <li>Pick who’s up, then press <b>Draw challenge</b>.</li>
+        <li>A category comes up first. Then the dice decides how many: <b>1–4</b> is one, <b>5–8</b> is two, <b>9–12</b> is three.</li>
+        <li>Dexterity and Silly are always one challenge.</li>
+        <li>Press <b>Start</b> when ready. Each challenge has 30 seconds. Press <b>Done</b> to save.</li>
+        <li>Nobody gets the same challenge twice in one round.</li>
+        <li>Points are seconds. Lowest total after three rounds wins.</li>
+      </ol>
+      <p class="fine">Artistic quality doesn’t matter. The judge calls it done. Redraw is free until you press Start. Easier or seated versions are always fine.</p>
+    </aside>
+
+    <main>
+      <!-- PLAY -->
+      <section class="view on" id="v-play">
+        <div class="card stage tape tilt-r" id="stage">
+          <div class="stage-top">
+            <div>
+              <div class="kicker">Now up</div>
+              <div class="who"><select id="sel" aria-label="Player"></select></div>
+              <div class="roundtxt" id="roundTxt"></div>
+            </div>
+            <div class="pips" id="pips"><span></span><span></span><span></span></div>
+          </div>
+          <div class="addrow">
+            <input type="text" id="newName" placeholder="Add a player…" maxlength="24" aria-label="New player name">
+            <button class="ghost sm" id="addBtn">Add</button>
+          </div>
+
+          <div class="kicker center" style="margin-top:18px">Category</div>
+          <div class="reel" id="reel">Add a player to begin</div>
+
+          <div class="dicewrap" id="dicewrap" hidden>
+            <div class="die" id="die">?</div>
+            <div class="bands">
+              <span data-b="1">1–4 · one</span>
+              <span data-b="2">5–8 · two</span>
+              <span data-b="3">9–12 · three</span>
+            </div>
+          </div>
+          <div class="solo" id="solo" hidden>Solo challenge. No dice needed.</div>
+
+          <ol class="items" id="items"></ol>
+
+          <div class="timer" id="timer" hidden>
+            <div class="clock" id="clock">0.0</div>
+            <div class="limit" id="limit"></div>
+            <div class="bar"><i id="barFill"></i></div>
+          </div>
+
+          <div class="actions">
+            <button class="primary big" id="btnDraw">Draw challenge</button>
+            <button class="ghost" id="btnRedraw" hidden>Redraw</button>
+            <button class="primary big" id="btnStart" hidden>Start</button>
+            <button class="good big" id="btnDone" hidden>Done</button>
+          </div>
+          <p class="hint" id="hint"></p>
+        </div>
+      </section>
+
+      <!-- SCORES -->
+      <section class="view" id="v-scores">
+        <div class="card tilt-l">
+          <div class="sec-head">
+            <h2>This game</h2>
+            <div class="btns">
+              <button class="ghost sm" id="discardBtn">Discard &amp; restart</button>
+              <button class="primary sm" id="playAgainBtn">Save &amp; play again</button>
+            </div>
+          </div>
+          <div class="tablewrap"><table id="tbl"></table></div>
+          <p class="hint">Points are seconds. Type over any round to correct it, or clear it to mark it not played.</p>
+        </div>
+        <div class="grid2">
+          <div class="card tape">
+            <div class="kicker">Christmas Champion</div>
+            <div id="champ"></div>
+          </div>
+          <div class="card awards">
+            <div class="kicker">Host awards</div>
+            <label>Most Chaotic <select id="awChaos"></select></label>
+            <label>Most Unlucky <select id="awUnlucky"></select></label>
+          </div>
+        </div>
+      </section>
+
+      <!-- TOURNAMENT -->
+      <section class="view" id="v-tourney">
+        <div class="card tilt-r">
+          <div class="sec-head">
+            <div>
+              <h2>Tournament</h2>
+              <div class="tiny" id="tCount"></div>
+            </div>
+            <div class="btns">
+              <button class="ghost sm danger" id="wipeBtn">Wipe tournament</button>
+            </div>
+          </div>
+          <div class="tablewrap"><table id="tTbl"></table></div>
+          <p class="hint">Ranked by each player’s best game. Every saved game counts, so more plays means more chances. Wiping only clears the tournament, never the current game.</p>
+        </div>
+        <div class="card">
+          <div class="kicker">Game log</div>
+          <div id="log"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status"></div>
+
+<script>
+/* ============ CONFIG & DECK ============ */
+const LIMIT = 30;                       // seconds per challenge
+const CATS = {
+  physical:  {name:'Physical',  solo:false, mark:'◆'},
+  drawing:   {name:'Drawing',   solo:false, mark:'✎'},
+  dexterity: {name:'Dexterity', solo:true,  mark:'◎'},
+  silly:     {name:'Silly',     solo:true,  mark:'★'}
+};
+const CAT_KEYS = Object.keys(CATS);
+const DECK = [];
+const addCat = (cat, list) => list.forEach(text => DECK.push({cat, text}));
+
+addCat('physical', [
+  'Do 10 jumping jacks, or 10 arm raises.',
+  'Do 5 two-foot hops.',
+  'Do 5 squats.',
+  'Clap above your head 10 times.',
+  'Dance for 5 seconds.',
+  'Stand on one foot for 5 seconds.',
+  'Do 6 slow lunges on each leg.',
+  'Hop like a bunny for 5 hops.',
+  'Do 5 tuck jumps.',
+  'March in place with high knees for 10 counts.',
+  'Do 5 wall push-ups.',
+  'Touch your toes 5 times, knees straight.',
+  'Spin around 3 times, then walk a straight line.',
+  'Do 5 frog jumps.',
+  'Waddle like a penguin for 5 steps.',
+  'Crab-walk for 5 steps.',
+  'Jog on the spot for 10 seconds.',
+  'Do 5 star jumps.',
+  'Shake your legs like a wet dog for 5 seconds.',
+  'Sit down and stand up 8 times.',
+  'Give 3 high fives to people nearby.',
+  'Hop around like a kangaroo for 5 hops.',
+  'Walk heel-to-toe for 5 steps.',
+  'Do 5 arm circles forward, then 5 back.',
+  'Stomp like a snowman for 5 seconds.',
+  'Do 5 windmill arm swings.',
+  'Hug yourself and spin in a circle.',
+  'Do 10 elf march steps.',
+  'Do 5 side shuffles each way.',
+  'Do 3 slow-motion burpees.'
+]);
+
+addCat('drawing', [
+  'Draw a monkey.',
+  'Draw a car.',
+  'Draw Santa Claus.',
+  'Draw a snowman.',
+  'Draw a bicycle.',
+  'Draw a pizza.',
+  'Draw a penguin in a scarf.',
+  'Draw a candy cane.',
+  'Draw a reindeer with a red nose.',
+  'Draw a teapot.',
+  'Draw a hot air balloon.',
+  'Draw a dinosaur in a Santa hat.',
+  'Draw a stocking hung by the fireplace.',
+  'Draw a gingerbread house.',
+  'Draw a rocket ship.',
+  'Draw a cat on a skateboard.',
+  'Draw a fish wearing sunglasses.',
+  'Draw an elf’s shoe.',
+  'Draw a birthday cake with 5 candles.',
+  'Draw a lighthouse.',
+  'Draw your house.',
+  'Draw a tree with presents underneath.',
+  'Draw a sock monster.',
+  'Draw a unicorn.',
+  'Draw a snail wearing a party hat.',
+  'Draw a robot who loves hugs.',
+  'Draw an igloo.',
+  'Draw a wizard eating spaghetti.',
+  'Draw your favorite pet.',
+  'Draw a sleigh pulled by one very tired reindeer.'
+]);
+
+addCat('dexterity', [
+  'Stack 5 plastic cups into a pyramid.',
+  'Balance a spoon on your nose for 3 seconds.',
+  'Toss a soft ball into a bucket.',
+  'Put 3 clothespins on your shirt.',
+  'Flip a plastic cup and catch it upright.',
+  'Carry a spoon across the room without using your other hand.',
+  'Juggle the soft ball twice.',
+  'Stack 3 cups into a tower, then knock it down.',
+  'Clip 5 clothespins around the rim of a cup.',
+  'Bounce the soft ball and catch it with one hand, 3 times.',
+  'Build a 6-cup pyramid using one hand only.',
+  'Pass the ball behind your back from hand to hand 5 times.',
+  'Fold a paper airplane and land it in the bucket.',
+  'Write your name with your non-dominant hand.',
+  'Roll the ball into the bucket with your foot.',
+  'Balance the soft ball on top of a cup.',
+  'Pick up 3 crayons, one at a time, using only your toes.',
+  'Spin a pencil on your fingertip for 5 seconds.',
+  'Toss a clothespin onto a cup from 2 steps away.',
+  'Stack 3 cups, then unstack them using one hand.'
+]);
+
+addCat('silly', [
+  'Name 5 Christmas-related things.',
+  'Say “Peter Piper picked a peck of pickled peppers.”',
+  'Do your best reindeer impression.',
+  'Sing one line of “Jingle Bells.”',
+  'Say “Red leather, yellow leather” three times fast.',
+  'Do your best penguin waddle and say “Brrr!”',
+  'Talk like a pirate about your favorite present.',
+  'Describe a snowman for 10 seconds without saying “snow.”',
+  'Make a silly face for 5 seconds without laughing.',
+  'Do the robot dance for 5 seconds.',
+  'Sing “Happy Birthday” in a whisper.',
+  'Count backwards from 10 like a rocket launch.',
+  'Tell a joke about elves.',
+  'Narrate your walk back to your seat like a nature documentary.',
+  'Give a dramatic monologue as a Christmas movie villain.',
+  'Say “Silent Night” in a robot voice.',
+  'Make the sound of sleigh bells, then guess what the sleigh is carrying.',
+  'Say “ho ho ho” with a completely serious face.',
+  'Say “Frosty the Snowman” five times fast.',
+  'Give a 10-second weather report for the North Pole.'
+]);
+
+const bandOf = roll => roll <= 4 ? 1 : roll <= 8 ? 2 : 3;
+
+/* ============ HELPERS ============ */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Math.random().toString(36).slice(2, 9);
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const fmt = n => (Math.round(n * 10) / 10).toFixed(1);
+const catLabel = x => (x && CATS[x.cat]) ? `${CATS[x.cat].name} ×${x.count}` : '';
+
+/* ============ STATE ============ */
+const STORE = 'merry-mayhem-v2';
+const freshGame = () => ({ id: uid(), rounds: {}, drafts: {}, meta: {}, awards: { chaotic: '', unlucky: '' } });
+function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem(STORE));
+    if (s && s.game) { s.game.drafts = s.game.drafts || {}; return s; }
+  } catch (e) {}
+  return { players: [], game: freshGame(), tournament: { games: [] }, sel: '', tab: 'play', rules: true };
+}
+let S = load();
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) {} };
+
+const playerById = id => S.players.find(p => p.id === id);
+const roundsOf = pid => S.game.rounds[pid] || (S.game.rounds[pid] = [null, null, null]);
+const nextIdx = pid => roundsOf(pid).findIndex(x => !x || x.sec == null);   // -1 when all three done
+const usedItems = pid => roundsOf(pid).flatMap(r => (r && r.items) ? r.items : []);
+
+/* ============ DRAWING ============ */
+function pickItems(pid, cat, count) {
+  // Within a round, items are always distinct. Across the game, unseen items come first.
+  const used = new Set(usedItems(pid));
+  const pool = shuffle(DECK.filter(d => d.cat === cat).map(d => d.text));
+  return pool.filter(t => !used.has(t)).concat(pool.filter(t => used.has(t))).slice(0, count);
+}
+
+let busy = false;
+let timerState = null;     // {t0, cap, raf}
+let runPid = null;
+
+const DIE_CLIP = 'polygon(' + Array.from({length: 12}, (_, i) => {
+  const a = Math.PI * 2 * i / 12 - Math.PI / 2;
+  return `${(50 + 50 * Math.cos(a)).toFixed(2)}% ${(50 + 50 * Math.sin(a)).toFixed(2)}%`;
+}).join(',') + ')';
+
+async function spinReel(cat) {
+  const el = $('#reel');
+  el.classList.remove('pop');
+  el.classList.add('spin');
+  const t0 = performance.now();
+  while (performance.now() - t0 < 1100) {
+    el.textContent = CATS[CAT_KEYS[Math.floor(Math.random() * CAT_KEYS.length)]].name;
+    await sleep(75);
+  }
+  el.classList.remove('spin');
+  el.textContent = `${CATS[cat].mark} ${CATS[cat].name}`;
+  void el.offsetWidth;
+  el.classList.add('pop');
+}
+
+async function spinDie(roll) {
+  const die = $('#die');
+  $('#dicewrap').hidden = false;
+  die.classList.add('rolling');
+  const t0 = performance.now();
+  while (performance.now() - t0 < 950) {
+    die.textContent = 1 + Math.floor(Math.random() * 12);
+    await sleep(65);
+  }
+  die.classList.remove('rolling');
+  die.textContent = roll;
+  highlightBand(bandOf(roll));
+  await sleep(250);
+}
+
+function highlightBand(b) {
+  document.querySelectorAll('.bands span').forEach(s => s.classList.toggle('hit', +s.dataset.b === b));
+}
+
+async function drawNow() {
+  const pid = S.sel;
+  if (!playerById(pid) || nextIdx(pid) < 0 || busy || timerState) return;
+  busy = true;
+  delete S.game.drafts[pid];
+  renderPlay();
+  const cat = CAT_KEYS[Math.floor(Math.random() * CAT_KEYS.length)];
+  await spinReel(cat);
+  let roll = null, count = 1;
+  if (!CATS[cat].solo) {
+    roll = 1 + Math.floor(Math.random() * 12);
+    await spinDie(roll);
+    count = bandOf(roll);
+  }
+  S.game.drafts[pid] = { cat, count, items: pickItems(pid, cat, count), roll };
+  busy = false;
+  save();
+  renderPlay();
+}
+
+function startTimer() {
+  const pid = S.sel;
+  const d = S.game.drafts[pid];
+  if (!d || timerState) return;
+  runPid = pid;
+  timerState = { t0: performance.now(), cap: LIMIT * d.count, raf: 0 };
+  timerState.raf = requestAnimationFrame(tick);
+  renderPlay();
+}
+
+function tick() {
+  if (!timerState) return;
+  const el = Math.min(timerState.cap, (performance.now() - timerState.t0) / 1000);
+  $('#clock').textContent = fmt(el);
+  $('#barFill').style.width = (el / timerState.cap * 100) + '%';
+  if (el >= timerState.cap) { saveRound(runPid, timerState.cap, true); return; }
+  timerState.raf = requestAnimationFrame(tick);
+}
+
+function doneRound() {
+  if (!timerState) return;
+  const el = Math.min(timerState.cap, (performance.now() - timerState.t0) / 1000);
+  saveRound(runPid, el, false);
+}
+
+function saveRound(pid, sec, auto) {
+  if (timerState) cancelAnimationFrame(timerState.raf);
+  timerState = null;
+  runPid = null;
+  const d = S.game.drafts[pid];
+  if (!d) { renderAll(); return; }
+  const r = roundsOf(pid);
+  const idx = r.findIndex(x => !x || x.sec == null);
+  if (idx < 0) return;
+  const value = Math.round(sec * 10) / 10;
+  r[idx] = { cat: d.cat, count: d.count, items: d.items, sec: value };
+  delete S.game.drafts[pid];
+  save();
+  burstAt($('#stage'));
+  const p = playerById(pid);
+  toast(`${p ? p.name : 'Player'} · round ${idx + 1}: ${fmt(value)} pts${auto ? ' (time’s up)' : ''}`);
+  renderAll();
+}
+
+/* ============ PLAY VIEW ============ */
+function renderPlay() {
+  const pid = S.sel, p = playerById(pid);
+  const idx = p ? nextIdx(pid) : -1;
+  const d = (p && S.game.drafts[pid]) || null;
+  const running = !!(timerState && runPid === pid);
+
+  $('#roundTxt').textContent = !p ? '' : idx < 0 ? 'All three rounds done ✦' : `Round ${idx + 1} of 3`;
+  document.querySelectorAll('#pips span').forEach((s, i) => {
+    const r = p ? roundsOf(pid)[i] : null;
+    s.className = (r && r.sec != null) ? 'done' : (i === idx ? 'now' : '');
+  });
+  $('#sel').disabled = busy || !!timerState;
+  $('#newName').disabled = busy || !!timerState;
+
+  if (!busy) {
+    const reel = $('#reel');
+    reel.classList.remove('spin');
+    if (!p) reel.textContent = 'Add a player to begin';
+    else if (idx < 0) reel.textContent = 'Finished ✦';
+    else if (d) reel.textContent = `${CATS[d.cat].mark} ${CATS[d.cat].name}`;
+    else reel.textContent = 'Press draw';
+
+    const showDice = !!(d && d.roll != null);
+    $('#dicewrap').hidden = !showDice;
+    if (showDice) { $('#die').textContent = d.roll; highlightBand(bandOf(d.roll)); }
+    $('#solo').hidden = !(d && d.roll == null);
+
+    $('#items').innerHTML = d ? d.items.map((t, i) => `<li><span class="num">${i + 1}</span>${esc(t)}</li>`).join('') : '';
+  }
+
+  $('#timer').hidden = !d;
+  $('#limit').textContent = d ? `Limit ${LIMIT * d.count} seconds for ${d.count} challenge${d.count > 1 ? 's' : ''}` : '';
+  if (!running && !busy) { $('#clock').textContent = '0.0'; $('#barFill').style.width = '0%'; }
+
+  $('#btnDraw').hidden = !!d;
+  $('#btnDraw').disabled = !p || idx < 0 || busy || !!timerState;
+  $('#btnRedraw').hidden = !d || running;
+  $('#btnRedraw').disabled = busy;
+  $('#btnStart').hidden = !d || running;
+  $('#btnStart').disabled = busy;
+  $('#btnDone').hidden = !running;
+
+  let hint;
+  if (!p) hint = 'Add a player to get started.';
+  else if (idx < 0) hint = 'This player has finished all three rounds. Pick someone else.';
+  else if (running) hint = 'Timer running. Press Done when the judge says it’s finished.';
+  else if (d) hint = 'Redraw is free until you press Start.';
+  else hint = 'Press draw. A category comes up first, then the dice decides how many.';
+  $('#hint').textContent = hint;
+}
+
+/* ============ PLAYERS ============ */
+function renderSelects() {
+  if (!playerById(S.sel)) S.sel = S.players[0] ? S.players[0].id : '';
+  const opts = S.players.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('');
+  $('#sel').innerHTML = opts || '<option value="">No players yet</option>';
+  $('#sel').value = S.sel;
+  const none = '<option value="">— none —</option>' + opts;
+  $('#awChaos').innerHTML = none;
+  $('#awChaos').value = S.game.awards.chaotic || '';
+  $('#awUnlucky').innerHTML = none;
+  $('#awUnlucky').value = S.game.awards.unlucky || '';
+}
+
+function addPlayer(name) {
+  name = name.trim();
+  if (!name) return;
+  const p = { id: uid(), name };
+  S.players.push(p);
+  if (!S.sel) S.sel = p.id;
+  $('#newName').value = '';
+  save();
+  renderAll();
+}
+
+function removePlayer(id) {
+  const p = playerById(id);
+  if (!p) return;
+  if (timerState && runPid === id) { toast('Finish their challenge first'); return; }
+  if (!confirm(`Remove ${p.name} and their scores from this game?`)) return;
+  S.players = S.players.filter(x => x.id !== id);
+  delete S.game.rounds[id];
+  delete S.game.drafts[id];
+  delete S.game.meta[id];
+  ['chaotic', 'unlucky'].forEach(k => { if (S.game.awards[k] === id) S.game.awards[k] = ''; });
+  if (S.sel === id) S.sel = S.players[0] ? S.players[0].id : '';
+  save();
+  renderAll();
+}
+
+/* ============ SCORES VIEW ============ */
+function renderScores() {
+  const rows = S.players.map((p, order) => {
+    const r = roundsOf(p.id);
+    const got = r.filter(x => x && x.sec != null).length;
+    const total = r.reduce((a, x) => a + (x && x.sec != null ? x.sec : 0), 0);
+    return { p, r, got, total, done: got === 3, order };
+  });
+  rows.sort((a, b) => (b.done - a.done) || (a.done && b.done ? a.total - b.total : a.order - b.order));
+
+  const tbl = $('#tbl');
+  if (!rows.length) {
+    tbl.innerHTML = '<tr><td class="empty">No players yet. Add them on the Play tab.</td></tr>';
+  } else {
+    let rank = 0;
+    tbl.innerHTML = `<thead><tr><th>#</th><th>Player</th><th>Round 1</th><th>Round 2</th><th>Round 3</th><th>Total</th><th>Tags</th><th>Note</th><th></th></tr></thead>
+      <tbody>${rows.map(row => rowHtml(row, row.done ? ++rank : 0)).join('')}</tbody>`;
+  }
+  const fin = rows.filter(r => r.done).sort((a, b) => a.total - b.total);
+  $('#champ').innerHTML = fin.length
+    ? `<div class="champ-name">${esc(fin[0].p.name)}</div>
+       <div class="tiny">${fmt(fin[0].total)} pts${fin.length > 1 && fin[0].total === fin[1].total ? ' · tied, use the tie-break' : ''}</div>`
+    : '<div class="tiny">Waiting for someone to finish all three rounds.</div>';
+}
+
+function rowHtml({ p, r, got, total, done }, rank) {
+  const m = S.game.meta[p.id] || {};
+  const cells = [0, 1, 2].map(k => {
+    const x = r[k];
+    return `<td>
+      <input class="sec" data-act="sec" data-pid="${p.id}" data-k="${k}" inputmode="decimal" value="${x && x.sec != null ? fmt(x.sec) : ''}" placeholder="–" aria-label="Round ${k + 1} points">
+      <div class="tiny">${catLabel(x) || '&nbsp;'}</div></td>`;
+  }).join('');
+  return `<tr class="${done ? 'fin' : ''}">
+    <td class="rank">${done ? rank : '–'}</td>
+    <td><input class="name" data-act="rename" data-pid="${p.id}" value="${esc(p.name)}" aria-label="Player name">
+      <div class="tiny">${done ? 'Finished' : got + ' of 3 done'}</div></td>
+    ${cells}
+    <td class="total">${got ? fmt(total) : '–'}<div class="tiny">pts</div></td>
+    <td class="tags"><button class="tag ${m.chaotic ? 'on chaotic' : ''}" data-act="tag" data-pid="${p.id}" data-k="chaotic">Chaotic</button><button class="tag ${m.unlucky ? 'on unlucky' : ''}" data-act="tag" data-pid="${p.id}" data-k="unlucky">Unlucky</button></td>
+    <td><input class="note" data-act="note" data-pid="${p.id}" value="${esc(m.note || '')}" placeholder="Notes…"></td>
+    <td><button class="x" data-act="remove" data-pid="${p.id}" title="Remove player">✕</button></td>
+  </tr>`;
+}
+
+function setSec(pid, k, val) {
+  const r = roundsOf(pid);
+  const v = String(val).trim();
+  if (v === '') {
+    r[k] = null;
+  } else {
+    const n = parseFloat(v);
+    if (isNaN(n) || n < 0) { toast('Enter a number of seconds, like 42.5'); renderAll(); return; }
+    r[k] = Object.assign({ cat: '', count: 1, items: [] }, r[k] || {}, { sec: Math.round(n * 10) / 10 });
+  }
+  save();
+  renderAll();
+}
+
+function snapshot() {
+  return {
+    id: S.game.id,
+    at: new Date().toISOString(),
+    awards: { ...S.game.awards },
+    players: S.players.map(p => {
+      const r = roundsOf(p.id);
+      const m = S.game.meta[p.id] || {};
+      const got = r.every(x => x && x.sec != null);
+      return {
+        pid: p.id,
+        name: p.name,
+        rounds: r.map(x => (x && x.sec != null) ? { sec: x.sec, cat: x.cat || '', count: x.count || 1 } : null),
+        total: got ? Math.round(r.reduce((a, x) => a + x.sec, 0) * 10) / 10 : null,
+        chaotic: !!m.chaotic,
+        unlucky: !!m.unlucky,
+        note: m.note || ''
+      };
+    }).filter(pl => pl.rounds.some(Boolean))
+  };
+}
+
+function playAgain() {
+  if (!confirm('Save this game to the tournament and start a fresh one? Players stay on.')) return;
+  const snap = snapshot();
+  if (snap.players.length) S.tournament.games.push(snap);
+  S.game = freshGame();
+  save();
+  renderAll();
+  toast(snap.players.length ? 'Saved to the tournament. New game!' : 'New game started');
+}
+
+function discardGame() {
+  if (!confirm('Clear this game without saving it to the tournament? Players stay on.')) return;
+  if (timerState) { toast('Finish the running challenge first'); return; }
+  S.game = freshGame();
+  save();
+  renderAll();
+  toast('Game cleared');
+}
+
+/* ============ TOURNAMENT VIEW ============ */
+function tourneyStats() {
+  const map = {};
+  for (const g of S.tournament.games) {
+    for (const pl of g.players) {
+      const m = map[pl.pid] || (map[pl.pid] = { pid: pl.pid, name: pl.name, totals: [], chaotic: 0, unlucky: 0 });
+      m.name = pl.name;
+      if (pl.total != null) m.totals.push(pl.total);
+      if (pl.chaotic) m.chaotic++;
+      if (pl.unlucky) m.unlucky++;
+    }
+  }
+  return Object.values(map).map(m => ({
+    ...m,
+    games: m.totals.length,
+    best: m.totals.length ? Math.min(...m.totals) : null,
+    avg: m.totals.length ? m.totals.reduce((a, b) => a + b, 0) / m.totals.length : null
+  })).sort((a, b) => (a.best == null) - (b.best == null) || (a.best - b.best) || (b.games - a.games));
+}
+
+function renderTourney() {
+  const games = S.tournament.games;
+  $('#tCount').textContent = games.length ? `${games.length} game${games.length > 1 ? 's' : ''} saved` : 'No games saved yet';
+  const stats = tourneyStats();
+  $('#tTbl').innerHTML = stats.length
+    ? `<thead><tr><th>#</th><th>Player</th><th>Best</th><th>Average</th><th>Games</th><th>Chaotic</th><th>Unlucky</th></tr></thead>
+       <tbody>${stats.map((s, i) => `<tr>
+         <td class="rank">${s.best == null ? '–' : i + 1}</td>
+         <td><b>${esc(s.name)}</b></td>
+         <td class="total">${s.best == null ? '–' : fmt(s.best)}</td>
+         <td>${s.avg == null ? '–' : fmt(s.avg)}</td>
+         <td>${s.games}</td>
+         <td>${s.chaotic || '·'}</td>
+         <td>${s.unlucky || '·'}</td></tr>`).join('')}</tbody>`
+    : '<tr><td class="empty">Save a game to start the tournament, using “Save &amp; play again” on the Scores tab.</td></tr>';
+
+  $('#log').innerHTML = games.length
+    ? games.slice().reverse().map((g, i) => gameLogHtml(g, games.length - i)).join('')
+    : '<p class="tiny">Nothing logged yet.</p>';
+}
+
+function gameLogHtml(g, n) {
+  const nameOf = pid => (g.players.find(p => p.pid === pid) || {}).name || '';
+  const date = new Date(g.at).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+  const awards = [
+    g.awards && g.awards.chaotic ? `Most Chaotic: ${esc(nameOf(g.awards.chaotic))}` : '',
+    g.awards && g.awards.unlucky ? `Most Unlucky: ${esc(nameOf(g.awards.unlucky))}` : ''
+  ].filter(Boolean).join(' · ');
+  return `<details class="log">
+    <summary><b>Game ${n}</b> <span class="tiny">${date} · ${g.players.length} player${g.players.length > 1 ? 's' : ''}${awards ? ' · ' + awards : ''}</span></summary>
+    <table>${g.players.map(pl => `<tr>
+      <td><b>${esc(pl.name)}</b></td>
+      <td class="tiny">${pl.rounds.map(x => x ? fmt(x.sec) : '–').join(' · ')}</td>
+      <td class="total">${pl.total == null ? 'in progress' : fmt(pl.total)}</td>
+      <td>${pl.chaotic ? '<span class="pill chaotic">Chaotic</span>' : ''}${pl.unlucky ? '<span class="pill unlucky">Unlucky</span>' : ''}</td>
+      <td class="tiny">${esc(pl.note)}</td></tr>`).join('')}</table>
+  </details>`;
+}
+
+function wipeTournament() {
+  if (!confirm('Delete every saved tournament game? The current game stays put. This can’t be undone.')) return;
+  S.tournament.games = [];
+  save();
+  renderTourney();
+  toast('Tournament wiped');
+}
+
+/* ============ TABS, RULES, TOAST ============ */
+function setTab(t) {
+  S.tab = t;
+  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + t));
+  save();
+  if (t === 'scores') renderScores();
+  if (t === 'tourney') renderTourney();
+}
+
+function setRules(open) {
+  S.rules = open;
+  $('#layout').classList.toggle('nr', !open);
+  $('#rulesBtn').textContent = open ? 'Hide rules' : 'Show rules';
+  save();
+}
+
+let toastT;
+function toast(msg) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+function renderAll() {
+  renderSelects();
+  renderPlay();
+  renderScores();
+  renderTourney();
+}
+
+/* ============ EVENTS ============ */
+$('#sel').addEventListener('change', e => { S.sel = e.target.value; save(); renderPlay(); });
+$('#addBtn').addEventListener('click', () => addPlayer($('#newName').value));
+$('#newName').addEventListener('keydown', e => { if (e.key === 'Enter') addPlayer(e.target.value); });
+$('#btnDraw').addEventListener('click', drawNow);
+$('#btnRedraw').addEventListener('click', drawNow);
+$('#btnStart').addEventListener('click', startTimer);
+$('#btnDone').addEventListener('click', doneRound);
+
+$('#tbl').addEventListener('change', e => {
+  const t = e.target, act = t.dataset.act;
+  if (act === 'sec') setSec(t.dataset.pid, +t.dataset.k, t.value);
+  if (act === 'rename') {
+    const p = playerById(t.dataset.pid);
+    const v = t.value.trim();
+    if (p && v) p.name = v;
+    save(); renderAll();
+  }
+  if (act === 'note') {
+    const m = S.game.meta[t.dataset.pid] || (S.game.meta[t.dataset.pid] = {});
+    m.note = t.value; save();
+  }
+});
+$('#tbl').addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (!b) return;
+  if (b.dataset.act === 'tag') {
+    const m = S.game.meta[b.dataset.pid] || (S.game.meta[b.dataset.pid] = {});
+    m[b.dataset.k] = !m[b.dataset.k]; save(); renderScores();
+  }
+  if (b.dataset.act === 'remove') removePlayer(b.dataset.pid);
+});
+$('#awChaos').addEventListener('change', e => { S.game.awards.chaotic = e.target.value; save(); });
+$('#awUnlucky').addEventListener('change', e => { S.game.awards.unlucky = e.target.value; save(); });
+$('#playAgainBtn').addEventListener('click', playAgain);
+$('#discardBtn').addEventListener('click', discardGame);
+$('#wipeBtn').addEventListener('click', wipeTournament);
+
+document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
+$('#rulesBtn').addEventListener('click', () => setRules(!S.rules));
+
+/* ============ CANVAS: FLYING SPRITES, SNOW, SPARKLES ============ */
+const bg = $('#bg'), bx = bg.getContext('2d');
+const reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+const SPEED = reduceMotion ? 0.35 : 1;
+const COLORS = ['#f8e6b0', '#ffffff', '#ff7a7a', '#8fe3b0', '#e0b96a'];
+const mouse = { x: -9999, y: -9999, active: false, lx: -9999, ly: -9999 };
+const sprites = [], flakes = [], sparks = [];
+let W = 0, H = 0, DPR = 1;
+
+const SVG = {
+  elf: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+    <path d="M10 30C-2 18 8 4 22 14Z" fill="#f4fbff" opacity=".92"/>
+    <path d="M54 30C66 18 56 4 42 14Z" fill="#f4fbff" opacity=".92"/>
+    <path d="M20 62L22 44Q32 38 42 44L44 62Z" fill="#1f7a4d"/>
+    <circle cx="32" cy="30" r="12" fill="#f8cfb0"/>
+    <path d="M18 26Q32-6 46 26Z" fill="#c8222e"/>
+    <circle cx="45" cy="9" r="4.5" fill="#fff"/>
+    <circle cx="27" cy="31" r="1.8" fill="#2a1a14"/><circle cx="37" cy="31" r="1.8" fill="#2a1a14"/>
+    <path d="M27 36Q32 40 37 36" stroke="#b5382f" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  </svg>`,
+  reindeer: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+    <path d="M4 26C0 14 10 6 16 14Z" fill="#fff" opacity=".9"/>
+    <path d="M60 26C64 14 54 6 48 14Z" fill="#fff" opacity=".9"/>
+    <path d="M22 22L16 6M16 6L12 2M16 6L20 2M42 22L48 6M48 6L44 2M48 6L52 2" stroke="#7a4a2b" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+    <ellipse cx="15" cy="30" rx="6" ry="3.5" fill="#a86a40" transform="rotate(-25 15 30)"/>
+    <ellipse cx="49" cy="30" rx="6" ry="3.5" fill="#a86a40" transform="rotate(25 49 30)"/>
+    <circle cx="32" cy="36" r="15" fill="#c08457"/>
+    <circle cx="32" cy="44" r="4.5" fill="#e53935"/>
+    <circle cx="26" cy="33" r="2" fill="#2a1a14"/><circle cx="38" cy="33" r="2" fill="#2a1a14"/>
+  </svg>`,
+  present: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+    <path d="M4 28C-4 16 6 8 14 18Z" fill="#fff" opacity=".9"/>
+    <path d="M60 28C68 16 58 8 50 18Z" fill="#fff" opacity=".9"/>
+    <rect x="12" y="26" width="40" height="32" rx="3" fill="#c62828"/>
+    <rect x="10" y="20" width="44" height="9" rx="3" fill="#e53935"/>
+    <rect x="29" y="20" width="6" height="38" fill="#f5c542"/>
+    <circle cx="28" cy="16" r="6" fill="#f5c542"/><circle cx="36" cy="16" r="6" fill="#f5c542"/>
+  </svg>`,
+  candy: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+    <path d="M6 30C-2 18 8 8 20 16Z" fill="#fff" opacity=".9"/>
+    <path d="M58 30C66 18 56 8 44 16Z" fill="#fff" opacity=".9"/>
+    <path d="M26 60V24Q26 12 36 12Q46 12 46 22" fill="none" stroke="#c62828" stroke-width="9" stroke-linecap="round"/>
+    <path d="M26 60V24Q26 12 36 12Q46 12 46 22" fill="none" stroke="#fff" stroke-width="9" stroke-dasharray="5 6"/>
+  </svg>`,
+  snowman: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+    <path d="M4 30C-4 18 6 10 14 20Z" fill="#dff4ff" opacity=".95"/>
+    <path d="M60 30C68 18 58 10 50 20Z" fill="#dff4ff" opacity=".95"/>
+    <circle cx="32" cy="46" r="14" fill="#fff"/>
+    <circle cx="32" cy="27" r="10" fill="#fff"/>
+    <rect x="22" y="14" width="20" height="4" rx="1" fill="#2a2a33"/>
+    <rect x="25" y="4" width="14" height="11" rx="2" fill="#2a2a33"/>
+    <rect x="25" y="10" width="14" height="2" fill="#c8222e"/>
+    <circle cx="28" cy="27" r="1.6" fill="#2a1a14"/><circle cx="36" cy="27" r="1.6" fill="#2a1a14"/>
+    <path d="M32 29L44 31L32 32Z" fill="#f08a24"/>
+  </svg>`,
+  bauble: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+    <path d="M6 32C-4 20 6 10 16 22Z" fill="#fff" opacity=".9"/>
+    <path d="M58 32C68 20 58 10 48 22Z" fill="#fff" opacity=".9"/>
+    <circle cx="32" cy="38" r="18" fill="#d4af37"/>
+    <path d="M20 38H44" stroke="#b2202f" stroke-width="3" opacity=".6"/>
+    <circle cx="25" cy="31" r="5" fill="#fff6d0" opacity=".8"/>
+    <rect x="27" y="16" width="10" height="7" rx="2" fill="#8b1e2d"/>
+    <path d="M32 16Q32 8 38 6" stroke="#8b1e2d" stroke-width="2" fill="none"/>
+  </svg>`
+};
+const TYPES = Object.keys(SVG);
+const IMG = {};
+TYPES.forEach(t => {
+  const im = new Image();
+  im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(SVG[t]);
+  IMG[t] = im;
+});
+
+function newSprite(type, anywhere) {
+  const dir = Math.random() < 0.5 ? 1 : -1;
+  const bvx = dir * (18 + Math.random() * 26);
+  return {
+    type, img: IMG[type], size: 46 + Math.random() * 30,
+    x: anywhere ? Math.random() * W : (dir > 0 ? -90 : W + 90),
+    y: Math.random() * H,
+    bvx, bvy: (Math.random() - 0.5) * 10,
+    vx: bvx, vy: 0, rot: 0, vr: 0,
+    p: Math.random() * 6.28, f: 0.6 + Math.random() * 0.8, amp: 18 + Math.random() * 26,
+    flap: Math.random() * 6.28
+  };
+}
+
+function resize() {
+  DPR = Math.min(2, window.devicePixelRatio || 1);
+  W = window.innerWidth; H = window.innerHeight;
+  bg.width = W * DPR; bg.height = H * DPR;
+  bx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  const n = Math.max(6, Math.min(12, Math.round(W * H / 120000)));
+  sprites.length = 0;
+  for (let i = 0; i < n; i++) sprites.push(newSprite(TYPES[i % TYPES.length], true));
+  flakes.length = 0;
+  const nf = Math.min(110, Math.round(W * H / 14000));
+  for (let i = 0; i < nf; i++) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: 0.8 + Math.random() * 2.2, vy: 14 + Math.random() * 30, p: Math.random() * 6.28 });
+}
+
+function burst(x, y, n) {
+  for (const s of sprites) {
+    const dx = s.x - x, dy = s.y - y, d = Math.hypot(dx, dy) || 1;
+    if (d < 320) {
+      const k = 1 - d / 320;
+      s.vx += dx / d * k * 700;
+      s.vy += dy / d * k * 700;
+      s.vr += (Math.random() < 0.5 ? -1 : 1) * k * 7;
+    }
+  }
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2, sp = 80 + Math.random() * 260;
+    sparks.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, c: COLORS[i % COLORS.length], r: 2 + Math.random() * 3 });
+  }
+}
+function burstAt(el) {
+  const r = el.getBoundingClientRect();
+  burst(r.left + r.width / 2, r.top + r.height / 2, 40);
+}
+
+window.addEventListener('pointermove', e => {
+  mouse.x = e.clientX; mouse.y = e.clientY; mouse.active = true;
+  const moved = Math.hypot(e.clientX - mouse.lx, e.clientY - mouse.ly);
+  if (moved > 10) {
+    sparks.push({ x: e.clientX, y: e.clientY, vx: (Math.random() - 0.5) * 40, vy: (Math.random() - 0.5) * 40 - 10, life: 0.7, c: COLORS[Math.floor(Math.random() * COLORS.length)], r: 1.5 + Math.random() * 1.5 });
+    mouse.lx = e.clientX; mouse.ly = e.clientY;
+  }
+});
+window.addEventListener('pointerdown', e => burst(e.clientX, e.clientY, 22));
+document.addEventListener('mouseleave', () => { mouse.active = false; });
+window.addEventListener('blur', () => { mouse.active = false; });
+window.addEventListener('resize', resize);
+
+function step(dt) {
+  for (const f of flakes) {
+    f.p += dt;
+    f.y += f.vy * dt * SPEED;
+    f.x += Math.sin(f.p) * 12 * dt * SPEED;
+    if (mouse.active) {
+      const dx = f.x - mouse.x, dy = f.y - mouse.y, d2 = dx * dx + dy * dy;
+      if (d2 < 9000) { f.x += dx * 0.6 * dt; f.y += dy * 0.6 * dt; }
+    }
+    if (f.y > H + 6) { f.y = -6; f.x = Math.random() * W; }
+  }
+
+  for (const s of sprites) {
+    s.p += dt * s.f * SPEED;
+    s.flap += dt * 10 * SPEED;
+    if (mouse.active) {
+      const dx = s.x - mouse.x, dy = s.y - mouse.y;
+      const d = Math.hypot(dx, dy);
+      const R = 170 + s.size * 0.6;
+      if (d < R && d > 0.1) {
+        const k = 1 - d / R;
+        s.vx += dx / d * k * 1400 * dt;
+        s.vy += dy / d * k * 1400 * dt;
+        s.vr += (dx >= 0 ? 1 : -1) * k * 6 * dt;
+      }
+    }
+    // ease back to the gentle cruising speed
+    const ease = Math.min(1, dt * 1.4);
+    s.vx += (s.bvx * SPEED - s.vx) * ease;
+    s.vy += (s.bvy * SPEED - s.vy) * ease;
+    s.vr *= Math.max(0, 1 - dt * 1.6);
+    s.x += s.vx * dt;
+    s.y += s.vy * dt;
+    s.rot += s.vr * dt;
+
+    if (s.bvx > 0 && s.x > W + 100) { s.x = -100; s.y = Math.random() * H; }
+    if (s.bvx < 0 && s.x < -100) { s.x = W + 100; s.y = Math.random() * H; }
+    if (s.y < -120) s.y = H + 100;
+    if (s.y > H + 120) s.y = -100;
+  }
+
+  for (let i = sparks.length - 1; i >= 0; i--) {
+    const k = sparks[i];
+    k.x += k.vx * dt; k.y += k.vy * dt;
+    k.vx *= Math.max(0, 1 - dt * 2.5); k.vy *= Math.max(0, 1 - dt * 2.5);
+    k.life -= dt * 0.9;
+    if (k.life <= 0) sparks.splice(i, 1);
+  }
+}
+
+function draw() {
+  bx.clearRect(0, 0, W, H);
+
+  bx.fillStyle = 'rgba(255,255,255,.75)';
+  for (const f of flakes) {
+    bx.beginPath();
+    bx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+    bx.fill();
+  }
+
+  for (const s of sprites) {
+    if (!s.img.complete || !s.img.naturalWidth) continue;
+    const wobbleY = Math.sin(s.p) * s.amp;
+    const tilt = Math.sin(s.p) * 0.22 + s.rot;
+    const flip = s.vx < 0 ? -1 : 1;
+    const pulse = 1 + 0.05 * Math.sin(s.flap);
+    bx.save();
+    bx.translate(s.x, s.y + wobbleY);
+    bx.rotate(tilt);
+    bx.scale(flip * pulse, 1 / pulse);
+    bx.drawImage(s.img, -s.size / 2, -s.size / 2, s.size, s.size);
+    bx.restore();
+  }
+
+  for (const k of sparks) {
+    bx.globalAlpha = Math.max(0, k.life);
+    bx.fillStyle = k.c;
+    bx.beginPath();
+    bx.arc(k.x, k.y, k.r * (0.5 + k.life * 0.5), 0, Math.PI * 2);
+    bx.fill();
+  }
+  bx.globalAlpha = 1;
+}
+
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+  step(dt);
+  draw();
+  requestAnimationFrame(frame);
+}
+
+/* ============ INIT ============ */
+resize();
+$('#die').style.clipPath = DIE_CLIP;
+$('#die').style.webkitClipPath = DIE_CLIP;
+setTab(S.tab || 'play');
+setRules(S.rules !== false);
+renderAll();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
