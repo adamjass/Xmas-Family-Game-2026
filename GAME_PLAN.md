@@ -102,12 +102,12 @@ Activity levels (base points) are a starting guess. The host should review them 
 
 - One HTML file, opened by double-clicking it on the MacBook. No server, login, install or internet needed.
 - Data saves automatically in that browser and survives a refresh or restart.
-- Settings (header button): background sprites can be Off, Background (behind the cards) or Foreground (over everything, the default). Saved in that browser.
+- Settings (header button): background sprites can be Off, Background (behind the cards) or Foreground (over everything, the default). The house rules panel can be shown or hidden here. Saved in that browser.
 - Text on the Play screen is readable from across a room.
 
 ## Layout
 
-A short rules panel stays on the side and can be hidden. The main area has two tabs.
+A short rules panel stays on the side. It can be hidden from Settings. The main area has two tabs.
 
 **Play tab** (at the activity table)
 - Add a player by name at any time, including mid-game. Rename or remove players.
@@ -115,7 +115,7 @@ A short rules panel stays on the side and can be hidden. The main area has two t
 - While the clock runs, it shows seconds out of the limit (for example 12.3 / 30s) and the points the round would give if stopped now.
 - Pick the player who has just arrived. The site shows which round they are on.
 - A big **Draw challenge** button shows a category at the top, then rolls a d12 below it that sets the count. The activity appears full size with its category, difficulty and count multiplier.
-- An activity is never repeated for the same player. **Reroll** is available.
+- An activity is never repeated for the same player. **Can’t do it? New challenge** is available any time before the round is saved. The clock stops, the time is thrown away, and a new challenge is drawn with no penalty.
 - **Start** and **Done** buttons run the timer. It stops at the limit: 30 seconds, or 2 minutes for drawing.
 - The judge ticks **Completed** and **Entertaining**, sees the points breakdown, and presses **Save round**. **Run again** resets the timer for that activity.
 

@@ -211,7 +211,6 @@
       <button id="tabScores" onclick="setView('scores')">Scores</button>
       <button id="tabTourney" onclick="setView('tourney')">Tournament</button>
     </nav>
-    <button id="toggleRules" onclick="toggleRules()">Hide rules</button>
     <button onclick="openSettings()">Settings</button>
     <button onclick="openNewGame()">New game</button>
   </div>
@@ -268,6 +267,11 @@
     <button class="ghost" data-mode="off" onclick="setSprites('off')">Off</button>
     <button class="ghost" data-mode="back" onclick="setSprites('back')">Background</button>
     <button class="ghost" data-mode="front" onclick="setSprites('front')">Foreground</button>
+  </div>
+  <p style="font-weight:800;font-size:18px;margin:18px 0 0">House rules panel</p>
+  <div class="seg" id="rulesSeg">
+    <button class="ghost" data-on="1" onclick="setRules(true)">Show</button>
+    <button class="ghost" data-on="0" onclick="setRules(false)">Hide</button>
   </div>
   <div class="row" style="justify-content:flex-end;margin-top:18px">
     <button class="primary" onclick="$('settingsDlg').close()">Done</button>
@@ -348,6 +352,38 @@ act('move',0,n => `Do ${n} arm ${pl(n,'circle','circles')} forward and back`);
 act('move',0,n => `Do ${n} elf march ${pl(n,'step','steps')}`);
 act('move',0,n => `March in place with high knees for ${n} ${pl(n,'second','seconds')}`);
 act('move',2,n => `Freeze like a statue for ${n} ${pl(n,'second','seconds')}`);
+act('move',0,n => `Do ${n} ${pl(n,'butt kick','butt kicks')} on the spot`);
+act('move',0,n => `Do ${n} ${pl(n,'heel raise','heel raises')}`);
+act('move',0,n => `Do ${n} ${pl(n,'toe tap','toe taps')} on each foot`);
+act('move',0,n => `Do ${n} ${pl(n,'standing twist','standing twists')} each way`);
+act('move',1,n => `Do ${n} ${pl(n,'sumo squat','sumo squats')}`);
+act('move',1,n => `Hop on one foot ${n} ${pl(n,'time','times')} each side`);
+act('move',1,n => `Balance on one foot with arms out for ${n} ${pl(n,'second','seconds')}`);
+act('move',1,n => `Do ${n} ${pl(n,'hop-and-turn','hop-and-turns')}`);
+act('move',1,n => `Scoot like a seal for ${n} ${pl(n,'step','steps')}`);
+act('move',1,n => `Do ${n} ${pl(n,'sideways hop','sideways hops')}`);
+act('move',1,n => `Walk backwards for ${n} ${pl(n,'step','steps')}`);
+act('move',0,n => `Do ${n} ${pl(n,'jump-and-clap','jump-and-claps')}`);
+act('move',0,n => `Tiptoe for ${n} ${pl(n,'step','steps')}`);
+act('move',0,n => `Shake your hands out for ${n} ${pl(n,'second','seconds')}`);
+act('move',2,n => `Do ${n} ${pl(n,'mountain climber','mountain climbers')}`);
+act('move',2,n => `Do ${n} ${pl(n,'bicycle crunch','bicycle crunches')}`);
+act('move',2,n => `Do ${n} ${pl(n,'slow-motion jumping jack','slow-motion jumping jacks')}`);
+act('move',2,n => `Do ${n} ${pl(n,'jumping lunge','jumping lunges')}`);
+act('move',2,n => `Do ${n} ${pl(n,'ankle hop','ankle hops')}`);
+act('move',2,n => `Hold a superman pose for ${n} ${pl(n,'second','seconds')}`);
+act('move',2,n => `Wall sit for ${n} ${pl(n,'second','seconds')}`);
+act('move',1,n => `Do ${n} ${pl(n,'lunge walk step','lunge walk steps')}`);
+act('move',0,n => `Do ${n} ${pl(n,'crunch','crunches')}`);
+act('move',0,n => `Wiggle your hips for ${n} ${pl(n,'second','seconds')}`);
+act('move',1,n => `Do ${n} ${pl(n,'elbow tap','elbow taps')} to the opposite knee`);
+act('move',2,n => `Do ${n} ${pl(n,'bear crawl step','bear crawl steps')}`);
+act('move',0,n => `Gallop in place for ${n} ${pl(n,'second','seconds')}`);
+act('move',0,n => `Do ${n} ${pl(n,'arm swing across your chest','arm swings across your chest')}`);
+act('move',1,n => `Do ${n} ${pl(n,'kick-and-clap','kick-and-claps')}`);
+act('move',0,n => `Do ${n} ${pl(n,'knee hug','knee hugs')}`);
+act('move',1,n => `Do ${n} ${pl(n,'side leg lift','side leg lifts')} on each leg`);
+act('move',0,n => `Tap the wall ${n} ${pl(n,'time','times')}`);
 
 act('draw',0,n => `Draw ${n} ${pl(n,'monkey','monkeys')}`);
 act('draw',0,n => `Draw ${n} ${pl(n,'car','cars')}`);
@@ -379,6 +415,36 @@ act('draw',0,n => `Draw ${n} ${pl(n,'igloo','igloos')}`);
 act('draw',2,n => `Draw ${n} ${pl(n,'wizard eating spaghetti','wizards eating spaghetti')}`);
 act('draw',0,n => `Draw ${n} ${pl(n,'of your favorite pet','of your favorite pets')}`);
 act('draw',2,n => `Draw ${n} ${pl(n,'sleigh pulled by a tired reindeer','sleighs pulled by tired reindeer')}`);
+act('draw',0,n => `Draw ${n} ${pl(n,'owl','owls')}`);
+act('draw',0,n => `Draw ${n} ${pl(n,'rainbow','rainbows')}`);
+act('draw',1,n => `Draw ${n} ${pl(n,'gingerbread man','gingerbread men')}`);
+act('draw',0,n => `Draw ${n} ${pl(n,'mug of hot chocolate','mugs of hot chocolate')}`);
+act('draw',1,n => `Draw ${n} ${pl(n,'polar bear','polar bears')}`);
+act('draw',0,n => `Draw ${n} ${pl(n,'Christmas tree','Christmas trees')}`);
+act('draw',0,n => `Draw ${n} ${pl(n,'mitten','mittens')}`);
+act('draw',0,n => `Draw ${n} ${pl(n,'penguin on a sled','penguins on sleds')}`);
+act('draw',1,n => `Draw ${n} ${pl(n,'bell with a bow','bells with bows')}`);
+act('draw',0,n => `Draw ${n} ${pl(n,'candle','candles')}`);
+act('draw',1,n => `Draw ${n} ${pl(n,'ornament','ornaments')}`);
+act('draw',0,n => `Draw ${n} ${pl(n,'present with a big bow','presents with big bows')}`);
+act('draw',0,n => `Draw ${n} ${pl(n,'snowflake','snowflakes')}`);
+act('draw',0,n => `Draw ${n} ${pl(n,'sled','sleds')}`);
+act('draw',1,n => `Draw ${n} ${pl(n,'elf hat','elf hats')}`);
+act('draw',0,n => `Draw ${n} ${pl(n,'bird on a branch','birds on branches')}`);
+act('draw',2,n => `Draw ${n} ${pl(n,'moose wearing a scarf','moose wearing scarves')}`);
+act('draw',1,n => `Draw ${n} ${pl(n,'star','stars')}`);
+act('draw',2,n => `Draw ${n} ${pl(n,'angel with a halo','angels with halos')}`);
+act('draw',0,n => `Draw ${n} ${pl(n,'dog wearing a scarf','dogs wearing scarves')}`);
+act('draw',1,n => `Draw ${n} ${pl(n,'frog on a sled','frogs on sleds')}`);
+act('draw',2,n => `Draw ${n} ${pl(n,'yeti decorating a tree','yetis decorating trees')}`);
+act('draw',0,n => `Draw ${n} ${pl(n,'hedgehog wearing mittens','hedgehogs wearing mittens')}`);
+act('draw',1,n => `Draw ${n} ${pl(n,'snow globe','snow globes')}`);
+act('draw',0,n => `Draw ${n} ${pl(n,'cupcake with sprinkles','cupcakes with sprinkles')}`);
+act('draw',2,n => `Draw ${n} ${pl(n,'spaceship landing in snow','spaceships landing in snow')}`);
+act('draw',0,n => `Draw ${n} ${pl(n,'mushroom in the snow','mushrooms in the snow')}`);
+act('draw',1,n => `Draw ${n} ${pl(n,'pine cone','pine cones')}`);
+act('draw',0,n => `Draw ${n} ${pl(n,'teddy bear holding a candy cane','teddy bears holding candy canes')}`);
+act('draw',2,n => `Draw ${n} ${pl(n,'pirate with a Christmas hat','pirates with Christmas hats')}`);
 
 fixed('name',0,'Name 5 Christmas things.');
 fixed('name',0,'Name 4 reindeer.');
@@ -402,6 +468,27 @@ fixed('name',0,'Name 5 things with bells.');
 fixed('name',0,'Name 4 reasons to be merry.');
 fixed('name',0,'Name 5 things you can wrap.');
 fixed('name',0,'Name 5 animals in a nativity scene.');
+fixed('name',0,'Name 4 winter sports.');
+fixed('name',0,'Name 4 things with wings.');
+fixed('name',0,'Name 5 soft things.');
+fixed('name',0,'Name 4 things you eat with a spoon.');
+fixed('name',0,'Name 5 things that are sweet.');
+fixed('name',0,'Name 5 things that are round.');
+fixed('name',0,'Name 4 things that glow.');
+fixed('name',0,'Name 5 things that are white.');
+fixed('name',0,'Name 5 things that have buttons.');
+fixed('name',0,'Name 4 things that can fly.');
+fixed('name',0,'Name 5 kinds of cookie.');
+fixed('name',0,'Name 4 things that are bumpy.');
+fixed('name',0,'Name 5 things you’d find at a party.');
+fixed('name',0,'Name 4 things that are fast.');
+fixed('name',0,'Name 5 things in a toy box.');
+fixed('name',0,'Name 4 things with stripes.');
+fixed('name',0,'Name 5 things that are warm.');
+fixed('name',0,'Name 4 animals that hibernate.');
+fixed('name',0,'Name 5 things that have wheels.');
+fixed('name',0,'Name 4 things that are sticky.');
+fixed('name',0,'Name 5 sea creatures.');
 
 fixed('say',2,'Say “Peter Piper picked a peck of pickled peppers” as fast as you can.');
 fixed('say',0,'Say “Ho ho ho” once, extra jolly.');
@@ -424,6 +511,26 @@ fixed('say',0,'Say “Sleigh bells ring” in a dramatic movie voice.');
 fixed('say',0,'Say “Good tidings” with a completely serious face.');
 fixed('say',0,'Say “Five golden rings” very slowly.');
 fixed('say',2,'Say “Freezing fingers” three times fast.');
+fixed('say',2,'Say “Toy boat, toy boat, toy boat” three times fast.');
+fixed('say',0,'Say “Christmas Eve” in a sleepy voice.');
+fixed('say',1,'Say “Cinnamon sticks” with your nose plugged.');
+fixed('say',2,'Say “Rubber baby buggy bumpers” three times fast.');
+fixed('say',0,'Say “Snowball” like a cat.');
+fixed('say',0,'Say “Happy New Year” in a cowboy voice.');
+fixed('say',1,'Say “Hark the herald angels sing” like a grumpy bear.');
+fixed('say',0,'Say “Joy to the world” like a tiny mouse.');
+fixed('say',0,'Say “Holly jolly” in a giant voice.');
+fixed('say',2,'Say “Fishsticks” five times fast.');
+fixed('say',2,'Say “Eleven benevolent elephants” as fast as you can.');
+fixed('say',2,'Say “The sixth sick sheik’s sixth sheep’s sick” as fast as you can.');
+fixed('say',1,'Say “Silly snowmen sing songs” three times fast.');
+fixed('say',1,'Say “Brown bears bounce biscuits” three times fast.');
+fixed('say',0,'Tell a joke about snowmen.');
+fixed('say',0,'Tell a joke about reindeer.');
+fixed('say',0,'Say “Fa la la la la” in an opera voice.');
+fixed('say',0,'Say “Mistletoe” like a news reporter.');
+fixed('say',1,'Say “Lots of little lollipops” three times fast.');
+fixed('say',1,'Say “Three free throws” as fast as you can.');
 
 const bandOf = roll => roll <= 4 ? 1 : roll <= 8 ? 2 : 3;   // d12 to band
 
@@ -559,6 +666,15 @@ async function draw(){
 }
 
 /* ============ TIMER ============ */
+// "Can't do it": stops any running clock, throws the time away, and draws a new challenge. No penalty.
+function swapChallenge(){
+  if (animating) return;
+  if (timer){ cancelAnimationFrame(timer.raf); timer = null; }
+  const p = active(); if (!p) return;
+  const i = currentIndex(p); if (i < 0) return;
+  Object.assign(p.rounds[i], {time: null, ok: true, ent: false, scored: false});
+  draw();
+}
 function startTimer(){
   const p = active(); if (!p || timer) return;
   const i = currentIndex(p); if (i < 0) return;
@@ -742,10 +858,14 @@ function goToScoresAfterDone(){
   $('doneDlg').close();
   setView('scores');
 }
-function toggleRules(){
-  const hidden = $('layout').classList.toggle('rules-hidden');
-  $('toggleRules').textContent = hidden ? 'Show rules' : 'Hide rules';
+// House rules panel: shown or hidden from Settings. Remembered in this browser.
+const RULES_KEY = 'merryMayhem.rules';
+let rulesOn = (() => { try { return localStorage.getItem(RULES_KEY) !== 'off'; } catch(e){ return true; } })();
+function applyRules(){
+  $('layout').classList.toggle('rules-hidden', !rulesOn);
+  document.querySelectorAll('#rulesSeg button').forEach(b => b.setAttribute('aria-pressed', String((b.dataset.on === '1') === rulesOn)));
 }
+function setRules(on){ rulesOn = on; try { localStorage.setItem(RULES_KEY, on ? 'on' : 'off'); } catch(e){} applyRules(); }
 let toastT;
 function toast(msg){
   const t = $('toast'); t.textContent = msg; t.classList.add('show');
@@ -853,8 +973,8 @@ function renderPlay(){
     if (!animating && r.challenge && r.time == null){
       h += `<div class="actions">`;
       if (running) h += `<button class="big danger" onclick="stopTimer()">Done</button>`;
-      else h += `<button class="big" onclick="startTimer()">Start timer</button>
-                 <button class="ghost" onclick="draw()">Reroll</button>`;
+      else h += `<button class="big" onclick="startTimer()">Start timer</button>`;
+      h += `<button class="ghost" onclick="swapChallenge()">Can’t do it? New challenge</button>`;
       h += `</div>`;
     }
 
@@ -1407,11 +1527,12 @@ function applySprites(){
   document.querySelectorAll('#spriteSeg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === spriteMode)));
 }
 function setSprites(m){ spriteMode = m; try { localStorage.setItem(SPRITE_KEY, m); } catch(e){} applySprites(); }
-function openSettings(){ applySprites(); $('settingsDlg').showModal(); }
+function openSettings(){ applySprites(); applyRules(); $('settingsDlg').showModal(); }
 
 /* ============ BOOT ============ */
 resize();
 applySprites();
+applyRules();
 render();
 requestAnimationFrame(frame);
 </script>
