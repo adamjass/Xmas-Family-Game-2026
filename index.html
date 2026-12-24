@@ -1,167 +1,167 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Merry Mayhem</title>
 <style>
-*{box-sizing:border-box}
-:root{
-  --pine:#0d2c22;--gold:#e0b96a;--gold2:#f8e6b0;--cream:#fbf3e1;
-  --ink:#2b1c16;--red:#b2202f;--green:#1f7a4d;--muted:#7a6a5a;
-}
-html,body{margin:0}
-body{
-  min-height:100vh;color:var(--cream);overflow-x:hidden;
-  font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
-  background:
-    radial-gradient(1000px 600px at 12% -8%,#1f5b46 0%,transparent 60%),
-    radial-gradient(900px 560px at 108% 108%,#701c2a 0%,transparent 58%),
-    linear-gradient(165deg,#0d2c22,#071913);
-}
-#bg{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:0}
-.lights{
-  position:relative;z-index:2;height:14px;
-  background:
-    radial-gradient(circle at 9px 8px,#ff6b6b 0 4px,transparent 5px) 0 0/54px 14px repeat-x,
-    radial-gradient(circle at 27px 8px,#ffd76a 0 4px,transparent 5px) 0 0/54px 14px repeat-x,
-    radial-gradient(circle at 45px 8px,#7ee2a8 0 4px,transparent 5px) 0 0/54px 14px repeat-x,
-    linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)) 0 4px/100% 2px no-repeat;
-  animation:twinkle 2.6s ease-in-out infinite alternate;
-}
-@keyframes twinkle{from{opacity:.75}to{opacity:1}}
-.app{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:16px 22px 70px}
-header{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-bottom:20px}
-h1{margin:0;font-size:46px;font-weight:600;font-style:italic;color:var(--gold2);letter-spacing:.5px;
-  text-shadow:0 2px 0 #4a1d12,0 0 26px rgba(224,185,106,.35)}
-.tagline{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);opacity:.9;margin-top:6px}
-.hdr-right{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.tabs{display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(0,0,0,.28);border:1px solid rgba(224,185,106,.4)}
-.tabs button{background:transparent;color:var(--cream);padding:9px 18px;border-radius:999px;font-size:16px}
-.tabs button.on{background:linear-gradient(#fff3cf,#ecd08a);color:var(--ink)}
-.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px;align-items:start}
-.layout.nr{grid-template-columns:minmax(0,1fr)}
-.layout.nr .rules{display:none}
-@media (max-width:900px){.layout,.layout.nr{grid-template-columns:1fr}}
+  :root{
+    --pine:#0d2c22; --gold:#e0b96a; --gold2:#f8e6b0; --cream:#fbf3e1;
+    --ink:#2b1c16; --red:#b2202f; --green:#1f7a4d; --muted:#7a6a5a; --line:rgba(43,28,22,.14);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{
+    min-height:100vh; color:var(--cream); overflow-x:hidden; font-size:17px;
+    font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+    background:
+      radial-gradient(1000px 600px at 12% -8%,#1f5b46 0%,transparent 60%),
+      radial-gradient(900px 560px at 108% 108%,#701c2a 0%,transparent 58%),
+      linear-gradient(165deg,#0d2c22,#071913);
+  }
+  #bg{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:0}
+  .lights{
+    position:relative; z-index:2; height:14px;
+    background:
+      radial-gradient(circle at 9px 8px,#ff6b6b 0 4px,transparent 5px) 0 0/54px 14px repeat-x,
+      radial-gradient(circle at 27px 8px,#ffd76a 0 4px,transparent 5px) 0 0/54px 14px repeat-x,
+      radial-gradient(circle at 45px 8px,#7ee2a8 0 4px,transparent 5px) 0 0/54px 14px repeat-x,
+      linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)) 0 4px/100% 2px no-repeat;
+    animation:twinkle 2.6s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle{from{opacity:.7}to{opacity:1}}
+  .app{position:relative;z-index:1;max-width:1260px;margin:0 auto;padding:14px 20px 70px}
 
-.card{position:relative;background:linear-gradient(180deg,#fffbf2,#f5e9cc);color:var(--ink);
-  border-radius:20px;padding:22px 24px;margin-bottom:20px;
-  box-shadow:0 18px 44px rgba(0,0,0,.4),inset 0 0 0 1px rgba(224,185,106,.6)}
-.card::before{content:"";position:absolute;inset:7px;border:1px dashed rgba(178,32,47,.2);border-radius:14px;pointer-events:none}
-.tilt-l{transform:rotate(-.3deg)}
-.tilt-r{transform:rotate(.25deg)}
-.tape::after{content:"";position:absolute;top:-11px;left:50%;width:120px;height:24px;margin-left:-60px;
-  background:rgba(178,32,47,.22);transform:rotate(-2.5deg);border-radius:3px}
-.kicker{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:700}
-h2,h3{margin:0;font-weight:600}
-h2{font-size:26px;font-style:italic}
-h3{font-size:19px;font-style:italic}
-.rules ol{padding-left:20px;margin:10px 0;line-height:1.5;font-size:16px}
-.rules li{margin-bottom:7px}
-.rules-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
-.fine{font-size:14px;color:var(--muted);line-height:1.5;margin:8px 0 0}
-.hint{font-size:15px;color:var(--muted);margin:14px 0 0;min-height:1.4em;text-align:center}
-.tiny{font-size:12px;color:var(--muted)}
+  header{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:18px}
+  h1{margin:0;font-size:46px;font-weight:600;font-style:italic;color:var(--gold2);letter-spacing:.5px;
+     text-shadow:0 2px 0 #4a1d12,0 0 26px rgba(224,185,106,.35)}
+  .sub{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);opacity:.9;margin-top:6px}
+  .hdr-right{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .tabs{display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(0,0,0,.28);border:1px solid rgba(224,185,106,.4)}
+  .tabs button{background:transparent;color:var(--cream);padding:9px 18px;border-radius:999px;font-size:16px;border:0}
+  .tabs button.active{background:linear-gradient(#fff3cf,#ecd08a);color:var(--ink)}
 
-button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:12px 18px;transition:transform .12s,box-shadow .2s,opacity .2s}
-button:hover:not(:disabled){transform:translateY(-1px)}
-button:disabled{opacity:.4;cursor:not-allowed;transform:none}
-.primary{background:linear-gradient(#cf3442,#9b1a27);color:#fff;box-shadow:0 6px 0 #5e0f18,0 12px 22px rgba(0,0,0,.3)}
-.primary:active:not(:disabled){transform:translateY(4px);box-shadow:0 2px 0 #5e0f18}
-.good{background:linear-gradient(#34a06a,#1d6a43);color:#fff;box-shadow:0 6px 0 #0f3a25,0 12px 22px rgba(0,0,0,.3)}
-.good:active:not(:disabled){transform:translateY(4px);box-shadow:0 2px 0 #0f3a25}
-.ghost{background:transparent;color:inherit;border:1px solid rgba(224,185,106,.6)}
-.card .ghost{color:var(--ink);border-color:rgba(43,28,22,.3)}
-.danger{color:#8b1e2d !important;border-color:rgba(139,30,45,.5) !important}
-.big{font-size:21px;padding:16px 28px}
-.sm{font-size:14px;padding:8px 13px}
-input,select{font:inherit;color:var(--ink)}
-select,input[type=text],input:not([type]){border-radius:10px;border:1px solid rgba(43,28,22,.25);padding:9px 12px;background:#fff}
-.addrow{display:flex;gap:8px;margin:12px 0 4px;max-width:420px}
-.addrow input{flex:1;min-width:0}
-.who select{font-size:24px;font-weight:600;border:0;border-bottom:2px solid var(--red);background:transparent;padding:2px 4px;border-radius:0;max-width:100%}
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start}
+  .layout.rules-hidden{grid-template-columns:minmax(0,1fr)}
+  .layout.rules-hidden aside{display:none}
+  @media (max-width:960px){.layout{grid-template-columns:1fr}}
 
-.stage-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.roundtxt{font-style:italic;color:var(--red);font-size:17px;margin-top:2px}
-.pips{display:flex;gap:6px;padding-top:6px}
-.pips span{width:16px;height:16px;border-radius:50%;border:2px solid var(--red);display:inline-block}
-.pips span.done{background:var(--green);border-color:var(--green)}
-.pips span.now{box-shadow:0 0 0 4px rgba(178,32,47,.18)}
+  .card{position:relative;background:linear-gradient(180deg,#fffbf2,#f5e9cc);color:var(--ink);
+    border-radius:20px;padding:20px 22px;margin-bottom:20px;
+    box-shadow:0 18px 44px rgba(0,0,0,.4),inset 0 0 0 1px rgba(224,185,106,.6)}
+  .card::before{content:"";position:absolute;inset:7px;border:1px dashed rgba(178,32,47,.18);border-radius:14px;pointer-events:none}
+  .card.tape::after{content:"";position:absolute;top:-11px;left:50%;width:120px;height:24px;margin-left:-60px;
+    background:rgba(178,32,47,.22);transform:rotate(-2.5deg);border-radius:3px}
+  .card h2{margin:0 0 10px;font-size:22px;font-style:italic;color:var(--red);font-weight:600}
+  .kicker{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .muted{color:var(--muted)}
+  .small{font-size:14px}
+  .tiny{font-size:12px;color:var(--muted)}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .hint{font-size:15px;color:var(--muted);margin:12px 0 0;text-align:center}
+  .warn{color:var(--red);font-weight:700}
 
-.reel{text-align:center;font-size:48px;font-weight:700;font-style:italic;color:var(--red);min-height:70px;
-  display:flex;align-items:center;justify-content:center;margin:6px 0 4px;letter-spacing:.5px}
-.reel.spin{color:#8a6a45;filter:blur(.7px)}
-.reel.pop{animation:pop .5s cubic-bezier(.2,.8,.2,1)}
-@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.07);opacity:1}100%{transform:scale(1)}}
-.center{text-align:center}
+  button{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:11px 18px;color:#fff;
+    background:linear-gradient(#34a06a,#1d6a43);box-shadow:0 5px 0 #0f3a25,0 10px 18px rgba(0,0,0,.25);
+    transition:transform .12s,box-shadow .2s,opacity .2s}
+  button:hover:not(:disabled){transform:translateY(-1px)}
+  button:active:not(:disabled){transform:translateY(3px);box-shadow:0 2px 0 #0f3a25}
+  button:disabled{opacity:.4;cursor:not-allowed;transform:none;box-shadow:none}
+  button.primary{background:linear-gradient(#cf3442,#9b1a27);box-shadow:0 5px 0 #5e0f18,0 10px 18px rgba(0,0,0,.25)}
+  button.primary:active:not(:disabled){box-shadow:0 2px 0 #5e0f18}
+  button.ghost{background:rgba(255,255,255,.12);color:inherit;box-shadow:none;border:1px solid rgba(224,185,106,.6)}
+  .card button.ghost{color:var(--ink);background:#fff;border-color:rgba(43,28,22,.28)}
+  button.danger{background:linear-gradient(#cf3442,#9b1a27);box-shadow:0 5px 0 #5e0f18}
+  button.big{font-size:21px;padding:15px 26px}
+  button.small{padding:7px 12px;font-size:14px}
+  .hdr-right button.ghost{padding:9px 14px}
 
-.dicewrap{display:flex;flex-direction:column;align-items:center;gap:14px;margin:6px 0 4px}
-.die{width:104px;height:104px;display:grid;place-items:center;font-size:40px;font-weight:700;color:var(--ink);
-  background:radial-gradient(circle at 32% 26%,#fffbe6,#e8c574 52%,#a57a2a);
-  box-shadow:0 8px 16px rgba(0,0,0,.25);transform-origin:center}
-.die.rolling{animation:tumble .95s cubic-bezier(.2,.7,.2,1)}
-@keyframes tumble{0%{transform:rotate(0) scale(1)}50%{transform:rotate(540deg) scale(1.18)}100%{transform:rotate(1080deg) scale(1)}}
-.bands{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.bands span{min-width:120px;text-align:center;padding:7px 12px;border-radius:10px;font-size:15px;
-  border:1px solid rgba(43,28,22,.22);opacity:.5;transition:all .25s}
-.bands span.hit{opacity:1;background:var(--gold2);border-color:var(--gold);font-weight:700;transform:scale(1.05)}
-.solo{text-align:center;font-style:italic;font-size:17px;color:var(--muted);margin:10px 0}
+  input,select,textarea{font:inherit;padding:8px 10px;border:1px solid rgba(43,28,22,.25);border-radius:10px;background:#fff;color:var(--ink);max-width:100%}
+  textarea{width:100%;min-height:56px;font-size:15px;resize:vertical}
 
-.items{list-style:none;padding:0;margin:14px 0 6px;display:grid;gap:10px}
-.items li{position:relative;background:#fff;border:1px solid rgba(43,28,22,.12);border-radius:14px;
-  padding:14px 18px 14px 62px;font-size:22px;animation:slide .5s both;box-shadow:0 3px 0 rgba(43,28,22,.06)}
-.items li:nth-child(2){animation-delay:.12s}
-.items li:nth-child(3){animation-delay:.24s}
-.items li .num{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;
-  background:var(--red);color:#fff;display:grid;place-items:center;font-size:16px;font-style:normal}
-@keyframes slide{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .prow{display:flex;gap:10px;align-items:center;padding:6px;border-radius:12px;margin-bottom:6px}
+  .prow.active{background:#fff1c2}
+  .prow input{flex:1;min-width:120px;font-size:17px}
 
-.timer{margin:14px 0 4px;text-align:center}
-.clock{font-size:70px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
-.limit{font-style:italic;color:var(--muted);margin:6px 0 10px}
-.bar{height:10px;border-radius:99px;background:rgba(43,28,22,.12);overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#34a06a,#e0b96a,#b2202f)}
-.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
-[hidden]{display:none !important}
+  .stage-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+  .pips{display:flex;gap:6px;padding-top:6px}
+  .pips span{width:15px;height:15px;border-radius:50%;border:2px solid var(--red);display:inline-block}
+  .pips span.done{background:var(--green);border-color:var(--green)}
+  .pips span.now{box-shadow:0 0 0 4px rgba(178,32,47,.18)}
 
-.view{display:none}
-.view.on{display:block}
-.sec-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.btns{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.tablewrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse}
-th{font-size:12px;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);text-align:left;padding:8px 8px;white-space:nowrap}
-td{padding:10px 8px;border-top:1px solid rgba(43,28,22,.1);vertical-align:middle}
-tr.fin td.rank{color:var(--red);font-weight:700}
-td.rank{width:34px;text-align:center;color:var(--muted)}
-td.total{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
-td.empty{text-align:center;color:var(--muted);padding:26px;font-style:italic}
-input.sec{width:92px;font-size:19px;font-variant-numeric:tabular-nums;padding:6px 8px;border-radius:10px;border:1px solid rgba(43,28,22,.2);background:#fff;text-align:right}
-input.name{font-size:18px;font-weight:600;border:0;border-bottom:1px dashed transparent;background:transparent;width:150px;padding:2px 0}
-input.name:hover,input.name:focus{border-bottom-color:var(--red);outline:none}
-input.note{width:100%;min-width:140px;border:1px solid rgba(43,28,22,.15);border-radius:10px;padding:6px 9px;background:#fff;font-size:15px}
-td.tags{white-space:nowrap}
-.tag{padding:6px 11px;font-size:13px;border-radius:99px;background:transparent;border:1px solid rgba(43,28,22,.3);color:var(--ink);margin-right:4px}
-.tag.on.chaotic{background:#d9482b;color:#fff;border-color:transparent}
-.tag.on.unlucky{background:#3d4d8f;color:#fff;border-color:transparent}
-.x{background:transparent;color:var(--muted);padding:4px 8px;font-size:15px;border:0;border-radius:8px}
-.x:hover{color:var(--red)}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-@media (max-width:700px){.grid2{grid-template-columns:1fr}}
-.champ-name{font-size:34px;font-style:italic;color:var(--red);margin-top:6px}
-.awards label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0;font-size:17px}
-.awards select{min-width:180px}
-details.log{border-top:1px solid rgba(43,28,22,.12);padding:10px 2px}
-details.log summary{cursor:pointer;font-size:17px;padding:4px 0}
-details.log table{margin-top:8px}
-details.log td{padding:7px 6px}
-.pill{display:inline-block;font-size:12px;padding:3px 9px;border-radius:99px;margin-right:4px;color:#fff}
-.pill.chaotic{background:#d9482b}
-.pill.unlucky{background:#3d4d8f}
-.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);opacity:0;z-index:5;
-  background:rgba(13,44,34,.96);color:var(--gold2);padding:12px 20px;border-radius:14px;
-  border:1px solid rgba(224,185,106,.6);box-shadow:0 12px 30px rgba(0,0,0,.45);transition:all .35s;pointer-events:none;font-size:16px}
-.toast.show{opacity:1;transform:translate(-50%,0)}
+  .reel{text-align:center;font-size:46px;font-weight:700;font-style:italic;color:var(--red);min-height:66px;
+    display:flex;align-items:center;justify-content:center;margin:8px 0 2px;letter-spacing:.5px}
+  .reel.spin{color:#8a6a45;filter:blur(.7px)}
+  .reel.pop{animation:pop .5s cubic-bezier(.2,.8,.2,1)}
+  @keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.07);opacity:1}100%{transform:scale(1)}}
+  .dicewrap{display:flex;flex-direction:column;align-items:center;gap:12px;margin:8px 0 4px}
+  .die{width:100px;height:100px;display:grid;place-items:center;font-size:40px;font-weight:700;color:var(--ink);
+    background:radial-gradient(circle at 32% 26%,#fffbe6,#e8c574 52%,#a57a2a);box-shadow:0 8px 16px rgba(0,0,0,.25)}
+  .die.rolling{animation:tumble .95s cubic-bezier(.2,.7,.2,1)}
+  @keyframes tumble{0%{transform:rotate(0) scale(1)}50%{transform:rotate(540deg) scale(1.18)}100%{transform:rotate(1080deg) scale(1)}}
+  .bands{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+  .bands span{min-width:118px;text-align:center;padding:7px 12px;border-radius:10px;font-size:15px;
+    border:1px solid rgba(43,28,22,.22);opacity:.45;transition:all .25s}
+  .bands span.hit{opacity:1;background:var(--gold2);border-color:var(--gold);font-weight:700;transform:scale(1.05)}
+  .solo-note{text-align:center;font-style:italic;color:var(--muted);margin:8px 0}
+
+  .tagrow{margin-top:6px}
+  .cat,.diff,.mult{display:inline-block;border-radius:999px;padding:4px 13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;font-size:14px;margin-right:6px}
+  .cat{background:var(--gold);color:var(--ink)}
+  .diff.d0{background:#e4f2e9}
+  .diff.d1{background:#ffd9a8}
+  .diff.d2{background:#ff9a9a}
+  .mult{background:var(--ink);color:#fff}
+  .challenge-text{font-size:36px;font-weight:700;line-height:1.2;margin:10px 0;font-family:inherit}
+  .clock{font-size:80px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--green);line-height:1.1;text-align:center}
+  .limit{text-align:center;font-style:italic;color:var(--muted)}
+  .bar{height:9px;border-radius:99px;background:rgba(43,28,22,.12);overflow:hidden;margin:6px 0 4px}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#34a06a,#e0b96a,#b2202f)}
+  .actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+
+  .judge{border-top:2px dashed var(--line);margin-top:16px;padding-top:12px}
+  .judge label{display:block;font-size:20px;padding:6px 0}
+  .judge input[type=checkbox],.flags input{transform:scale(1.35);margin-right:8px}
+  .breakdown{font-size:18px;background:#fff1c2;border-radius:12px;padding:10px 14px;margin:10px 0}
+  .pill{display:inline-block;background:#f4efe6;border-radius:999px;padding:4px 12px;margin:10px 6px 0 0;font-size:14px}
+  .pill.ok{background:#d9f0e2}
+
+  table{border-collapse:collapse;width:100%}
+  th,td{border-bottom:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+  th{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+  td.num{text-align:right;font-variant-numeric:tabular-nums}
+  td.rank{width:44px;color:var(--red);font-weight:700}
+  .scroll{overflow-x:auto}
+  .flags{display:flex;gap:8px;margin-top:4px;flex-wrap:wrap}
+  .flags label{font-size:14px;display:flex;align-items:center}
+  .rpts{font-size:14px;font-weight:700;color:var(--red);margin-top:4px}
+  .tag{display:flex;align-items:center;gap:4px;margin-bottom:4px;font-size:14px}
+  .points-box{background:#fff1c2;border-radius:12px;padding:10px 12px;margin:8px 0}
+  .awards p{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0}
+
+  aside .card{padding:16px 18px}
+  aside h3{margin:12px 0 6px;font-size:17px;font-style:italic;color:var(--red)}
+  aside ol,aside ul{padding-left:20px;margin:6px 0;line-height:1.45;font-size:16px}
+  aside li{margin-bottom:6px}
+  .champ{font-size:34px;font-style:italic;color:var(--red);margin:4px 0}
+
+  details.log{border-top:1px solid var(--line);padding:10px 2px}
+  details.log summary{cursor:pointer;font-size:17px;padding:4px 0}
+  details.log table{margin-top:8px}
+  details.log td{padding:7px 6px}
+  .pill-tag{display:inline-block;font-size:12px;padding:3px 9px;border-radius:99px;margin-right:4px;color:#fff}
+  .pill-tag.chaotic{background:#d9482b}
+  .pill-tag.unlucky{background:#3d4d8f}
+
+  dialog{border:2px solid var(--line);border-radius:18px;max-width:480px;font:inherit;color:var(--ink);background:#fffbf2;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+  dialog::backdrop{background:rgba(5,20,15,.6)}
+  dialog label{display:block;margin:14px 0;font-size:17px}
+  [hidden]{display:none !important}
+
+  .toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,30px);opacity:0;z-index:5;
+    background:rgba(13,44,34,.96);color:var(--gold2);padding:12px 20px;border-radius:14px;
+    border:1px solid rgba(224,185,106,.6);box-shadow:0 12px 30px rgba(0,0,0,.45);transition:all .35s;pointer-events:none}
+  .toast.show{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
@@ -169,327 +169,298 @@ details.log td{padding:7px 6px}
 <div class="lights" aria-hidden="true"></div>
 
 <div class="app">
-  <header>
-    <div>
-      <h1>Merry Mayhem</h1>
-      <div class="tagline">✦ a family challenge, decided by dice ✦</div>
-    </div>
-    <div class="hdr-right">
-      <nav class="tabs" role="tablist">
-        <button data-tab="play" class="on">Play</button>
-        <button data-tab="scores">Scores</button>
-        <button data-tab="tourney">Tournament</button>
-      </nav>
-      <button class="ghost sm" id="rulesBtn">Hide rules</button>
-    </div>
-  </header>
+<header>
+  <div>
+    <h1>Merry Mayhem</h1>
+    <div class="sub">✦ a family challenge, decided by dice ✦</div>
+  </div>
+  <div class="hdr-right">
+    <nav class="tabs">
+      <button id="tabPlay" class="active" onclick="setView('play')">Play</button>
+      <button id="tabScores" onclick="setView('scores')">Scores</button>
+      <button id="tabTourney" onclick="setView('tourney')">Tournament</button>
+    </nav>
+    <button class="ghost" id="toggleRules" onclick="toggleRules()">Hide rules</button>
+    <button class="ghost" onclick="openNewGame()">New game</button>
+  </div>
+</header>
 
-  <div class="layout" id="layout">
-    <aside class="card rules tilt-l" id="rules">
-      <div class="rules-head"><h3>House rules</h3></div>
+<div class="layout" id="layout">
+  <main>
+    <section id="playView"></section>
+    <section id="scoresView" hidden></section>
+    <section id="tourneyView" hidden></section>
+  </main>
+
+  <aside>
+    <div class="card">
+      <h2>House rules</h2>
       <ol>
         <li>Pick who’s up, then press <b>Draw challenge</b>.</li>
-        <li>A category comes up first. Then the dice decides how many: <b>1–4</b> is one, <b>5–8</b> is two, <b>9–12</b> is three.</li>
-        <li>Dexterity and Silly are always one challenge.</li>
-        <li>Press <b>Start</b> when ready. Each challenge has 30 seconds. Press <b>Done</b> to save.</li>
-        <li>Nobody gets the same challenge twice in one round.</li>
-        <li>Points are seconds. Lowest total after three rounds wins.</li>
+        <li>A category comes up first. Then the d12 decides how many: <b>1–4</b> is one, <b>5–8</b> is two, <b>9–12</b> is three.</li>
+        <li>Name and Say are always one challenge.</li>
+        <li>Press <b>Start</b> when ready. Each challenge has 30 seconds. Press <b>Done</b> when finished.</li>
+        <li>The judge ticks Completed and Entertaining, then saves the round.</li>
+        <li>Nobody gets the same challenge twice.</li>
+        <li>Three rounds per player.</li>
       </ol>
-      <p class="fine">Artistic quality doesn’t matter. The judge calls it done. Redraw is free until you press Start. Easier or seated versions are always fine.</p>
-    </aside>
-
-    <main>
-      <!-- PLAY -->
-      <section class="view on" id="v-play">
-        <div class="card stage tape tilt-r" id="stage">
-          <div class="stage-top">
-            <div>
-              <div class="kicker">Now up</div>
-              <div class="who"><select id="sel" aria-label="Player"></select></div>
-              <div class="roundtxt" id="roundTxt"></div>
-            </div>
-            <div class="pips" id="pips"><span></span><span></span><span></span></div>
-          </div>
-          <div class="addrow">
-            <input type="text" id="newName" placeholder="Add a player…" maxlength="24" aria-label="New player name">
-            <button class="ghost sm" id="addBtn">Add</button>
-          </div>
-
-          <div class="kicker center" style="margin-top:18px">Category</div>
-          <div class="reel" id="reel">Add a player to begin</div>
-
-          <div class="dicewrap" id="dicewrap" hidden>
-            <div class="die" id="die">?</div>
-            <div class="bands">
-              <span data-b="1">1–4 · one</span>
-              <span data-b="2">5–8 · two</span>
-              <span data-b="3">9–12 · three</span>
-            </div>
-          </div>
-          <div class="solo" id="solo" hidden>Solo challenge. No dice needed.</div>
-
-          <ol class="items" id="items"></ol>
-
-          <div class="timer" id="timer" hidden>
-            <div class="clock" id="clock">0.0</div>
-            <div class="limit" id="limit"></div>
-            <div class="bar"><i id="barFill"></i></div>
-          </div>
-
-          <div class="actions">
-            <button class="primary big" id="btnDraw">Draw challenge</button>
-            <button class="ghost" id="btnRedraw" hidden>Redraw</button>
-            <button class="primary big" id="btnStart" hidden>Start</button>
-            <button class="good big" id="btnDone" hidden>Done</button>
-          </div>
-          <p class="hint" id="hint"></p>
-        </div>
-      </section>
-
-      <!-- SCORES -->
-      <section class="view" id="v-scores">
-        <div class="card tilt-l">
-          <div class="sec-head">
-            <h2>This game</h2>
-            <div class="btns">
-              <button class="ghost sm" id="discardBtn">Discard &amp; restart</button>
-              <button class="primary sm" id="playAgainBtn">Save &amp; play again</button>
-            </div>
-          </div>
-          <div class="tablewrap"><table id="tbl"></table></div>
-          <p class="hint">Points are seconds. Type over any round to correct it, or clear it to mark it not played.</p>
-        </div>
-        <div class="grid2">
-          <div class="card tape">
-            <div class="kicker">Christmas Champion</div>
-            <div id="champ"></div>
-          </div>
-          <div class="card awards">
-            <div class="kicker">Host awards</div>
-            <label>Most Chaotic <select id="awChaos"></select></label>
-            <label>Most Unlucky <select id="awUnlucky"></select></label>
-          </div>
-        </div>
-      </section>
-
-      <!-- TOURNAMENT -->
-      <section class="view" id="v-tourney">
-        <div class="card tilt-r">
-          <div class="sec-head">
-            <div>
-              <h2>Tournament</h2>
-              <div class="tiny" id="tCount"></div>
-            </div>
-            <div class="btns">
-              <button class="ghost sm danger" id="wipeBtn">Wipe tournament</button>
-            </div>
-          </div>
-          <div class="tablewrap"><table id="tTbl"></table></div>
-          <p class="hint">Ranked by each player’s best game. Every saved game counts, so more plays means more chances. Wiping only clears the tournament, never the current game.</p>
-        </div>
-        <div class="card">
-          <div class="kicker">Game log</div>
-          <div id="log"></div>
-        </div>
-      </section>
-    </main>
-  </div>
+      <h3>Scoring</h3>
+      <ul>
+        <li><b>Time points:</b> 30 minus your seconds, divided by 10. Instant is 3, 20 seconds is 1, 30 seconds is 0.</li>
+        <li><b>Entertaining:</b> judge’s call, +1.</li>
+        <li><b>Difficulty bonus:</b> the challenge’s level (Standard 1, Hard 2, Really hard 3) times the count (1, 2 or 3).</li>
+        <li>Not completed: 0 points for that round. The time still counts.</li>
+      </ul>
+      <div class="points-box"><b>Most points wins.</b> Ties share the place.</div>
+    </div>
+  </aside>
 </div>
+</div>
+
+<dialog id="newGameDlg">
+  <h2 style="margin:0;color:var(--red);font-style:italic">Start a new game?</h2>
+  <p>This clears this game’s scores, notes and awards.</p>
+  <label><input type="checkbox" id="keepNames" checked> Keep player names</label>
+  <label><input type="checkbox" id="saveFirst" checked> Save this game to the tournament first</label>
+  <div class="row" style="justify-content:flex-end">
+    <button class="ghost" onclick="$('newGameDlg').close()">Cancel</button>
+    <button class="danger" onclick="confirmNewGame()">Start new game</button>
+  </div>
+</dialog>
 
 <div id="toast" class="toast" role="status"></div>
 
 <script>
-/* ============ CONFIG & DECK ============ */
-const LIMIT = 30;                       // seconds per challenge
+/* ============ CONFIG ============ */
+const KEY = 'merryMayhem.v2';
+const TIME_LIMIT = 30;       // seconds; the timer stops here and records 30
+const TIME_DIVISOR = 10;     // time points = (30 - seconds) / 10
+const ENTERTAINING_PTS = 1;
+const DIFF = [
+  {label:'Standard',    base:1},
+  {label:'Hard',        base:2},
+  {label:'Really hard', base:3}
+];
+// Categories. solo ones are always one challenge and skip the dice.
 const CATS = {
-  physical:  {name:'Physical',  solo:false, mark:'◆'},
-  drawing:   {name:'Drawing',   solo:false, mark:'✎'},
-  dexterity: {name:'Dexterity', solo:true,  mark:'◎'},
-  silly:     {name:'Silly',     solo:true,  mark:'★'}
+  move: {label:'Move', solo:false, mark:'◆'},
+  draw: {label:'Draw', solo:false, mark:'✎'},
+  name: {label:'Name', solo:true,  mark:'★'},
+  say:  {label:'Say',  solo:true,  mark:'◎'}
 };
 const CAT_KEYS = Object.keys(CATS);
+const pl = (n, one, many) => n === 1 ? one : many;
+
+/* ============ DECK ============ */
+// Non-solo items use N, which is the count from the dice (1 to 3).
 const DECK = [];
-const addCat = (cat, list) => list.forEach(text => DECK.push({cat, text}));
+const act = (cat, diff, f) => DECK.push({id: DECK.length + 1, cat, diff, f});
+const fixed = (cat, diff, text) => act(cat, diff, () => text);
 
-addCat('physical', [
-  'Do 10 jumping jacks, or 10 arm raises.',
-  'Do 5 two-foot hops.',
-  'Do 5 squats.',
-  'Clap above your head 10 times.',
-  'Dance for 5 seconds.',
-  'Stand on one foot for 5 seconds.',
-  'Do 6 slow lunges on each leg.',
-  'Hop like a bunny for 5 hops.',
-  'Do 5 tuck jumps.',
-  'March in place with high knees for 10 counts.',
-  'Do 5 wall push-ups.',
-  'Touch your toes 5 times, knees straight.',
-  'Spin around 3 times, then walk a straight line.',
-  'Do 5 frog jumps.',
-  'Waddle like a penguin for 5 steps.',
-  'Crab-walk for 5 steps.',
-  'Jog on the spot for 10 seconds.',
-  'Do 5 star jumps.',
-  'Shake your legs like a wet dog for 5 seconds.',
-  'Sit down and stand up 8 times.',
-  'Give 3 high fives to people nearby.',
-  'Hop around like a kangaroo for 5 hops.',
-  'Walk heel-to-toe for 5 steps.',
-  'Do 5 arm circles forward, then 5 back.',
-  'Stomp like a snowman for 5 seconds.',
-  'Do 5 windmill arm swings.',
-  'Hug yourself and spin in a circle.',
-  'Do 10 elf march steps.',
-  'Do 5 side shuffles each way.',
-  'Do 3 slow-motion burpees.'
-]);
+// Move
+act('move',0,n => `Do ${n} ${pl(n,'jumping jack','jumping jacks')}`);
+act('move',0,n => `Do ${n} ${pl(n,'squat','squats')}`);
+act('move',0,n => `Clap above your head ${n} ${pl(n,'time','times')}`);
+act('move',1,n => `Hop on two feet ${n} ${pl(n,'time','times')}`);
+act('move',0,n => `Dance for ${n} ${pl(n,'second','seconds')}`);
+act('move',1,n => `Stand on one foot for ${n} ${pl(n,'second','seconds')}`);
+act('move',1,n => `Toss a soft ball into the bucket ${n} ${pl(n,'time','times')}`);
+act('move',2,n => `Balance a spoon on your nose for ${n} ${pl(n,'second','seconds')}`);
+act('move',1,n => `Do ${n} ${pl(n,'lunge','lunges')} on each leg`);
+act('move',2,n => `Do ${n} ${pl(n,'tuck jump','tuck jumps')}`);
+act('move',0,n => `Do ${n} wall ${pl(n,'push-up','push-ups')}`);
+act('move',1,n => `Touch your toes ${n} ${pl(n,'time','times')}, knees straight`);
+act('move',0,n => `Hop like a bunny ${n} ${pl(n,'time','times')}`);
+act('move',0,n => `Do ${n} star ${pl(n,'jump','jumps')}`);
+act('move',1,n => `Do ${n} frog ${pl(n,'jump','jumps')}`);
+act('move',0,n => `Waddle like a penguin for ${n} ${pl(n,'step','steps')}`);
+act('move',2,n => `Crab-walk ${n} ${pl(n,'step','steps')}`);
+act('move',2,n => `Do ${n} slow-motion ${pl(n,'burpee','burpees')}`);
+act('move',0,n => `Do ${n} side ${pl(n,'shuffle','shuffles')} each way`);
+act('move',0,n => `Do ${n} ${pl(n,'sit-to-stand','sit-to-stands')}`);
+act('move',0,n => `Stomp like a snowman for ${n} ${pl(n,'second','seconds')}`);
+act('move',0,n => `Hug yourself and spin around ${n} ${pl(n,'time','times')}`);
+act('move',0,n => `Do ${n} windmill arm ${pl(n,'swing','swings')}`);
+act('move',0,n => `Give ${n} ${pl(n,'high five','high fives')} to people nearby`);
+act('move',1,n => `Walk heel-to-toe for ${n} ${pl(n,'step','steps')}`);
+act('move',0,n => `Do ${n} kangaroo ${pl(n,'hop','hops')}`);
+act('move',0,n => `Jog on the spot for ${n} ${pl(n,'second','seconds')}`);
+act('move',0,n => `Shake like a wet dog for ${n} ${pl(n,'second','seconds')}`);
+act('move',0,n => `Do ${n} arm ${pl(n,'circle','circles')} forward and back`);
+act('move',0,n => `Do ${n} elf march ${pl(n,'step','steps')}`);
+act('move',0,n => `March in place with high knees for ${n} ${pl(n,'second','seconds')}`);
+act('move',2,n => `Freeze like a statue for ${n} ${pl(n,'second','seconds')}`);
 
-addCat('drawing', [
-  'Draw a monkey.',
-  'Draw a car.',
-  'Draw Santa Claus.',
-  'Draw a snowman.',
-  'Draw a bicycle.',
-  'Draw a pizza.',
-  'Draw a penguin in a scarf.',
-  'Draw a candy cane.',
-  'Draw a reindeer with a red nose.',
-  'Draw a teapot.',
-  'Draw a hot air balloon.',
-  'Draw a dinosaur in a Santa hat.',
-  'Draw a stocking hung by the fireplace.',
-  'Draw a gingerbread house.',
-  'Draw a rocket ship.',
-  'Draw a cat on a skateboard.',
-  'Draw a fish wearing sunglasses.',
-  'Draw an elf’s shoe.',
-  'Draw a birthday cake with 5 candles.',
-  'Draw a lighthouse.',
-  'Draw your house.',
-  'Draw a tree with presents underneath.',
-  'Draw a sock monster.',
-  'Draw a unicorn.',
-  'Draw a snail wearing a party hat.',
-  'Draw a robot who loves hugs.',
-  'Draw an igloo.',
-  'Draw a wizard eating spaghetti.',
-  'Draw your favorite pet.',
-  'Draw a sleigh pulled by one very tired reindeer.'
-]);
+// Draw
+act('draw',0,n => `Draw ${n} ${pl(n,'monkey','monkeys')}`);
+act('draw',0,n => `Draw ${n} ${pl(n,'car','cars')}`);
+act('draw',0,n => `Draw ${n} ${pl(n,'snowman','snowmen')}`);
+act('draw',0,n => `Draw ${n} ${pl(n,'pizza','pizzas')}`);
+act('draw',1,n => `Draw ${n} ${pl(n,'bicycle','bicycles')}`);
+act('draw',1,n => `Draw ${n} ${pl(n,'Santa Claus','Santa Clauses')}`);
+act('draw',0,n => `Draw ${n} ${pl(n,'penguin in a scarf','penguins in scarves')}`);
+act('draw',0,n => `Draw ${n} ${pl(n,'candy cane','candy canes')}`);
+act('draw',1,n => `Draw ${n} ${pl(n,'reindeer with a red nose','reindeer with red noses')}`);
+act('draw',0,n => `Draw ${n} ${pl(n,'teapot','teapots')}`);
+act('draw',0,n => `Draw ${n} hot air ${pl(n,'balloon','balloons')}`);
+act('draw',1,n => `Draw ${n} ${pl(n,'dinosaur in a Santa hat','dinosaurs in Santa hats')}`);
+act('draw',0,n => `Draw ${n} ${pl(n,'stocking','stockings')}`);
+act('draw',1,n => `Draw ${n} gingerbread ${pl(n,'house','houses')}`);
+act('draw',0,n => `Draw ${n} rocket ${pl(n,'ship','ships')}`);
+act('draw',1,n => `Draw ${n} ${pl(n,'cat on a skateboard','cats on skateboards')}`);
+act('draw',0,n => `Draw ${n} ${pl(n,'fish wearing sunglasses','fish wearing sunglasses')}`);
+act('draw',0,n => `Draw ${n} elf ${pl(n,'shoe','shoes')}`);
+act('draw',0,n => `Draw ${n} birthday ${pl(n,'cake','cakes')}`);
+act('draw',0,n => `Draw ${n} ${pl(n,'lighthouse','lighthouses')}`);
+act('draw',0,n => `Draw ${n} ${pl(n,'house','houses')}, your own style`);
+act('draw',1,n => `Draw ${n} ${pl(n,'tree','trees')} with presents underneath`);
+act('draw',0,n => `Draw ${n} sock ${pl(n,'monster','monsters')}`);
+act('draw',1,n => `Draw ${n} ${pl(n,'unicorn','unicorns')}`);
+act('draw',1,n => `Draw ${n} ${pl(n,'snail wearing a party hat','snails wearing party hats')}`);
+act('draw',0,n => `Draw ${n} ${pl(n,'robot who loves hugs','robots who love hugs')}`);
+act('draw',0,n => `Draw ${n} ${pl(n,'igloo','igloos')}`);
+act('draw',2,n => `Draw ${n} ${pl(n,'wizard eating spaghetti','wizards eating spaghetti')}`);
+act('draw',0,n => `Draw ${n} ${pl(n,'of your favorite pet','of your favorite pets')}`);
+act('draw',2,n => `Draw ${n} ${pl(n,'sleigh pulled by a tired reindeer','sleighs pulled by tired reindeer')}`);
 
-addCat('dexterity', [
-  'Stack 5 plastic cups into a pyramid.',
-  'Balance a spoon on your nose for 3 seconds.',
-  'Toss a soft ball into a bucket.',
-  'Put 3 clothespins on your shirt.',
-  'Flip a plastic cup and catch it upright.',
-  'Carry a spoon across the room without using your other hand.',
-  'Juggle the soft ball twice.',
-  'Stack 3 cups into a tower, then knock it down.',
-  'Clip 5 clothespins around the rim of a cup.',
-  'Bounce the soft ball and catch it with one hand, 3 times.',
-  'Build a 6-cup pyramid using one hand only.',
-  'Pass the ball behind your back from hand to hand 5 times.',
-  'Fold a paper airplane and land it in the bucket.',
-  'Write your name with your non-dominant hand.',
-  'Roll the ball into the bucket with your foot.',
-  'Balance the soft ball on top of a cup.',
-  'Pick up 3 crayons, one at a time, using only your toes.',
-  'Spin a pencil on your fingertip for 5 seconds.',
-  'Toss a clothespin onto a cup from 2 steps away.',
-  'Stack 3 cups, then unstack them using one hand.'
-]);
+// Name (solo, fixed text)
+fixed('name',0,'Name 5 Christmas things.');
+fixed('name',0,'Name 4 reindeer.');
+fixed('name',0,'Name 5 Christmas songs.');
+fixed('name',0,'Name 5 red things.');
+fixed('name',0,'Name 5 winter animals.');
+fixed('name',0,'Name 4 Christmas foods.');
+fixed('name',0,'Name 5 things that are cold.');
+fixed('name',0,'Name 4 Christmas movies.');
+fixed('name',0,'Name 4 things you’d find in a stocking.');
+fixed('name',0,'Name 5 things that are green.');
+fixed('name',0,'Name 4 snowy places.');
+fixed('name',0,'Name 4 things that jingle.');
+fixed('name',0,'Name 5 things a snowman needs.');
+fixed('name',0,'Name 4 kinds of pie.');
+fixed('name',0,'Name 5 things you’d pack for a sleigh ride.');
+fixed('name',0,'Name 4 Christmas characters.');
+fixed('name',0,'Name 5 things you can build out of snow.');
+fixed('name',0,'Name 4 holiday drinks.');
+fixed('name',0,'Name 5 things with bells.');
+fixed('name',0,'Name 4 reasons to be merry.');
+fixed('name',0,'Name 5 things you can wrap.');
+fixed('name',0,'Name 5 animals in a nativity scene.');
 
-addCat('silly', [
-  'Name 5 Christmas-related things.',
-  'Say “Peter Piper picked a peck of pickled peppers.”',
-  'Do your best reindeer impression.',
-  'Sing one line of “Jingle Bells.”',
-  'Say “Red leather, yellow leather” three times fast.',
-  'Do your best penguin waddle and say “Brrr!”',
-  'Talk like a pirate about your favorite present.',
-  'Describe a snowman for 10 seconds without saying “snow.”',
-  'Make a silly face for 5 seconds without laughing.',
-  'Do the robot dance for 5 seconds.',
-  'Sing “Happy Birthday” in a whisper.',
-  'Count backwards from 10 like a rocket launch.',
-  'Tell a joke about elves.',
-  'Narrate your walk back to your seat like a nature documentary.',
-  'Give a dramatic monologue as a Christmas movie villain.',
-  'Say “Silent Night” in a robot voice.',
-  'Make the sound of sleigh bells, then guess what the sleigh is carrying.',
-  'Say “ho ho ho” with a completely serious face.',
-  'Say “Frosty the Snowman” five times fast.',
-  'Give a 10-second weather report for the North Pole.'
-]);
+// Say (solo, fixed text)
+fixed('say',2,'Say “Peter Piper picked a peck of pickled peppers” as fast as you can.');
+fixed('say',0,'Say “Ho ho ho” once, extra jolly.');
+fixed('say',1,'Do a reindeer impression.');
+fixed('say',1,'Say “Red leather, yellow leather” as fast as you can.');
+fixed('say',1,'Say “She sells seashells by the seashore” as fast as you can.');
+fixed('say',0,'Say “Silent Night” in a robot voice.');
+fixed('say',1,'Say “Frosty the Snowman” as fast as you can.');
+fixed('say',0,'Say “Jingle bells” in a whisper.');
+fixed('say',0,'Say “Deck the halls” with a pirate accent.');
+fixed('say',1,'Say “Rudolph the red-nosed reindeer” with no pauses.');
+fixed('say',0,'Give a 10-second weather report for the North Pole.');
+fixed('say',1,'Say “Merry Christmas” in three different accents.');
+fixed('say',0,'Say “Bah humbug!” like a grumpy elf.');
+fixed('say',0,'Say “Ho ho ho” like a surprised penguin.');
+fixed('say',2,'Say “Unique New York” five times fast.');
+fixed('say',2,'Say “How much wood would a woodchuck chuck” as fast as you can.');
+fixed('say',0,'Tell a joke about elves.');
+fixed('say',0,'Say “Good tidings” with a completely serious face.');
+fixed('say',0,'Say “Five golden rings” very slowly.');
+fixed('say',2,'Say “Freezing fingers” three times fast.');
+fixed('say',0,'Say “Sleigh bells ring” in a dramatic movie voice.');
 
-const bandOf = roll => roll <= 4 ? 1 : roll <= 8 ? 2 : 3;
-
-/* ============ HELPERS ============ */
-const $ = s => document.querySelector(s);
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const uid = () => Math.random().toString(36).slice(2, 9);
-const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const sleep = ms => new Promise(r => setTimeout(r, ms));
-const fmt = n => (Math.round(n * 10) / 10).toFixed(1);
-const catLabel = x => (x && CATS[x.cat]) ? `${CATS[x.cat].name} ×${x.count}` : '';
+const bandOf = roll => roll <= 4 ? 1 : roll <= 8 ? 2 : 3;   // d12 to count
 
 /* ============ STATE ============ */
-const STORE = 'merry-mayhem-v2';
-const freshGame = () => ({ id: uid(), rounds: {}, drafts: {}, meta: {}, awards: { chaotic: '', unlucky: '' } });
-function load() {
-  try {
-    const s = JSON.parse(localStorage.getItem(STORE));
-    if (s && s.game) { s.game.drafts = s.game.drafts || {}; return s; }
-  } catch (e) {}
-  return { players: [], game: freshGame(), tournament: { games: [] }, sel: '', tab: 'play', rules: true };
+function freshRounds(){ return [0,1,2].map(() => ({challenge:null, time:null, ok:true, ent:false, scored:false})); }
+function newPlayer(name){
+  return {id:uid(), name, rounds:freshRounds(), used:[], note:'', chaotic:false, unlucky:false};
 }
-let S = load();
-const save = () => { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) {} };
+function defaults(){ return {players:[], activeId:null, awards:{chaotic:'', unlucky:''}, tournament:[]}; }
+function load(){
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY));
+    if (s && Array.isArray(s.players)) return Object.assign(defaults(), s);
+  } catch(e){}
+  return defaults();
+}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
 
-const playerById = id => S.players.find(p => p.id === id);
-const roundsOf = pid => S.game.rounds[pid] || (S.game.rounds[pid] = [null, null, null]);
-const nextIdx = pid => roundsOf(pid).findIndex(x => !x || x.sec == null);   // -1 when all three done
-const usedItems = pid => roundsOf(pid).flatMap(r => (r && r.items) ? r.items : []);
+let state = load();
+let view = 'play';
+let animating = false;
+let timer = null;   // {pid, i, start, raf} while the clock runs
+
+/* ============ HELPERS ============ */
+const $ = id => document.getElementById(id);
+const uid = () => Math.random().toString(36).slice(2, 10);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = t => t == null ? '—' : t.toFixed(1);
+const getP = id => state.players.find(p => p.id === id);
+const active = () => getP(state.activeId) || null;
+const itemOf = r => r.challenge ? DECK.find(x => x.id === r.challenge.item) : null;
+const textOf = r => { const it = itemOf(r); return it ? it.f(r.challenge.n) : ''; };
+const elapsed = () => timer ? Math.min(TIME_LIMIT, (performance.now() - timer.start) / 1000) : 0;
+const diffTag = it => `<span class="diff d${it.diff}">${DIFF[it.diff].label} · base ${DIFF[it.diff].base}</span>`;
+function shuffle(a){ a = a.slice(); for (let i = a.length-1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
+const sleep = ms => new Promise(res => setTimeout(res, ms));
+
+/* ============ SCORING ============ */
+const timePts = t => Math.max(0, Math.round(((TIME_LIMIT - t) / TIME_DIVISOR) * 10) / 10);
+function bonusOf(r){ const it = itemOf(r); return it ? DIFF[it.diff].base * r.challenge.n : 0; }
+function breakdown(r){
+  const tp = timePts(r.time);
+  const ent = r.ent ? ENTERTAINING_PTS : 0;
+  const bonus = bonusOf(r);
+  return {tp, ent, bonus, total: Math.round((tp + ent + bonus) * 10) / 10};
+}
+const ptsOf = r => (r.scored && r.ok && r.time != null) ? breakdown(r).total : 0;
+const pts = p => Math.round(p.rounds.reduce((s, r) => s + ptsOf(r), 0) * 10) / 10;
+const tt = p => p.rounds.reduce((s, r) => s + (r.scored && r.time != null ? r.time : 0), 0);
+const finished = p => p.rounds.every(r => r.scored);
+const roundsDone = p => p.rounds.filter(r => r.scored).length;
+const currentIndex = p => p.rounds.findIndex(r => !r.scored);   // -1 when all three are saved
+
+function ranked(){
+  const fin = state.players.filter(finished).sort((a,b) => pts(b)-pts(a));
+  const rest = state.players.filter(p => !finished(p)).sort((a,b) => roundsDone(b)-roundsDone(a) || a.name.localeCompare(b.name));
+  return [...fin, ...rest];
+}
 
 /* ============ DRAWING ============ */
-function pickItems(pid, cat, count) {
-  // Within a round, items are always distinct. Across the game, unseen items come first.
-  const used = new Set(usedItems(pid));
-  const pool = shuffle(DECK.filter(d => d.cat === cat).map(d => d.text));
-  return pool.filter(t => !used.has(t)).concat(pool.filter(t => used.has(t))).slice(0, count);
+// Never the same challenge twice for one player. Falls back only if the category runs out.
+function pick(p, cat){
+  let pool = DECK.filter(c => c.cat === cat && !p.used.includes(c.id));
+  if (!pool.length) pool = DECK.filter(c => c.cat === cat);
+  return pool[Math.floor(Math.random() * pool.length)];
 }
-
-let busy = false;
-let timerState = null;     // {t0, cap, raf}
-let runPid = null;
 
 const DIE_CLIP = 'polygon(' + Array.from({length: 12}, (_, i) => {
   const a = Math.PI * 2 * i / 12 - Math.PI / 2;
   return `${(50 + 50 * Math.cos(a)).toFixed(2)}% ${(50 + 50 * Math.sin(a)).toFixed(2)}%`;
 }).join(',') + ')';
 
-async function spinReel(cat) {
-  const el = $('#reel');
-  el.classList.remove('pop');
+async function spinReel(cat){
+  const el = $('reel');
+  if (!el) return;
   el.classList.add('spin');
   const t0 = performance.now();
-  while (performance.now() - t0 < 1100) {
-    el.textContent = CATS[CAT_KEYS[Math.floor(Math.random() * CAT_KEYS.length)]].name;
+  while (performance.now() - t0 < 1000 && el.isConnected) {
+    el.textContent = CATS[CAT_KEYS[Math.floor(Math.random() * CAT_KEYS.length)]].label;
     await sleep(75);
   }
   el.classList.remove('spin');
-  el.textContent = `${CATS[cat].mark} ${CATS[cat].name}`;
-  void el.offsetWidth;
-  el.classList.add('pop');
+  el.textContent = `${CATS[cat].mark} ${CATS[cat].label}`;
+  el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
 }
 
-async function spinDie(roll) {
-  const die = $('#die');
-  $('#dicewrap').hidden = false;
+async function spinDie(roll){
+  const die = $('die');
+  if (!die) return;
   die.classList.add('rolling');
   const t0 = performance.now();
-  while (performance.now() - t0 < 950) {
+  while (performance.now() - t0 < 950 && die.isConnected) {
     die.textContent = 1 + Math.floor(Math.random() * 12);
     await sleep(65);
   }
@@ -499,412 +470,430 @@ async function spinDie(roll) {
   await sleep(250);
 }
 
-function highlightBand(b) {
+function highlightBand(b){
   document.querySelectorAll('.bands span').forEach(s => s.classList.toggle('hit', +s.dataset.b === b));
 }
 
-async function drawNow() {
-  const pid = S.sel;
-  if (!playerById(pid) || nextIdx(pid) < 0 || busy || timerState) return;
-  busy = true;
-  delete S.game.drafts[pid];
-  renderPlay();
+async function draw(){
+  const p = active();
+  if (!p || timer || animating) return;
+  const i = currentIndex(p); if (i < 0) return;
+  const r = p.rounds[i]; if (r.time != null) return;
+
+  // Reroll gives the old challenge back to the pool
+  if (r.challenge) p.used = p.used.filter(x => x !== r.challenge.item);
+
   const cat = CAT_KEYS[Math.floor(Math.random() * CAT_KEYS.length)];
+  const solo = CATS[cat].solo;
+  const roll = solo ? null : 1 + Math.floor(Math.random() * 12);
+  const n = solo ? 1 : bandOf(roll);
+  const it = pick(p, cat);
+
+  animating = true;
+  r.challenge = null;
+  save(); renderPlay();
   await spinReel(cat);
-  let roll = null, count = 1;
-  if (!CATS[cat].solo) {
-    roll = 1 + Math.floor(Math.random() * 12);
-    await spinDie(roll);
-    count = bandOf(roll);
+  if (!solo) await spinDie(roll);
+  else await sleep(350);
+
+  r.challenge = {item: it.id, n, roll};
+  p.used.push(it.id);
+  animating = false;
+  save(); render();
+}
+
+/* ============ TIMER ============ */
+function startTimer(){
+  const p = active(); if (!p || timer) return;
+  const i = currentIndex(p); if (i < 0) return;
+  const r = p.rounds[i]; if (!r.challenge || r.time != null) return;
+  timer = {pid:p.id, i, start:performance.now(), raf:0};
+  render(); tick();
+}
+function tick(){
+  if (!timer) return;
+  const el = (performance.now() - timer.start) / 1000;
+  if (el >= TIME_LIMIT){ stopTimer(TIME_LIMIT); return; }
+  const c = $('clock'); if (c) c.textContent = el.toFixed(1);
+  const b = $('barFill'); if (b) b.style.width = (el / TIME_LIMIT * 100) + '%';
+  timer.raf = requestAnimationFrame(tick);
+}
+function stopTimer(forced){
+  if (!timer) return;
+  cancelAnimationFrame(timer.raf);
+  const t = forced ?? Math.min(TIME_LIMIT, (performance.now() - timer.start) / 1000);
+  const p = getP(timer.pid); const r = p && p.rounds[timer.i];
+  timer = null;
+  if (r){
+    r.time = Math.min(TIME_LIMIT, Math.round(t * 10) / 10);
+    r.ok = r.time < TIME_LIMIT;   // hitting the limit means it was not finished in time
+    r.ent = false;
+    r.scored = false;
+    save();
   }
-  S.game.drafts[pid] = { cat, count, items: pickItems(pid, cat, count), roll };
-  busy = false;
-  save();
-  renderPlay();
+  render();
 }
 
-function startTimer() {
-  const pid = S.sel;
-  const d = S.game.drafts[pid];
-  if (!d || timerState) return;
-  runPid = pid;
-  timerState = { t0: performance.now(), cap: LIMIT * d.count, raf: 0 };
-  timerState.raf = requestAnimationFrame(tick);
-  renderPlay();
-}
-
-function tick() {
-  if (!timerState) return;
-  const el = Math.min(timerState.cap, (performance.now() - timerState.t0) / 1000);
-  $('#clock').textContent = fmt(el);
-  $('#barFill').style.width = (el / timerState.cap * 100) + '%';
-  if (el >= timerState.cap) { saveRound(runPid, timerState.cap, true); return; }
-  timerState.raf = requestAnimationFrame(tick);
-}
-
-function doneRound() {
-  if (!timerState) return;
-  const el = Math.min(timerState.cap, (performance.now() - timerState.t0) / 1000);
-  saveRound(runPid, el, false);
-}
-
-function saveRound(pid, sec, auto) {
-  if (timerState) cancelAnimationFrame(timerState.raf);
-  timerState = null;
-  runPid = null;
-  const d = S.game.drafts[pid];
-  if (!d) { renderAll(); return; }
-  const r = roundsOf(pid);
-  const idx = r.findIndex(x => !x || x.sec == null);
-  if (idx < 0) return;
-  const value = Math.round(sec * 10) / 10;
-  r[idx] = { cat: d.cat, count: d.count, items: d.items, sec: value };
-  delete S.game.drafts[pid];
-  save();
-  burstAt($('#stage'));
-  const p = playerById(pid);
-  toast(`${p ? p.name : 'Player'} · round ${idx + 1}: ${fmt(value)} pts${auto ? ' (time’s up)' : ''}`);
-  renderAll();
-}
-
-/* ============ PLAY VIEW ============ */
-function renderPlay() {
-  const pid = S.sel, p = playerById(pid);
-  const idx = p ? nextIdx(pid) : -1;
-  const d = (p && S.game.drafts[pid]) || null;
-  const running = !!(timerState && runPid === pid);
-
-  $('#roundTxt').textContent = !p ? '' : idx < 0 ? 'All three rounds done ✦' : `Round ${idx + 1} of 3`;
-  document.querySelectorAll('#pips span').forEach((s, i) => {
-    const r = p ? roundsOf(pid)[i] : null;
-    s.className = (r && r.sec != null) ? 'done' : (i === idx ? 'now' : '');
-  });
-  $('#sel').disabled = busy || !!timerState;
-  $('#newName').disabled = busy || !!timerState;
-
-  if (!busy) {
-    const reel = $('#reel');
-    reel.classList.remove('spin');
-    if (!p) reel.textContent = 'Add a player to begin';
-    else if (idx < 0) reel.textContent = 'Finished ✦';
-    else if (d) reel.textContent = `${CATS[d.cat].mark} ${CATS[d.cat].name}`;
-    else reel.textContent = 'Press draw';
-
-    const showDice = !!(d && d.roll != null);
-    $('#dicewrap').hidden = !showDice;
-    if (showDice) { $('#die').textContent = d.roll; highlightBand(bandOf(d.roll)); }
-    $('#solo').hidden = !(d && d.roll == null);
-
-    $('#items').innerHTML = d ? d.items.map((t, i) => `<li><span class="num">${i + 1}</span>${esc(t)}</li>`).join('') : '';
-  }
-
-  $('#timer').hidden = !d;
-  $('#limit').textContent = d ? `Limit ${LIMIT * d.count} seconds for ${d.count} challenge${d.count > 1 ? 's' : ''}` : '';
-  if (!running && !busy) { $('#clock').textContent = '0.0'; $('#barFill').style.width = '0%'; }
-
-  $('#btnDraw').hidden = !!d;
-  $('#btnDraw').disabled = !p || idx < 0 || busy || !!timerState;
-  $('#btnRedraw').hidden = !d || running;
-  $('#btnRedraw').disabled = busy;
-  $('#btnStart').hidden = !d || running;
-  $('#btnStart').disabled = busy;
-  $('#btnDone').hidden = !running;
-
-  let hint;
-  if (!p) hint = 'Add a player to get started.';
-  else if (idx < 0) hint = 'This player has finished all three rounds. Pick someone else.';
-  else if (running) hint = 'Timer running. Press Done when the judge says it’s finished.';
-  else if (d) hint = 'Redraw is free until you press Start.';
-  else hint = 'Press draw. A category comes up first, then the dice decides how many.';
-  $('#hint').textContent = hint;
-}
-
-/* ============ PLAYERS ============ */
-function renderSelects() {
-  if (!playerById(S.sel)) S.sel = S.players[0] ? S.players[0].id : '';
-  const opts = S.players.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('');
-  $('#sel').innerHTML = opts || '<option value="">No players yet</option>';
-  $('#sel').value = S.sel;
-  const none = '<option value="">— none —</option>' + opts;
-  $('#awChaos').innerHTML = none;
-  $('#awChaos').value = S.game.awards.chaotic || '';
-  $('#awUnlucky').innerHTML = none;
-  $('#awUnlucky').value = S.game.awards.unlucky || '';
-}
-
-function addPlayer(name) {
-  name = name.trim();
+/* ============ PLAYERS & ROUNDS ============ */
+function addPlayer(){
+  const el = $('newName'); const name = (el.value || '').trim();
   if (!name) return;
-  const p = { id: uid(), name };
-  S.players.push(p);
-  if (!S.sel) S.sel = p.id;
-  $('#newName').value = '';
-  save();
-  renderAll();
+  const p = newPlayer(name);
+  state.players.push(p);
+  if (!state.activeId) state.activeId = p.id;
+  save(); render();
+}
+function renamePlayer(pid, v){ const p = getP(pid); const n = v.trim(); if (p && n){ p.name = n; save(); } render(); }
+function selectPlayer(pid){ if (timer || animating) return; state.activeId = pid; save(); render(); }
+function removePlayer(pid){
+  if (timer) return;
+  const p = getP(pid);
+  if (!p || !confirm(`Remove ${p.name} and their scores?`)) return;
+  state.players = state.players.filter(x => x.id !== pid);
+  if (state.activeId === pid) state.activeId = state.players[0] ? state.players[0].id : null;
+  save(); render();
+}
+function judgeFlag(pid, i, flag, val){ const p = getP(pid); if (!p) return; p.rounds[i][flag] = val; save(); render(); }
+function saveRound(){
+  const p = active(); if (!p) return;
+  const i = currentIndex(p); if (i < 0) return;
+  const r = p.rounds[i]; if (r.time == null) return;
+  r.scored = true; save();
+  burstAt($('playView'));
+  toast(`${p.name} · round ${i+1}: ${pts(p).toFixed(1)} pts so far`);
+  render();
+}
+function rerun(){
+  const p = active(); if (!p) return;
+  const i = currentIndex(p); if (i < 0) return;
+  Object.assign(p.rounds[i], {time:null, ok:true, ent:false, scored:false});
+  save(); render();
 }
 
-function removePlayer(id) {
-  const p = playerById(id);
-  if (!p) return;
-  if (timerState && runPid === id) { toast('Finish their challenge first'); return; }
-  if (!confirm(`Remove ${p.name} and their scores from this game?`)) return;
-  S.players = S.players.filter(x => x.id !== id);
-  delete S.game.rounds[id];
-  delete S.game.drafts[id];
-  delete S.game.meta[id];
-  ['chaotic', 'unlucky'].forEach(k => { if (S.game.awards[k] === id) S.game.awards[k] = ''; });
-  if (S.sel === id) S.sel = S.players[0] ? S.players[0].id : '';
-  save();
-  renderAll();
-}
-
-/* ============ SCORES VIEW ============ */
-function renderScores() {
-  const rows = S.players.map((p, order) => {
-    const r = roundsOf(p.id);
-    const got = r.filter(x => x && x.sec != null).length;
-    const total = r.reduce((a, x) => a + (x && x.sec != null ? x.sec : 0), 0);
-    return { p, r, got, total, done: got === 3, order };
-  });
-  rows.sort((a, b) => (b.done - a.done) || (a.done && b.done ? a.total - b.total : a.order - b.order));
-
-  const tbl = $('#tbl');
-  if (!rows.length) {
-    tbl.innerHTML = '<tr><td class="empty">No players yet. Add them on the Play tab.</td></tr>';
-  } else {
-    let rank = 0;
-    tbl.innerHTML = `<thead><tr><th>#</th><th>Player</th><th>Round 1</th><th>Round 2</th><th>Round 3</th><th>Total</th><th>Tags</th><th>Note</th><th></th></tr></thead>
-      <tbody>${rows.map(row => rowHtml(row, row.done ? ++rank : 0)).join('')}</tbody>`;
+/* ============ SCORES ACTIONS ============ */
+function setTime(pid, i, val){
+  const p = getP(pid); if (!p) return;
+  const r = p.rounds[i];
+  if (val === ''){ Object.assign(r, {time:null, ok:true, ent:false, scored:false}); }
+  else {
+    const n = parseFloat(val); if (isNaN(n)) return;
+    const t = Math.min(TIME_LIMIT, Math.max(0, Math.round(n * 10) / 10));
+    Object.assign(r, {time:t, scored:true});
   }
-  const fin = rows.filter(r => r.done).sort((a, b) => a.total - b.total);
-  $('#champ').innerHTML = fin.length
-    ? `<div class="champ-name">${esc(fin[0].p.name)}</div>
-       <div class="tiny">${fmt(fin[0].total)} pts${fin.length > 1 && fin[0].total === fin[1].total ? ' · tied, use the tie-break' : ''}</div>`
-    : '<div class="tiny">Waiting for someone to finish all three rounds.</div>';
+  save(); render();
 }
+function setNote(pid, v){ const p = getP(pid); if (p){ p.note = v; save(); } }
+function setTag(pid, k, v){ const p = getP(pid); if (p){ p[k] = v; save(); render(); } }
+function setAward(k, pid){ state.awards[k] = pid; save(); render(); }
 
-function rowHtml({ p, r, got, total, done }, rank) {
-  const m = S.game.meta[p.id] || {};
-  const cells = [0, 1, 2].map(k => {
-    const x = r[k];
-    return `<td>
-      <input class="sec" data-act="sec" data-pid="${p.id}" data-k="${k}" inputmode="decimal" value="${x && x.sec != null ? fmt(x.sec) : ''}" placeholder="–" aria-label="Round ${k + 1} points">
-      <div class="tiny">${catLabel(x) || '&nbsp;'}</div></td>`;
-  }).join('');
-  return `<tr class="${done ? 'fin' : ''}">
-    <td class="rank">${done ? rank : '–'}</td>
-    <td><input class="name" data-act="rename" data-pid="${p.id}" value="${esc(p.name)}" aria-label="Player name">
-      <div class="tiny">${done ? 'Finished' : got + ' of 3 done'}</div></td>
-    ${cells}
-    <td class="total">${got ? fmt(total) : '–'}<div class="tiny">pts</div></td>
-    <td class="tags"><button class="tag ${m.chaotic ? 'on chaotic' : ''}" data-act="tag" data-pid="${p.id}" data-k="chaotic">Chaotic</button><button class="tag ${m.unlucky ? 'on unlucky' : ''}" data-act="tag" data-pid="${p.id}" data-k="unlucky">Unlucky</button></td>
-    <td><input class="note" data-act="note" data-pid="${p.id}" value="${esc(m.note || '')}" placeholder="Notes…"></td>
-    <td><button class="x" data-act="remove" data-pid="${p.id}" title="Remove player">✕</button></td>
-  </tr>`;
-}
+/* ============ NEW GAME & TOURNAMENT ============ */
+function hasScores(){ return state.players.some(p => p.rounds.some(r => r.scored)); }
 
-function setSec(pid, k, val) {
-  const r = roundsOf(pid);
-  const v = String(val).trim();
-  if (v === '') {
-    r[k] = null;
-  } else {
-    const n = parseFloat(v);
-    if (isNaN(n) || n < 0) { toast('Enter a number of seconds, like 42.5'); renderAll(); return; }
-    r[k] = Object.assign({ cat: '', count: 1, items: [] }, r[k] || {}, { sec: Math.round(n * 10) / 10 });
-  }
-  save();
-  renderAll();
-}
-
-function snapshot() {
+function snapshot(){
   return {
-    id: S.game.id,
+    id: uid(),
     at: new Date().toISOString(),
-    awards: { ...S.game.awards },
-    players: S.players.map(p => {
-      const r = roundsOf(p.id);
-      const m = S.game.meta[p.id] || {};
-      const got = r.every(x => x && x.sec != null);
-      return {
-        pid: p.id,
-        name: p.name,
-        rounds: r.map(x => (x && x.sec != null) ? { sec: x.sec, cat: x.cat || '', count: x.count || 1 } : null),
-        total: got ? Math.round(r.reduce((a, x) => a + x.sec, 0) * 10) / 10 : null,
-        chaotic: !!m.chaotic,
-        unlucky: !!m.unlucky,
-        note: m.note || ''
-      };
-    }).filter(pl => pl.rounds.some(Boolean))
+    awards: {...state.awards},
+    players: state.players.map(p => ({
+      pid: p.id,
+      name: p.name,
+      points: pts(p),
+      time: Math.round(tt(p) * 10) / 10,
+      finished: finished(p),
+      chaotic: !!p.chaotic,
+      unlucky: !!p.unlucky,
+      note: p.note || '',
+      rounds: p.rounds.map(r => r.scored ? {time: r.time, pts: ptsOf(r), cat: itemOf(r) ? itemOf(r).cat : '', n: r.challenge ? r.challenge.n : 1} : null)
+    })).filter(pl => pl.rounds.some(Boolean))
   };
 }
 
-function playAgain() {
-  if (!confirm('Save this game to the tournament and start a fresh one? Players stay on.')) return;
-  const snap = snapshot();
-  if (snap.players.length) S.tournament.games.push(snap);
-  S.game = freshGame();
-  save();
-  renderAll();
-  toast(snap.players.length ? 'Saved to the tournament. New game!' : 'New game started');
+function openNewGame(){
+  $('saveFirst').checked = hasScores();
+  $('saveFirst').disabled = !hasScores();
+  $('newGameDlg').showModal();
+}
+function confirmNewGame(){
+  if (timer) return;
+  const keep = $('keepNames').checked;
+  if ($('saveFirst').checked && hasScores()) state.tournament.push(snapshot());
+  state.players = keep ? state.players.map(p => newPlayer(p.name)) : [];
+  state.activeId = state.players[0] ? state.players[0].id : null;
+  state.awards = {chaotic:'', unlucky:''};
+  $('newGameDlg').close();
+  save(); render();
+  toast(keep ? 'New game. Same players.' : 'New game started');
 }
 
-function discardGame() {
-  if (!confirm('Clear this game without saving it to the tournament? Players stay on.')) return;
-  if (timerState) { toast('Finish the running challenge first'); return; }
-  S.game = freshGame();
-  save();
-  renderAll();
-  toast('Game cleared');
-}
-
-/* ============ TOURNAMENT VIEW ============ */
-function tourneyStats() {
+function tourneyStats(){
   const map = {};
-  for (const g of S.tournament.games) {
-    for (const pl of g.players) {
-      const m = map[pl.pid] || (map[pl.pid] = { pid: pl.pid, name: pl.name, totals: [], chaotic: 0, unlucky: 0 });
-      m.name = pl.name;
-      if (pl.total != null) m.totals.push(pl.total);
-      if (pl.chaotic) m.chaotic++;
-      if (pl.unlucky) m.unlucky++;
+  for (const g of state.tournament){
+    for (const pl2 of g.players){
+      const m = map[pl2.pid] || (map[pl2.pid] = {name: pl2.name, scores: [], chaotic: 0, unlucky: 0});
+      m.name = pl2.name;
+      if (pl2.finished) m.scores.push(pl2.points);
+      if (pl2.chaotic) m.chaotic++;
+      if (pl2.unlucky) m.unlucky++;
     }
   }
   return Object.values(map).map(m => ({
     ...m,
-    games: m.totals.length,
-    best: m.totals.length ? Math.min(...m.totals) : null,
-    avg: m.totals.length ? m.totals.reduce((a, b) => a + b, 0) / m.totals.length : null
-  })).sort((a, b) => (a.best == null) - (b.best == null) || (a.best - b.best) || (b.games - a.games));
+    games: m.scores.length,
+    best: m.scores.length ? Math.max(...m.scores) : null,
+    avg: m.scores.length ? m.scores.reduce((a,b) => a+b, 0) / m.scores.length : null
+  })).sort((a,b) => (b.best == null) - (a.best == null) || (b.best - a.best) || ((b.avg||0) - (a.avg||0)));
 }
 
-function renderTourney() {
-  const games = S.tournament.games;
-  $('#tCount').textContent = games.length ? `${games.length} game${games.length > 1 ? 's' : ''} saved` : 'No games saved yet';
-  const stats = tourneyStats();
-  $('#tTbl').innerHTML = stats.length
-    ? `<thead><tr><th>#</th><th>Player</th><th>Best</th><th>Average</th><th>Games</th><th>Chaotic</th><th>Unlucky</th></tr></thead>
-       <tbody>${stats.map((s, i) => `<tr>
-         <td class="rank">${s.best == null ? '–' : i + 1}</td>
-         <td><b>${esc(s.name)}</b></td>
-         <td class="total">${s.best == null ? '–' : fmt(s.best)}</td>
-         <td>${s.avg == null ? '–' : fmt(s.avg)}</td>
-         <td>${s.games}</td>
-         <td>${s.chaotic || '·'}</td>
-         <td>${s.unlucky || '·'}</td></tr>`).join('')}</tbody>`
-    : '<tr><td class="empty">Save a game to start the tournament, using “Save &amp; play again” on the Scores tab.</td></tr>';
-
-  $('#log').innerHTML = games.length
-    ? games.slice().reverse().map((g, i) => gameLogHtml(g, games.length - i)).join('')
-    : '<p class="tiny">Nothing logged yet.</p>';
-}
-
-function gameLogHtml(g, n) {
-  const nameOf = pid => (g.players.find(p => p.pid === pid) || {}).name || '';
-  const date = new Date(g.at).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
-  const awards = [
-    g.awards && g.awards.chaotic ? `Most Chaotic: ${esc(nameOf(g.awards.chaotic))}` : '',
-    g.awards && g.awards.unlucky ? `Most Unlucky: ${esc(nameOf(g.awards.unlucky))}` : ''
-  ].filter(Boolean).join(' · ');
-  return `<details class="log">
-    <summary><b>Game ${n}</b> <span class="tiny">${date} · ${g.players.length} player${g.players.length > 1 ? 's' : ''}${awards ? ' · ' + awards : ''}</span></summary>
-    <table>${g.players.map(pl => `<tr>
-      <td><b>${esc(pl.name)}</b></td>
-      <td class="tiny">${pl.rounds.map(x => x ? fmt(x.sec) : '–').join(' · ')}</td>
-      <td class="total">${pl.total == null ? 'in progress' : fmt(pl.total)}</td>
-      <td>${pl.chaotic ? '<span class="pill chaotic">Chaotic</span>' : ''}${pl.unlucky ? '<span class="pill unlucky">Unlucky</span>' : ''}</td>
-      <td class="tiny">${esc(pl.note)}</td></tr>`).join('')}</table>
-  </details>`;
-}
-
-function wipeTournament() {
-  if (!confirm('Delete every saved tournament game? The current game stays put. This can’t be undone.')) return;
-  S.tournament.games = [];
-  save();
-  renderTourney();
+function wipeTournament(){
+  if (!confirm('Delete every saved tournament game? This can’t be undone. The current game stays.')) return;
+  state.tournament = [];
+  save(); render();
   toast('Tournament wiped');
 }
 
-/* ============ TABS, RULES, TOAST ============ */
-function setTab(t) {
-  S.tab = t;
-  document.querySelectorAll('.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
-  document.querySelectorAll('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + t));
-  save();
-  if (t === 'scores') renderScores();
-  if (t === 'tourney') renderTourney();
+/* ============ VIEW ============ */
+function setView(v){ view = v; render(); }
+function toggleRules(){
+  const hidden = $('layout').classList.toggle('rules-hidden');
+  $('toggleRules').textContent = hidden ? 'Show rules' : 'Hide rules';
 }
-
-function setRules(open) {
-  S.rules = open;
-  $('#layout').classList.toggle('nr', !open);
-  $('#rulesBtn').textContent = open ? 'Hide rules' : 'Show rules';
-  save();
-}
-
 let toastT;
-function toast(msg) {
-  const t = $('#toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  clearTimeout(toastT);
-  toastT = setTimeout(() => t.classList.remove('show'), 2600);
+function toast(msg){
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600);
 }
 
-function renderAll() {
-  renderSelects();
-  renderPlay();
-  renderScores();
-  renderTourney();
+function render(){
+  $('tabPlay').classList.toggle('active', view === 'play');
+  $('tabScores').classList.toggle('active', view === 'scores');
+  $('tabTourney').classList.toggle('active', view === 'tourney');
+  $('playView').hidden = view !== 'play';
+  $('scoresView').hidden = view !== 'scores';
+  $('tourneyView').hidden = view !== 'tourney';
+  renderPlay(); renderScores(); renderTourney();
 }
 
-/* ============ EVENTS ============ */
-$('#sel').addEventListener('change', e => { S.sel = e.target.value; save(); renderPlay(); });
-$('#addBtn').addEventListener('click', () => addPlayer($('#newName').value));
-$('#newName').addEventListener('keydown', e => { if (e.key === 'Enter') addPlayer(e.target.value); });
-$('#btnDraw').addEventListener('click', drawNow);
-$('#btnRedraw').addEventListener('click', drawNow);
-$('#btnStart').addEventListener('click', startTimer);
-$('#btnDone').addEventListener('click', doneRound);
+/* ============ PLAY VIEW ============ */
+function breakdownHtml(r){
+  const b = breakdown(r);
+  const it = itemOf(r);
+  if (!r.ok) return `Time ${fmt(r.time)}s. Not completed, so this round is <b>0</b> points.`;
+  return `Time ${fmt(r.time)}s = <b>${b.tp.toFixed(1)}</b>` +
+    ` · Entertaining = <b>${b.ent}</b>` +
+    ` · ${DIFF[it.diff].label} ${DIFF[it.diff].base} × ${r.challenge.n} = <b>${b.bonus}</b>` +
+    ` · Total <b>${b.total.toFixed(1)}</b>`;
+}
 
-$('#tbl').addEventListener('change', e => {
-  const t = e.target, act = t.dataset.act;
-  if (act === 'sec') setSec(t.dataset.pid, +t.dataset.k, t.value);
-  if (act === 'rename') {
-    const p = playerById(t.dataset.pid);
-    const v = t.value.trim();
-    if (p && v) p.name = v;
-    save(); renderAll();
-  }
-  if (act === 'note') {
-    const m = S.game.meta[t.dataset.pid] || (S.game.meta[t.dataset.pid] = {});
-    m.note = t.value; save();
-  }
-});
-$('#tbl').addEventListener('click', e => {
-  const b = e.target.closest('[data-act]');
-  if (!b) return;
-  if (b.dataset.act === 'tag') {
-    const m = S.game.meta[b.dataset.pid] || (S.game.meta[b.dataset.pid] = {});
-    m[b.dataset.k] = !m[b.dataset.k]; save(); renderScores();
-  }
-  if (b.dataset.act === 'remove') removePlayer(b.dataset.pid);
-});
-$('#awChaos').addEventListener('change', e => { S.game.awards.chaotic = e.target.value; save(); });
-$('#awUnlucky').addEventListener('change', e => { S.game.awards.unlucky = e.target.value; save(); });
-$('#playAgainBtn').addEventListener('click', playAgain);
-$('#discardBtn').addEventListener('click', discardGame);
-$('#wipeBtn').addEventListener('click', wipeTournament);
+function renderPlay(){
+  const p = active();
+  const i = p ? currentIndex(p) : -1;
+  const locked = !!timer || animating;
+  let h = '';
 
-document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => setTab(b.dataset.tab)));
-$('#rulesBtn').addEventListener('click', () => setRules(!S.rules));
+  h += `<div class="card"><h2>Players</h2>`;
+  if (!state.players.length) h += `<p class="muted">No players yet. Add the first one below.</p>`;
+  for (const pl2 of state.players){
+    const on = pl2.id === state.activeId;
+    h += `<div class="prow ${on ? 'active' : ''}">
+      <button class="small ${on ? '' : 'ghost'}" ${locked ? 'disabled' : ''} onclick="selectPlayer('${pl2.id}')">${on ? 'Playing' : 'Select'}</button>
+      <input value="${esc(pl2.name)}" aria-label="Player name" onchange="renamePlayer('${pl2.id}', this.value)">
+      <span class="small muted">${roundsDone(pl2)}/3</span>
+      <button class="small ghost" ${locked ? 'disabled' : ''} onclick="removePlayer('${pl2.id}')">Remove</button>
+    </div>`;
+  }
+  h += `<div class="row" style="margin-top:10px">
+    <input id="newName" placeholder="New player’s name" onkeydown="if(event.key==='Enter')addPlayer()">
+    <button class="small" onclick="addPlayer()">Add player</button>
+  </div></div>`;
+
+  h += `<div class="card tape activity">`;
+  if (!p){
+    h += `<h2>Activity table</h2><p class="big">Add a player and pick them to begin.</p>`;
+  } else if (i < 0){
+    h += `<h2>Activity table · ${esc(p.name)}</h2>
+      <p style="font-size:30px;font-weight:700">All three rounds done! ${pts(p).toFixed(1)} points in ${fmt(tt(p))}s.</p>`;
+  } else {
+    const r = p.rounds[i];
+    const running = timer && timer.pid === p.id;
+    h += `<h2>Activity table · ${esc(p.name)} · Round ${i+1} of 3</h2>`;
+
+    // Category reel and dice are always shown once the draw starts
+    if (animating || r.challenge){
+      h += `<div class="reel" id="reel">${r.challenge && !animating ? `${CATS[itemOf(r).cat].mark} ${CATS[itemOf(r).cat].label}` : '…'}</div>`;
+      if (animating || (r.challenge && r.challenge.roll != null)){
+        h += `<div class="dicewrap">
+          <div class="die" id="die">${animating ? '?' : (r.challenge.roll ?? '')}</div>
+          <div class="bands">
+            <span data-b="1">1–4 · one</span><span data-b="2">5–8 · two</span><span data-b="3">9–12 · three</span>
+          </div></div>`;
+        if (!animating) setTimeout(() => highlightBand(bandOf(r.challenge.roll)), 0);
+      } else {
+        h += `<div class="solo-note">Solo challenge. Always one, no dice.</div>`;
+      }
+    }
+
+    if (!animating && r.challenge){
+      const it = itemOf(r);
+      h += `<div class="tagrow"><span class="cat">${CATS[it.cat].label}</span>${diffTag(it)}<span class="mult">×${r.challenge.n} count</span></div>
+        <div class="challenge-text">${esc(textOf(r))}</div>`;
+      h += `<div class="clock" id="clock">${running ? elapsed().toFixed(1) : (r.time != null ? fmt(r.time) : '0.0')}</div>`;
+      if (!running && r.time == null) h += `<div class="limit">Limit ${TIME_LIMIT} seconds</div>`;
+      if (running) h += `<div class="bar"><i id="barFill" style="width:${elapsed()/TIME_LIMIT*100}%"></i></div>`;
+    }
+
+    if (!animating && !r.challenge){
+      h += `<p class="hint" style="font-size:20px">Ready when ${esc(p.name)} is. Draw a challenge for everyone to see.</p>`;
+    }
+
+    if (!animating && r.challenge && r.time == null){
+      h += `<div class="actions">`;
+      if (running) h += `<button class="big danger" onclick="stopTimer()">Done</button>`;
+      else h += `<button class="big" onclick="startTimer()">Start 30s timer</button>
+                 <button class="ghost" onclick="draw()">Reroll</button>`;
+      h += `</div>`;
+    }
+    if (!animating && !r.challenge){
+      h += `<div class="actions"><button class="big primary" onclick="draw()">Draw challenge</button></div>`;
+    }
+
+    if (!animating && r.time != null && !r.scored){
+      h += `<div class="judge"><h2>Judge’s call</h2>
+        <label><input type="checkbox" ${r.ok ? 'checked' : ''} onchange="judgeFlag('${p.id}',${i},'ok',this.checked)">Completed the challenge</label>
+        <label><input type="checkbox" ${r.ent ? 'checked' : ''} onchange="judgeFlag('${p.id}',${i},'ent',this.checked)">Entertaining (+${ENTERTAINING_PTS})</label>
+        <div class="breakdown">${breakdownHtml(r)}</div>
+        <div class="actions" style="margin-top:8px">
+          <button class="big" onclick="saveRound()">Save round</button>
+          <button class="ghost" onclick="rerun()">Run again</button>
+        </div></div>`;
+    }
+    h += `<div>${p.rounds.map((x, k) => `<span class="pill ${x.scored ? 'ok' : ''}">R${k+1}: ${x.scored ? `${fmt(x.time)}s · ${ptsOf(x).toFixed(1)} pts` : x.time != null ? 'judging' : x.challenge ? 'drawn' : 'to play'}</span>`).join('')}</div>`;
+  }
+  h += `</div>`;
+  $('playView').innerHTML = h;
+  if (!animating && p && i >= 0 && p.rounds[i].challenge) setTimeout(() => {
+    const rr = p.rounds[i]; if (rr.challenge && rr.challenge.roll != null) highlightBand(bandOf(rr.challenge.roll));
+  }, 0);
+}
+
+/* ============ SCORES VIEW ============ */
+function roundCell(p, k){
+  const r = p.rounds[k];
+  const it = itemOf(r);
+  return `<td>
+    <input type="number" min="0" max="30" step="0.1" placeholder="sec" value="${r.time == null ? '' : r.time}" aria-label="Round ${k+1} time" style="width:86px" onchange="setTime('${p.id}',${k},this.value)">
+    ${r.time != null ? `<div class="flags">
+      <label><input type="checkbox" ${r.ok ? 'checked' : ''} onchange="judgeFlag('${p.id}',${k},'ok',this.checked)">Done</label>
+      <label><input type="checkbox" ${r.ent ? 'checked' : ''} onchange="judgeFlag('${p.id}',${k},'ent',this.checked)">Fun</label>
+    </div>` : ''}
+    <div class="rpts">${r.scored ? ptsOf(r).toFixed(1) + ' pts' : (r.time != null ? 'not saved' : '')}</div>
+    <div class="tiny">${it ? `${CATS[it.cat].label} ×${r.challenge.n}` : ''}</div>
+  </td>`;
+}
+
+function renderScores(){
+  const list = ranked();
+  const fin = list.filter(finished);
+  let rows = '', rank = 0, prev = null;
+  list.forEach((p, idx) => {
+    let rankTxt = '—';
+    if (finished(p)){
+      const score = pts(p);
+      if (score !== prev) rank = idx + 1;   // ties share the place
+      prev = score; rankTxt = rank;
+    }
+    rows += `<tr>
+      <td class="rank">${rankTxt}</td>
+      <td><b>${esc(p.name)}</b></td>
+      ${p.rounds.map((r, k) => roundCell(p, k)).join('')}
+      <td class="num"><b>${pts(p).toFixed(1)}</b></td>
+      <td class="num">${fmt(tt(p))}s</td>
+      <td>${finished(p) ? 'Finished' : `${roundsDone(p)}/3 done`}</td>
+      <td><textarea onchange="setNote('${p.id}', this.value)" placeholder="Notes">${esc(p.note)}</textarea></td>
+      <td>
+        <label class="tag"><input type="checkbox" ${p.chaotic ? 'checked' : ''} onchange="setTag('${p.id}','chaotic',this.checked)">Chaotic</label>
+        <label class="tag"><input type="checkbox" ${p.unlucky ? 'checked' : ''} onchange="setTag('${p.id}','unlucky',this.checked)">Unlucky</label>
+      </td>
+    </tr>`;
+  });
+
+  const top = fin.length ? pts(fin[0]) : null;
+  const topPlayers = fin.filter(p => pts(p) === top);
+  const opts = sel => `<option value="">Host’s pick</option>` + state.players.map(p => `<option value="${p.id}" ${p.id === sel ? 'selected' : ''}>${esc(p.name)}</option>`).join('');
+
+  $('scoresView').innerHTML = `
+    <div class="card tape"><h2>Scores</h2>
+      <p class="small muted">Ranked by most points. Ties share the place. Any number can be corrected here.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Rank</th><th>Player</th><th>Round 1</th><th>Round 2</th><th>Round 3</th><th>Points</th><th>Time</th><th>Status</th><th>Notes</th><th>Tags</th></tr></thead>
+        <tbody>${rows || '<tr><td colspan="10" class="muted">No players yet.</td></tr>'}</tbody>
+      </table></div>
+    </div>
+    <div class="card awards"><h2>Awards</h2>
+      <p><b>Christmas Champion:</b> ${topPlayers.length
+        ? `${topPlayers.map(p => esc(p.name)).join(' and ')} (${top.toFixed(1)} pts)${topPlayers.length > 1 ? ' <span class="warn">tied</span>' : ''}`
+        : '<span class="muted">waiting for someone to finish all three rounds</span>'}</p>
+      <p><b>Most Chaotic:</b> <select onchange="setAward('chaotic', this.value)">${opts(state.awards.chaotic)}</select></p>
+      <p><b>Most Unlucky:</b> <select onchange="setAward('unlucky', this.value)">${opts(state.awards.unlucky)}</select></p>
+      <p class="small muted">The host picks the chaos and unlucky awards, using the notes and tags.</p>
+    </div>`;
+}
+
+/* ============ TOURNAMENT VIEW ============ */
+function renderTourney(){
+  const games = state.tournament;
+  const stats = tourneyStats();
+  const rows = stats.map((s, i) => `<tr>
+      <td class="rank">${s.best == null ? '–' : i + 1}</td>
+      <td><b>${esc(s.name)}</b></td>
+      <td class="num"><b>${s.best == null ? '–' : s.best.toFixed(1)}</b></td>
+      <td class="num">${s.avg == null ? '–' : s.avg.toFixed(1)}</td>
+      <td class="num">${s.games}</td>
+      <td class="num">${s.chaotic || '·'}</td>
+      <td class="num">${s.unlucky || '·'}</td>
+    </tr>`).join('');
+
+  const log = games.slice().reverse().map((g, i) => {
+    const n = games.length - i;
+    const nameOf = pid => (g.players.find(p => p.pid === pid) || {}).name || '';
+    const date = new Date(g.at).toLocaleDateString(undefined, {month:'short', day:'numeric'});
+    const winners = g.players.filter(x => x.finished);
+    const top = winners.length ? Math.max(...winners.map(x => x.points)) : null;
+    const champ = winners.filter(x => x.points === top).map(x => x.name).join(' and ');
+    const awards = [
+      g.awards && g.awards.chaotic ? `Most Chaotic: ${esc(nameOf(g.awards.chaotic))}` : '',
+      g.awards && g.awards.unlucky ? `Most Unlucky: ${esc(nameOf(g.awards.unlucky))}` : ''
+    ].filter(Boolean).join(' · ');
+    return `<details class="log">
+      <summary><b>Game ${n}</b> <span class="tiny">${date} · ${g.players.length} player${g.players.length > 1 ? 's' : ''}${champ ? ' · Champion: ' + esc(champ) : ''}${awards ? ' · ' + awards : ''}</span></summary>
+      <table>${g.players.map(pl2 => `<tr>
+        <td><b>${esc(pl2.name)}</b></td>
+        <td class="tiny">${pl2.rounds.map(x => x ? `${fmt(x.time)}s · ${x.pts.toFixed(1)}` : '–').join(' | ')}</td>
+        <td class="num"><b>${pl2.finished ? pl2.points.toFixed(1) : 'in progress'}</b></td>
+        <td>${pl2.chaotic ? '<span class="pill-tag chaotic">Chaotic</span>' : ''}${pl2.unlucky ? '<span class="pill-tag unlucky">Unlucky</span>' : ''}</td>
+        <td class="tiny">${esc(pl2.note)}</td>
+      </tr>`).join('')}</table>
+    </details>`;
+  }).join('');
+
+  $('tourneyView').innerHTML = `
+    <div class="card tape"><div class="row" style="justify-content:space-between">
+        <div><h2>Tournament</h2><div class="tiny">${games.length ? `${games.length} game${games.length > 1 ? 's' : ''} saved` : 'No games saved yet. Use “New game” and keep the save box ticked.'}</div></div>
+        <button class="danger small" onclick="wipeTournament()" ${games.length ? '' : 'disabled'}>Wipe tournament</button>
+      </div>
+      <p class="small muted">Ranked by each player’s best game. Every saved game counts, so more plays means more chances. Wiping clears only this history, never the current game.</p>
+      <div class="scroll">${stats.length ? `<table>
+        <thead><tr><th>Rank</th><th>Player</th><th>Best game</th><th>Average</th><th>Games</th><th>Chaotic</th><th>Unlucky</th></tr></thead>
+        <tbody>${rows}</tbody></table>` : '<p class="muted">Nothing to rank yet.</p>'}</div>
+    </div>
+    ${games.length ? `<div class="card"><h2>Game log</h2>${log}</div>` : ''}`;
+}
 
 /* ============ CANVAS: FLYING SPRITES, SNOW, SPARKLES ============ */
-const bg = $('#bg'), bx = bg.getContext('2d');
+const bg = $('bg'), bx = bg.getContext('2d');
 const reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SPEED = reduceMotion ? 0.35 : 1;
 const COLORS = ['#f8e6b0', '#ffffff', '#ff7a7a', '#8fe3b0', '#e0b96a'];
-const mouse = { x: -9999, y: -9999, active: false, lx: -9999, ly: -9999 };
+const mouse = {x: -9999, y: -9999, active: false, lx: -9999, ly: -9999};
 const sprites = [], flakes = [], sparks = [];
 let W = 0, H = 0, DPR = 1;
 
@@ -972,11 +961,11 @@ TYPES.forEach(t => {
   IMG[t] = im;
 });
 
-function newSprite(type, anywhere) {
+function newSprite(type, anywhere){
   const dir = Math.random() < 0.5 ? 1 : -1;
   const bvx = dir * (18 + Math.random() * 26);
   return {
-    type, img: IMG[type], size: 46 + Math.random() * 30,
+    img: IMG[type], size: 46 + Math.random() * 30,
     x: anywhere ? Math.random() * W : (dir > 0 ? -90 : W + 90),
     y: Math.random() * H,
     bvx, bvy: (Math.random() - 0.5) * 10,
@@ -986,7 +975,7 @@ function newSprite(type, anywhere) {
   };
 }
 
-function resize() {
+function resize(){
   DPR = Math.min(2, window.devicePixelRatio || 1);
   W = window.innerWidth; H = window.innerHeight;
   bg.width = W * DPR; bg.height = H * DPR;
@@ -996,34 +985,34 @@ function resize() {
   for (let i = 0; i < n; i++) sprites.push(newSprite(TYPES[i % TYPES.length], true));
   flakes.length = 0;
   const nf = Math.min(110, Math.round(W * H / 14000));
-  for (let i = 0; i < nf; i++) flakes.push({ x: Math.random() * W, y: Math.random() * H, r: 0.8 + Math.random() * 2.2, vy: 14 + Math.random() * 30, p: Math.random() * 6.28 });
+  for (let i = 0; i < nf; i++) flakes.push({x: Math.random() * W, y: Math.random() * H, r: 0.8 + Math.random() * 2.2, vy: 14 + Math.random() * 30, p: Math.random() * 6.28});
 }
 
-function burst(x, y, n) {
-  for (const s of sprites) {
+function burst(x, y, n){
+  for (const s of sprites){
     const dx = s.x - x, dy = s.y - y, d = Math.hypot(dx, dy) || 1;
-    if (d < 320) {
+    if (d < 320){
       const k = 1 - d / 320;
       s.vx += dx / d * k * 700;
       s.vy += dy / d * k * 700;
       s.vr += (Math.random() < 0.5 ? -1 : 1) * k * 7;
     }
   }
-  for (let i = 0; i < n; i++) {
+  for (let i = 0; i < n; i++){
     const a = Math.random() * Math.PI * 2, sp = 80 + Math.random() * 260;
-    sparks.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, c: COLORS[i % COLORS.length], r: 2 + Math.random() * 3 });
+    sparks.push({x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1, c: COLORS[i % COLORS.length], r: 2 + Math.random() * 3});
   }
 }
-function burstAt(el) {
+function burstAt(el){
   const r = el.getBoundingClientRect();
-  burst(r.left + r.width / 2, r.top + r.height / 2, 40);
+  burst(r.left + r.width / 2, Math.min(H - 40, r.top + 80), 36);
 }
 
 window.addEventListener('pointermove', e => {
   mouse.x = e.clientX; mouse.y = e.clientY; mouse.active = true;
   const moved = Math.hypot(e.clientX - mouse.lx, e.clientY - mouse.ly);
-  if (moved > 10) {
-    sparks.push({ x: e.clientX, y: e.clientY, vx: (Math.random() - 0.5) * 40, vy: (Math.random() - 0.5) * 40 - 10, life: 0.7, c: COLORS[Math.floor(Math.random() * COLORS.length)], r: 1.5 + Math.random() * 1.5 });
+  if (moved > 10){
+    sparks.push({x: e.clientX, y: e.clientY, vx: (Math.random() - 0.5) * 40, vy: (Math.random() - 0.5) * 40 - 10, life: 0.7, c: COLORS[Math.floor(Math.random() * COLORS.length)], r: 1.5 + Math.random() * 1.5});
     mouse.lx = e.clientX; mouse.ly = e.clientY;
   }
 });
@@ -1032,33 +1021,31 @@ document.addEventListener('mouseleave', () => { mouse.active = false; });
 window.addEventListener('blur', () => { mouse.active = false; });
 window.addEventListener('resize', resize);
 
-function step(dt) {
-  for (const f of flakes) {
+function step(dt){
+  for (const f of flakes){
     f.p += dt;
     f.y += f.vy * dt * SPEED;
     f.x += Math.sin(f.p) * 12 * dt * SPEED;
-    if (mouse.active) {
-      const dx = f.x - mouse.x, dy = f.y - mouse.y, d2 = dx * dx + dy * dy;
-      if (d2 < 9000) { f.x += dx * 0.6 * dt; f.y += dy * 0.6 * dt; }
+    if (mouse.active){
+      const dx = f.x - mouse.x, dy = f.y - mouse.y, d2 = dx*dx + dy*dy;
+      if (d2 < 9000){ f.x += dx * 0.6 * dt; f.y += dy * 0.6 * dt; }
     }
-    if (f.y > H + 6) { f.y = -6; f.x = Math.random() * W; }
+    if (f.y > H + 6){ f.y = -6; f.x = Math.random() * W; }
   }
 
-  for (const s of sprites) {
+  for (const s of sprites){
     s.p += dt * s.f * SPEED;
     s.flap += dt * 10 * SPEED;
-    if (mouse.active) {
-      const dx = s.x - mouse.x, dy = s.y - mouse.y;
-      const d = Math.hypot(dx, dy);
+    if (mouse.active){
+      const dx = s.x - mouse.x, dy = s.y - mouse.y, d = Math.hypot(dx, dy);
       const R = 170 + s.size * 0.6;
-      if (d < R && d > 0.1) {
+      if (d < R && d > 0.1){
         const k = 1 - d / R;
         s.vx += dx / d * k * 1400 * dt;
         s.vy += dy / d * k * 1400 * dt;
         s.vr += (dx >= 0 ? 1 : -1) * k * 6 * dt;
       }
     }
-    // ease back to the gentle cruising speed
     const ease = Math.min(1, dt * 1.4);
     s.vx += (s.bvx * SPEED - s.vx) * ease;
     s.vy += (s.bvy * SPEED - s.vy) * ease;
@@ -1066,14 +1053,13 @@ function step(dt) {
     s.x += s.vx * dt;
     s.y += s.vy * dt;
     s.rot += s.vr * dt;
-
-    if (s.bvx > 0 && s.x > W + 100) { s.x = -100; s.y = Math.random() * H; }
-    if (s.bvx < 0 && s.x < -100) { s.x = W + 100; s.y = Math.random() * H; }
+    if (s.bvx > 0 && s.x > W + 100){ s.x = -100; s.y = Math.random() * H; }
+    if (s.bvx < 0 && s.x < -100){ s.x = W + 100; s.y = Math.random() * H; }
     if (s.y < -120) s.y = H + 100;
     if (s.y > H + 120) s.y = -100;
   }
 
-  for (let i = sparks.length - 1; i >= 0; i--) {
+  for (let i = sparks.length - 1; i >= 0; i--){
     const k = sparks[i];
     k.x += k.vx * dt; k.y += k.vy * dt;
     k.vx *= Math.max(0, 1 - dt * 2.5); k.vy *= Math.max(0, 1 - dt * 2.5);
@@ -1082,17 +1068,12 @@ function step(dt) {
   }
 }
 
-function draw() {
+function draw2d(){
   bx.clearRect(0, 0, W, H);
-
   bx.fillStyle = 'rgba(255,255,255,.75)';
-  for (const f of flakes) {
-    bx.beginPath();
-    bx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-    bx.fill();
-  }
+  for (const f of flakes){ bx.beginPath(); bx.arc(f.x, f.y, f.r, 0, Math.PI * 2); bx.fill(); }
 
-  for (const s of sprites) {
+  for (const s of sprites){
     if (!s.img.complete || !s.img.naturalWidth) continue;
     const wobbleY = Math.sin(s.p) * s.amp;
     const tilt = Math.sin(s.p) * 0.22 + s.rot;
@@ -1106,32 +1087,27 @@ function draw() {
     bx.restore();
   }
 
-  for (const k of sparks) {
+  for (const k of sparks){
     bx.globalAlpha = Math.max(0, k.life);
     bx.fillStyle = k.c;
-    bx.beginPath();
-    bx.arc(k.x, k.y, k.r * (0.5 + k.life * 0.5), 0, Math.PI * 2);
-    bx.fill();
+    bx.beginPath(); bx.arc(k.x, k.y, k.r * (0.5 + k.life * 0.5), 0, Math.PI * 2); bx.fill();
   }
   bx.globalAlpha = 1;
 }
 
-let last = performance.now();
-function frame(now) {
-  const dt = Math.min(0.05, (now - last) / 1000);
-  last = now;
+let lastFrame = performance.now();
+function frame(now){
+  const dt = Math.min(0.05, (now - lastFrame) / 1000);
+  lastFrame = now;
   step(dt);
-  draw();
+  draw2d();
   requestAnimationFrame(frame);
 }
 
-/* ============ INIT ============ */
+/* ============ BOOT ============ */
 resize();
-$('#die').style.clipPath = DIE_CLIP;
-$('#die').style.webkitClipPath = DIE_CLIP;
-setTab(S.tab || 'play');
-setRules(S.rules !== false);
-renderAll();
+{ const st = document.createElement('style'); st.textContent = `.die{clip-path:${DIE_CLIP};-webkit-clip-path:${DIE_CLIP}}`; document.head.appendChild(st); }
+render();
 requestAnimationFrame(frame);
 </script>
 </body>
