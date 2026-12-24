@@ -1,0 +1,209 @@
+id,category,difficulty,base_points,text_for_count_1,text_for_max_count,max_count,time_limit_seconds
+1,move,Standard,1,Do 1 jumping jack,Do 12 jumping jacks,12,30
+2,move,Standard,1,Do 1 squat,Do 12 squats,12,30
+3,move,Standard,1,Clap above your head 1 time,Clap above your head 12 times,12,30
+4,move,Hard,2,Hop on two feet 1 time,Hop on two feet 12 times,12,30
+5,move,Standard,1,Dance for 1 second,Dance for 12 seconds,12,30
+6,move,Hard,2,Stand on one foot for 1 second,Stand on one foot for 12 seconds,12,30
+7,move,Hard,2,Toss a soft ball into the bucket 1 time,Toss a soft ball into the bucket 12 times,12,30
+8,move,Really hard,3,Balance a spoon on your nose for 1 second,Balance a spoon on your nose for 12 seconds,12,30
+9,move,Hard,2,Do 1 lunge on each leg,Do 12 lunges on each leg,12,30
+10,move,Really hard,3,Do 1 tuck jump,Do 12 tuck jumps,12,30
+11,move,Standard,1,Do 1 wall push-up,Do 12 wall push-ups,12,30
+12,move,Hard,2,"Touch your toes 1 time, knees straight","Touch your toes 12 times, knees straight",12,30
+13,move,Standard,1,Hop like a bunny 1 time,Hop like a bunny 12 times,12,30
+14,move,Standard,1,Do 1 star jump,Do 12 star jumps,12,30
+15,move,Hard,2,Do 1 frog jump,Do 12 frog jumps,12,30
+16,move,Standard,1,Waddle like a penguin for 1 step,Waddle like a penguin for 12 steps,12,30
+17,move,Really hard,3,Crab-walk 1 step,Crab-walk 12 steps,12,30
+18,move,Really hard,3,Do 1 slow-motion burpee,Do 12 slow-motion burpees,12,30
+19,move,Standard,1,Do 1 side shuffle each way,Do 12 side shuffles each way,12,30
+20,move,Standard,1,Do 1 sit-to-stand,Do 12 sit-to-stands,12,30
+21,move,Standard,1,Stomp like a snowman for 1 second,Stomp like a snowman for 12 seconds,12,30
+22,move,Standard,1,Hug yourself and spin around 1 time,Hug yourself and spin around 12 times,12,30
+23,move,Standard,1,Do 1 windmill arm swing,Do 12 windmill arm swings,12,30
+24,move,Standard,1,Give 1 high five to people nearby,Give 12 high fives to people nearby,12,30
+25,move,Hard,2,Walk heel-to-toe for 1 step,Walk heel-to-toe for 12 steps,12,30
+26,move,Standard,1,Do 1 kangaroo hop,Do 12 kangaroo hops,12,30
+27,move,Standard,1,Jog on the spot for 1 second,Jog on the spot for 12 seconds,12,30
+28,move,Standard,1,Shake like a wet dog for 1 second,Shake like a wet dog for 12 seconds,12,30
+29,move,Standard,1,Do 1 arm circle forward and back,Do 12 arm circles forward and back,12,30
+30,move,Standard,1,Do 1 elf march step,Do 12 elf march steps,12,30
+31,move,Standard,1,March in place with high knees for 1 second,March in place with high knees for 12 seconds,12,30
+32,move,Really hard,3,Freeze like a statue for 1 second,Freeze like a statue for 12 seconds,12,30
+33,move,Standard,1,Do 1 butt kick on the spot,Do 12 butt kicks on the spot,12,30
+34,move,Standard,1,Do 1 heel raise,Do 12 heel raises,12,30
+35,move,Standard,1,Do 1 toe tap on each foot,Do 12 toe taps on each foot,12,30
+36,move,Standard,1,Do 1 standing twist each way,Do 12 standing twists each way,12,30
+37,move,Hard,2,Do 1 sumo squat,Do 12 sumo squats,12,30
+38,move,Hard,2,Hop on one foot 1 time each side,Hop on one foot 12 times each side,12,30
+39,move,Hard,2,Balance on one foot with arms out for 1 second,Balance on one foot with arms out for 12 seconds,12,30
+40,move,Hard,2,Do 1 hop-and-turn,Do 12 hop-and-turns,12,30
+41,move,Hard,2,Scoot like a seal for 1 step,Scoot like a seal for 12 steps,12,30
+42,move,Hard,2,Do 1 sideways hop,Do 12 sideways hops,12,30
+43,move,Hard,2,Walk backwards for 1 step,Walk backwards for 12 steps,12,30
+44,move,Standard,1,Do 1 jump-and-clap,Do 12 jump-and-claps,12,30
+45,move,Standard,1,Tiptoe for 1 step,Tiptoe for 12 steps,12,30
+46,move,Standard,1,Shake your hands out for 1 second,Shake your hands out for 12 seconds,12,30
+47,move,Really hard,3,Do 1 mountain climber,Do 12 mountain climbers,12,30
+48,move,Really hard,3,Do 1 bicycle crunch,Do 12 bicycle crunches,12,30
+49,move,Really hard,3,Do 1 slow-motion jumping jack,Do 12 slow-motion jumping jacks,12,30
+50,move,Really hard,3,Do 1 jumping lunge,Do 12 jumping lunges,12,30
+51,move,Really hard,3,Do 1 ankle hop,Do 12 ankle hops,12,30
+52,move,Really hard,3,Hold a superman pose for 1 second,Hold a superman pose for 12 seconds,12,30
+53,move,Really hard,3,Wall sit for 1 second,Wall sit for 12 seconds,12,30
+54,move,Hard,2,Do 1 lunge walk step,Do 12 lunge walk steps,12,30
+55,move,Standard,1,Do 1 crunch,Do 12 crunches,12,30
+56,move,Standard,1,Wiggle your hips for 1 second,Wiggle your hips for 12 seconds,12,30
+57,move,Hard,2,Do 1 elbow tap to the opposite knee,Do 12 elbow taps to the opposite knee,12,30
+58,move,Really hard,3,Do 1 bear crawl step,Do 12 bear crawl steps,12,30
+59,move,Standard,1,Gallop in place for 1 second,Gallop in place for 12 seconds,12,30
+60,move,Standard,1,Do 1 arm swing across your chest,Do 12 arm swings across your chest,12,30
+61,move,Hard,2,Do 1 kick-and-clap,Do 12 kick-and-claps,12,30
+62,move,Standard,1,Do 1 knee hug,Do 12 knee hugs,12,30
+63,move,Hard,2,Do 1 side leg lift on each leg,Do 12 side leg lifts on each leg,12,30
+64,move,Standard,1,Tap the wall 1 time,Tap the wall 12 times,12,30
+65,draw,Standard,1,Draw 1 monkey,Draw 3 monkeys,3,120
+66,draw,Standard,1,Draw 1 car,Draw 3 cars,3,120
+67,draw,Standard,1,Draw 1 snowman,Draw 3 snowmen,3,120
+68,draw,Standard,1,Draw 1 pizza,Draw 3 pizzas,3,120
+69,draw,Hard,2,Draw 1 bicycle,Draw 3 bicycles,3,120
+70,draw,Hard,2,Draw 1 Santa Claus,Draw 3 Santa Clauses,3,120
+71,draw,Standard,1,Draw 1 penguin in a scarf,Draw 3 penguins in scarves,3,120
+72,draw,Standard,1,Draw 1 candy cane,Draw 3 candy canes,3,120
+73,draw,Hard,2,Draw 1 reindeer with a red nose,Draw 3 reindeer with red noses,3,120
+74,draw,Standard,1,Draw 1 teapot,Draw 3 teapots,3,120
+75,draw,Standard,1,Draw 1 hot air balloon,Draw 3 hot air balloons,3,120
+76,draw,Hard,2,Draw 1 dinosaur in a Santa hat,Draw 3 dinosaurs in Santa hats,3,120
+77,draw,Standard,1,Draw 1 stocking,Draw 3 stockings,3,120
+78,draw,Hard,2,Draw 1 gingerbread house,Draw 3 gingerbread houses,3,120
+79,draw,Standard,1,Draw 1 rocket ship,Draw 3 rocket ships,3,120
+80,draw,Hard,2,Draw 1 cat on a skateboard,Draw 3 cats on skateboards,3,120
+81,draw,Standard,1,Draw 1 fish wearing sunglasses,Draw 3 fish wearing sunglasses,3,120
+82,draw,Standard,1,Draw 1 elf shoe,Draw 3 elf shoes,3,120
+83,draw,Standard,1,Draw 1 birthday cake,Draw 3 birthday cakes,3,120
+84,draw,Standard,1,Draw 1 lighthouse,Draw 3 lighthouses,3,120
+85,draw,Standard,1,"Draw 1 house, your own style","Draw 3 houses, your own style",3,120
+86,draw,Hard,2,Draw 1 tree with presents underneath,Draw 3 trees with presents underneath,3,120
+87,draw,Standard,1,Draw 1 sock monster,Draw 3 sock monsters,3,120
+88,draw,Hard,2,Draw 1 unicorn,Draw 3 unicorns,3,120
+89,draw,Hard,2,Draw 1 snail wearing a party hat,Draw 3 snails wearing party hats,3,120
+90,draw,Standard,1,Draw 1 robot who loves hugs,Draw 3 robots who love hugs,3,120
+91,draw,Standard,1,Draw 1 igloo,Draw 3 igloos,3,120
+92,draw,Really hard,3,Draw 1 wizard eating spaghetti,Draw 3 wizards eating spaghetti,3,120
+93,draw,Standard,1,Draw 1 of your favorite pet,Draw 3 of your favorite pets,3,120
+94,draw,Really hard,3,Draw 1 sleigh pulled by a tired reindeer,Draw 3 sleighs pulled by tired reindeer,3,120
+95,draw,Standard,1,Draw 1 owl,Draw 3 owls,3,120
+96,draw,Standard,1,Draw 1 rainbow,Draw 3 rainbows,3,120
+97,draw,Hard,2,Draw 1 gingerbread man,Draw 3 gingerbread men,3,120
+98,draw,Standard,1,Draw 1 mug of hot chocolate,Draw 3 mugs of hot chocolate,3,120
+99,draw,Hard,2,Draw 1 polar bear,Draw 3 polar bears,3,120
+100,draw,Standard,1,Draw 1 Christmas tree,Draw 3 Christmas trees,3,120
+101,draw,Standard,1,Draw 1 mitten,Draw 3 mittens,3,120
+102,draw,Standard,1,Draw 1 penguin on a sled,Draw 3 penguins on sleds,3,120
+103,draw,Hard,2,Draw 1 bell with a bow,Draw 3 bells with bows,3,120
+104,draw,Standard,1,Draw 1 candle,Draw 3 candles,3,120
+105,draw,Hard,2,Draw 1 ornament,Draw 3 ornaments,3,120
+106,draw,Standard,1,Draw 1 present with a big bow,Draw 3 presents with big bows,3,120
+107,draw,Standard,1,Draw 1 snowflake,Draw 3 snowflakes,3,120
+108,draw,Standard,1,Draw 1 sled,Draw 3 sleds,3,120
+109,draw,Hard,2,Draw 1 elf hat,Draw 3 elf hats,3,120
+110,draw,Standard,1,Draw 1 bird on a branch,Draw 3 birds on branches,3,120
+111,draw,Really hard,3,Draw 1 moose wearing a scarf,Draw 3 moose wearing scarves,3,120
+112,draw,Hard,2,Draw 1 star,Draw 3 stars,3,120
+113,draw,Really hard,3,Draw 1 angel with a halo,Draw 3 angels with halos,3,120
+114,draw,Standard,1,Draw 1 dog wearing a scarf,Draw 3 dogs wearing scarves,3,120
+115,draw,Hard,2,Draw 1 frog on a sled,Draw 3 frogs on sleds,3,120
+116,draw,Really hard,3,Draw 1 yeti decorating a tree,Draw 3 yetis decorating trees,3,120
+117,draw,Standard,1,Draw 1 hedgehog wearing mittens,Draw 3 hedgehogs wearing mittens,3,120
+118,draw,Hard,2,Draw 1 snow globe,Draw 3 snow globes,3,120
+119,draw,Standard,1,Draw 1 cupcake with sprinkles,Draw 3 cupcakes with sprinkles,3,120
+120,draw,Really hard,3,Draw 1 spaceship landing in snow,Draw 3 spaceships landing in snow,3,120
+121,draw,Standard,1,Draw 1 mushroom in the snow,Draw 3 mushrooms in the snow,3,120
+122,draw,Hard,2,Draw 1 pine cone,Draw 3 pine cones,3,120
+123,draw,Standard,1,Draw 1 teddy bear holding a candy cane,Draw 3 teddy bears holding candy canes,3,120
+124,draw,Really hard,3,Draw 1 pirate with a Christmas hat,Draw 3 pirates with Christmas hats,3,120
+125,name,Standard,1,Name 5 Christmas things.,Name 5 Christmas things.,1,30
+126,name,Standard,1,Name 4 reindeer.,Name 4 reindeer.,1,30
+127,name,Standard,1,Name 5 Christmas songs.,Name 5 Christmas songs.,1,30
+128,name,Standard,1,Name 5 red things.,Name 5 red things.,1,30
+129,name,Standard,1,Name 5 winter animals.,Name 5 winter animals.,1,30
+130,name,Standard,1,Name 4 Christmas foods.,Name 4 Christmas foods.,1,30
+131,name,Standard,1,Name 5 things that are cold.,Name 5 things that are cold.,1,30
+132,name,Standard,1,Name 4 Christmas movies.,Name 4 Christmas movies.,1,30
+133,name,Standard,1,Name 4 things you’d find in a stocking.,Name 4 things you’d find in a stocking.,1,30
+134,name,Standard,1,Name 5 things that are green.,Name 5 things that are green.,1,30
+135,name,Standard,1,Name 4 snowy places.,Name 4 snowy places.,1,30
+136,name,Standard,1,Name 4 things that jingle.,Name 4 things that jingle.,1,30
+137,name,Standard,1,Name 5 things a snowman needs.,Name 5 things a snowman needs.,1,30
+138,name,Standard,1,Name 4 kinds of pie.,Name 4 kinds of pie.,1,30
+139,name,Standard,1,Name 5 things you’d pack for a sleigh ride.,Name 5 things you’d pack for a sleigh ride.,1,30
+140,name,Standard,1,Name 4 Christmas characters.,Name 4 Christmas characters.,1,30
+141,name,Standard,1,Name 5 things you can build out of snow.,Name 5 things you can build out of snow.,1,30
+142,name,Standard,1,Name 4 holiday drinks.,Name 4 holiday drinks.,1,30
+143,name,Standard,1,Name 5 things with bells.,Name 5 things with bells.,1,30
+144,name,Standard,1,Name 4 reasons to be merry.,Name 4 reasons to be merry.,1,30
+145,name,Standard,1,Name 5 things you can wrap.,Name 5 things you can wrap.,1,30
+146,name,Standard,1,Name 5 animals in a nativity scene.,Name 5 animals in a nativity scene.,1,30
+147,name,Standard,1,Name 4 winter sports.,Name 4 winter sports.,1,30
+148,name,Standard,1,Name 4 things with wings.,Name 4 things with wings.,1,30
+149,name,Standard,1,Name 5 soft things.,Name 5 soft things.,1,30
+150,name,Standard,1,Name 4 things you eat with a spoon.,Name 4 things you eat with a spoon.,1,30
+151,name,Standard,1,Name 5 things that are sweet.,Name 5 things that are sweet.,1,30
+152,name,Standard,1,Name 5 things that are round.,Name 5 things that are round.,1,30
+153,name,Standard,1,Name 4 things that glow.,Name 4 things that glow.,1,30
+154,name,Standard,1,Name 5 things that are white.,Name 5 things that are white.,1,30
+155,name,Standard,1,Name 5 things that have buttons.,Name 5 things that have buttons.,1,30
+156,name,Standard,1,Name 4 things that can fly.,Name 4 things that can fly.,1,30
+157,name,Standard,1,Name 5 kinds of cookie.,Name 5 kinds of cookie.,1,30
+158,name,Standard,1,Name 4 things that are bumpy.,Name 4 things that are bumpy.,1,30
+159,name,Standard,1,Name 5 things you’d find at a party.,Name 5 things you’d find at a party.,1,30
+160,name,Standard,1,Name 4 things that are fast.,Name 4 things that are fast.,1,30
+161,name,Standard,1,Name 5 things in a toy box.,Name 5 things in a toy box.,1,30
+162,name,Standard,1,Name 4 things with stripes.,Name 4 things with stripes.,1,30
+163,name,Standard,1,Name 5 things that are warm.,Name 5 things that are warm.,1,30
+164,name,Standard,1,Name 4 animals that hibernate.,Name 4 animals that hibernate.,1,30
+165,name,Standard,1,Name 5 things that have wheels.,Name 5 things that have wheels.,1,30
+166,name,Standard,1,Name 4 things that are sticky.,Name 4 things that are sticky.,1,30
+167,name,Standard,1,Name 5 sea creatures.,Name 5 sea creatures.,1,30
+168,say,Really hard,3,Say “Peter Piper picked a peck of pickled peppers” as fast as you can.,Say “Peter Piper picked a peck of pickled peppers” as fast as you can.,1,30
+169,say,Standard,1,"Say “Ho ho ho” once, extra jolly.","Say “Ho ho ho” once, extra jolly.",1,30
+170,say,Hard,2,Do a reindeer impression.,Do a reindeer impression.,1,30
+171,say,Hard,2,"Say “Red leather, yellow leather” as fast as you can.","Say “Red leather, yellow leather” as fast as you can.",1,30
+172,say,Hard,2,Say “She sells seashells by the seashore” as fast as you can.,Say “She sells seashells by the seashore” as fast as you can.,1,30
+173,say,Standard,1,Say “Silent Night” in a robot voice.,Say “Silent Night” in a robot voice.,1,30
+174,say,Hard,2,Say “Frosty the Snowman” as fast as you can.,Say “Frosty the Snowman” as fast as you can.,1,30
+175,say,Standard,1,Say “Jingle bells” in a whisper.,Say “Jingle bells” in a whisper.,1,30
+176,say,Standard,1,Say “Deck the halls” with a pirate accent.,Say “Deck the halls” with a pirate accent.,1,30
+177,say,Hard,2,Say “Rudolph the red-nosed reindeer” with no pauses.,Say “Rudolph the red-nosed reindeer” with no pauses.,1,30
+178,say,Standard,1,Give a 10-second weather report for the North Pole.,Give a 10-second weather report for the North Pole.,1,30
+179,say,Hard,2,Say “Merry Christmas” in three different accents.,Say “Merry Christmas” in three different accents.,1,30
+180,say,Standard,1,Say “Bah humbug!” like a grumpy elf.,Say “Bah humbug!” like a grumpy elf.,1,30
+181,say,Standard,1,Say “Ho ho ho” like a surprised penguin.,Say “Ho ho ho” like a surprised penguin.,1,30
+182,say,Really hard,3,Say “Unique New York” five times fast.,Say “Unique New York” five times fast.,1,30
+183,say,Really hard,3,Say “How much wood would a woodchuck chuck” as fast as you can.,Say “How much wood would a woodchuck chuck” as fast as you can.,1,30
+184,say,Standard,1,Tell a joke about elves.,Tell a joke about elves.,1,30
+185,say,Standard,1,Say “Sleigh bells ring” in a dramatic movie voice.,Say “Sleigh bells ring” in a dramatic movie voice.,1,30
+186,say,Standard,1,Say “Good tidings” with a completely serious face.,Say “Good tidings” with a completely serious face.,1,30
+187,say,Standard,1,Say “Five golden rings” very slowly.,Say “Five golden rings” very slowly.,1,30
+188,say,Really hard,3,Say “Freezing fingers” three times fast.,Say “Freezing fingers” three times fast.,1,30
+189,say,Really hard,3,"Say “Toy boat, toy boat, toy boat” three times fast.","Say “Toy boat, toy boat, toy boat” three times fast.",1,30
+190,say,Standard,1,Say “Christmas Eve” in a sleepy voice.,Say “Christmas Eve” in a sleepy voice.,1,30
+191,say,Hard,2,Say “Cinnamon sticks” with your nose plugged.,Say “Cinnamon sticks” with your nose plugged.,1,30
+192,say,Really hard,3,Say “Rubber baby buggy bumpers” three times fast.,Say “Rubber baby buggy bumpers” three times fast.,1,30
+193,say,Standard,1,Say “Snowball” like a cat.,Say “Snowball” like a cat.,1,30
+194,say,Standard,1,Say “Happy New Year” in a cowboy voice.,Say “Happy New Year” in a cowboy voice.,1,30
+195,say,Hard,2,Say “Hark the herald angels sing” like a grumpy bear.,Say “Hark the herald angels sing” like a grumpy bear.,1,30
+196,say,Standard,1,Say “Joy to the world” like a tiny mouse.,Say “Joy to the world” like a tiny mouse.,1,30
+197,say,Standard,1,Say “Holly jolly” in a giant voice.,Say “Holly jolly” in a giant voice.,1,30
+198,say,Really hard,3,Say “Fishsticks” five times fast.,Say “Fishsticks” five times fast.,1,30
+199,say,Really hard,3,Say “Eleven benevolent elephants” as fast as you can.,Say “Eleven benevolent elephants” as fast as you can.,1,30
+200,say,Really hard,3,Say “The sixth sick sheik’s sixth sheep’s sick” as fast as you can.,Say “The sixth sick sheik’s sixth sheep’s sick” as fast as you can.,1,30
+201,say,Hard,2,Say “Silly snowmen sing songs” three times fast.,Say “Silly snowmen sing songs” three times fast.,1,30
+202,say,Hard,2,Say “Brown bears bounce biscuits” three times fast.,Say “Brown bears bounce biscuits” three times fast.,1,30
+203,say,Standard,1,Tell a joke about snowmen.,Tell a joke about snowmen.,1,30
+204,say,Standard,1,Tell a joke about reindeer.,Tell a joke about reindeer.,1,30
+205,say,Standard,1,Say “Fa la la la la” in an opera voice.,Say “Fa la la la la” in an opera voice.,1,30
+206,say,Standard,1,Say “Mistletoe” like a news reporter.,Say “Mistletoe” like a news reporter.,1,30
+207,say,Hard,2,Say “Lots of little lollipops” three times fast.,Say “Lots of little lollipops” three times fast.,1,30
+208,say,Hard,2,Say “Three free throws” as fast as you can.,Say “Three free throws” as fast as you can.,1,30
