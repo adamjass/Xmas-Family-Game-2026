@@ -7,14 +7,14 @@
 
 ## How it works
 
-Each player completes three rounds. A round is one snack, then one random activity. Only the activity is timed. The judge awards up to 3 points per round. The highest total points wins. Ties go to the lowest total time.
+Each player completes three rounds. A round is one snack, then one random activity. Only the activity is timed. Points come from time, with a bonus for hard challenges. The highest total points wins. Ties go to the lowest total time.
 
-1. **Snack table:** Eat or drink the round's snack while standing or sitting still. There is no rush, because it is off the clock.
-2. Show the snack judge that your mouth is empty.
-3. Walk to the **activity table**. The judge draws your challenge on the MacBook for everyone to see.
-4. The judge reads it out, checks you are ready, and starts the timer.
-5. Finish the challenge. The judge stops the timer, awards points and saves the round.
-6. Repeat until you have done three rounds.
+1. **Snack table:** Eat or drink the round's snack while standing or sitting still. There is no rush, because it is off the clock. *(Standard)*
+2. Show the snack judge that your mouth is empty. *(Hard)*
+3. Walk to the **activity table**. The judge draws your challenge on the MacBook for everyone to see. *(Standard)*
+4. The judge reads it out, checks you are ready, and starts the timer. *(Standard)*
+5. Finish the challenge. The judge stops the timer, confirms the challenge was completed and saves the round. *(Standard)*
+6. Repeat until you have done three rounds. *(Hard)*
 
 ## Snacks
 
@@ -42,13 +42,17 @@ The host decides on the day, using whatever is around. Pick a snack for each rou
 
 ## Scoring
 
-Each round is worth up to 3 points, so 9 across the game. The judge awards a point for each of these:
+Each round scores points from time, plus a difficulty bonus for hard challenges.
 
-1. **Completed in the right spirit (+1):** finished the challenge as written, within the 30 seconds.
-2. **Entertaining (+1):** the judge's call. Made the room laugh, groan or cheer.
-3. **Fast (+1):** finished in 15 seconds or less, checked on the timer. The site suggests this point, and the judge can change it.
+- **Time points:** (30 minus your seconds) ÷ 10. Instant is 3 points, 20 seconds is 1, 30 seconds is 0.
+- **Difficulty bonus** (added only when completed): Standard +0, Hard +1, Really hard +2.
+- **Not completed:** 0 points for that round. The time still counts toward the tie-break.
 
-Artistic quality still doesn't count.
+The judge ticks **Completed** before saving. The site shows the breakdown for each round.
+
+**Difficulty levels:** every challenge in the deck has a level: Standard, Hard or Really hard. The levels in the deck are a starting guess. The host should review them before the party, since a bonus only works if the levels are fair.
+
+Judges score the same way every time, so there is no subjective scoring.
 
 ## Awards
 
@@ -58,6 +62,8 @@ Artistic quality still doesn't count.
 - **Tie-break:** one extra mystery challenge
 
 ## Challenge deck
+
+Each challenge has a difficulty level: **Standard** (+0), **Hard** (+1) or **Really hard** (+2). Levels below are a starting guess.
 
 **Physical**
 1. Do 10 jumping jacks, or 10 arm raises.
@@ -69,26 +75,26 @@ Artistic quality still doesn't count.
 
 **Drawing**
 
-7. Draw a monkey.
-8. Draw a car.
-9. Draw Santa Claus.
-10. Draw a snowman.
-11. Draw a bicycle.
-12. Draw a pizza.
+7. Draw a monkey. *(Standard)*
+8. Draw a car. *(Standard)*
+9. Draw Santa Claus. *(Hard)*
+10. Draw a snowman. *(Standard)*
+11. Draw a bicycle. *(Hard)*
+12. Draw a pizza. *(Standard)*
 
 **Dexterity**
 
-13. Stack 5 plastic cups into a pyramid.
-14. Balance a spoon on your nose for 3 seconds.
-15. Toss a soft ball into a bucket.
-16. Put 3 clothespins on your shirt.
+13. Stack 5 plastic cups into a pyramid. *(Really hard)*
+14. Balance a spoon on your nose for 3 seconds. *(Really hard)*
+15. Toss a soft ball into a bucket. *(Hard)*
+16. Put 3 clothespins on your shirt. *(Hard)*
 
 **Silly**
 
-17. Name 5 Christmas-related things.
-18. Say "Peter Piper picked a peck of pickled peppers."
-19. Do your best reindeer impression.
-20. Sing one line of "Jingle Bells."
+17. Name 5 Christmas-related things. *(Standard)*
+18. Say "Peter Piper picked a peck of pickled peppers." *(Really hard)*
+19. Do your best reindeer impression. *(Standard)*
+20. Sing one line of "Jingle Bells." *(Hard)*
 
 ## Supplies
 
@@ -114,10 +120,10 @@ A short rules panel stays on the side and can be hidden. The main area has two t
 - The draw follows the balanced mix above and never repeats a challenge for the same player. **Redraw** is available.
 - **Start** and **Done** buttons run the timer, which stops at 30 seconds. The score then saves to that player and round.
 - Show the current round's snack, typed in by the host or drawn at random from an editable list.
-- After the timer stops, the judge ticks the three points (Completed, Entertaining, Fast) and presses **Save round**. **Run again** resets the timer for that challenge.
+- After the timer stops, the judge confirms **Completed** and presses **Save round**. The site shows the points breakdown. **Run again** resets the timer for that challenge.
 
 **Scores tab**
-- One row per player: round 1, 2 and 3 times and points, total points and time, and notes.
+- One row per player: round 1, 2 and 3 times, completed ticks and points, total points and time, and notes.
 - Players who have finished all three rounds are ranked by most points, then lowest total time. Others are marked as in progress.
 - Any score can be corrected by hand.
 - Each player has a free-text note and quick tags for **Chaotic** and **Unlucky**.
